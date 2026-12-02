@@ -9,51 +9,51 @@ Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Database file #1: referencias.bib
 Warning--entry type for "tcc_mariahelena" isn't style-file defined
---line 456 of file referencias.bib
+--line 354 of file referencias.bib
 -- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
 -- http://www.michaelshell.org/tex/ieeetran/bibtex/
 -- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
 
 Done.
-You've used 52 entries,
+You've used 53 entries,
             4087 wiz_defined-function locations,
-            1115 strings with 18373 characters,
-and the built_in function-call counts, 40427 in all, are:
-= -- 3260
-> -- 1014
+            1120 strings with 18524 characters,
+and the built_in function-call counts, 40828 in all, are:
+= -- 3296
+> -- 1018
 < -- 314
-+ -- 556
-- -- 196
-* -- 1928
-:= -- 5911
-add.period$ -- 118
-call.type$ -- 52
-change.case$ -- 58
++ -- 558
+- -- 197
+* -- 1941
+:= -- 5986
+add.period$ -- 120
+call.type$ -- 53
+change.case$ -- 60
 chr.to.int$ -- 702
-cite$ -- 52
-duplicate$ -- 2973
-empty$ -- 3270
-format.name$ -- 228
-if$ -- 9475
+cite$ -- 53
+duplicate$ -- 3007
+empty$ -- 3308
+format.name$ -- 229
+if$ -- 9565
 int.to.chr$ -- 0
-int.to.str$ -- 52
-missing$ -- 542
-newline$ -- 179
-num.names$ -- 53
-pop$ -- 1263
+int.to.str$ -- 53
+missing$ -- 550
+newline$ -- 182
+num.names$ -- 54
+pop$ -- 1283
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 2
-skip$ -- 3099
+skip$ -- 3132
 stack$ -- 0
-substring$ -- 1802
-swap$ -- 2443
+substring$ -- 1805
+swap$ -- 2463
 text.length$ -- 80
 text.prefix$ -- 0
 top$ -- 5
-type$ -- 52
+type$ -- 53
 warning$ -- 0
-while$ -- 169
-width$ -- 54
-write$ -- 524
+while$ -- 170
+width$ -- 55
+write$ -- 533
 (There was 1 warning)
