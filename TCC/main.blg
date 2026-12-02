@@ -15,45 +15,45 @@ Warning--entry type for "tcc_mariahelena" isn't style-file defined
 -- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
 
 Done.
-You've used 53 entries,
+You've used 52 entries,
             4087 wiz_defined-function locations,
-            1120 strings with 18519 characters,
-and the built_in function-call counts, 40828 in all, are:
-= -- 3296
-> -- 1018
+            1115 strings with 18373 characters,
+and the built_in function-call counts, 40427 in all, are:
+= -- 3260
+> -- 1014
 < -- 314
-+ -- 558
-- -- 197
-* -- 1941
-:= -- 5986
-add.period$ -- 120
-call.type$ -- 53
-change.case$ -- 60
++ -- 556
+- -- 196
+* -- 1928
+:= -- 5911
+add.period$ -- 118
+call.type$ -- 52
+change.case$ -- 58
 chr.to.int$ -- 702
-cite$ -- 53
-duplicate$ -- 3007
-empty$ -- 3308
-format.name$ -- 229
-if$ -- 9565
+cite$ -- 52
+duplicate$ -- 2973
+empty$ -- 3270
+format.name$ -- 228
+if$ -- 9475
 int.to.chr$ -- 0
-int.to.str$ -- 53
-missing$ -- 550
-newline$ -- 182
-num.names$ -- 54
-pop$ -- 1283
+int.to.str$ -- 52
+missing$ -- 542
+newline$ -- 179
+num.names$ -- 53
+pop$ -- 1263
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 2
-skip$ -- 3132
+skip$ -- 3099
 stack$ -- 0
-substring$ -- 1805
-swap$ -- 2463
+substring$ -- 1802
+swap$ -- 2443
 text.length$ -- 80
 text.prefix$ -- 0
 top$ -- 5
-type$ -- 53
+type$ -- 52
 warning$ -- 0
-while$ -- 170
-width$ -- 55
-write$ -- 533
+while$ -- 169
+width$ -- 54
+write$ -- 524
 (There was 1 warning)

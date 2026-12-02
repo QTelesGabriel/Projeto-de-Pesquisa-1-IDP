@@ -1,14 +1,15 @@
 \babel@toc {brazilian}{}\relax 
 \contentsline {table}{\numberline {1}{\ignorespaces Análise Comparativa dos Trabalhos Correlatos}}{34}{table.1}%
-\contentsline {table}{\numberline {3}{\ignorespaces Comparativo de desempenho entre arquiteturas da família YOLO na detecção macroscópica da armadilha na Fase 1 (150 épocas)}}{55}{table.caption.42}%
-\contentsline {table}{\numberline {4}{\ignorespaces Comparativo de desempenho entre arquiteturas da família YOLO na detecção multi-classe da Fase 2 (300 épocas)}}{55}{table.caption.43}%
-\contentsline {table}{\numberline {5}{\ignorespaces Comparativo de desempenho entre arquiteturas da família YOLO no treinamento da Fase 3 (alinhamento fino a 0,20 m, 200 épocas)}}{56}{table.caption.44}%
-\contentsline {table}{\numberline {6}{\ignorespaces Ganhos e limites de saturação do controle cinemático PD por fase operacional}}{62}{table.caption.48}%
-\contentsline {table}{\numberline {7}{\ignorespaces Síntese do protocolo experimental de validação vinculado aos sete objetivos específicos do trabalho}}{72}{table.caption.55}%
-\contentsline {table}{\numberline {8}{\ignorespaces Comparativo de desempenho entre arquiteturas da família YOLO na detecção macroscópica da armadilha na Fase 1}}{75}{table.caption.59}%
-\contentsline {table}{\numberline {9}{\ignorespaces Comparativo de desempenho entre arquiteturas da família YOLO na detecção multi-classe da Fase 2 (alças e tampa)}}{76}{table.caption.60}%
-\contentsline {table}{\numberline {10}{\ignorespaces Comparativo de desempenho entre arquiteturas YOLO no treinamento da Fase 3 (alinhamento fino a 0,20 m)}}{76}{table.caption.61}%
-\contentsline {table}{\numberline {11}{\ignorespaces Métricas estatísticas consolidadas da validação estocástica do Filtro EKF ($N = 50$ ensaios de Monte Carlo)}}{79}{table.caption.65}%
-\contentsline {table}{\numberline {12}{\ignorespaces Consolidação estatística das baterias de voo autônomo (Monte Carlo) no simulador}}{84}{table.caption.73}%
-\contentsline {table}{\numberline {13}{\ignorespaces Quadro de consolidação final e atendimento aos objetivos específicos da pesquisa}}{88}{table.caption.80}%
+\contentsline {table}{\numberline {2}{\ignorespaces Ganhos e limites de saturação do controle cinemático PD por fase operacional}}{61}{table.caption.44}%
+\contentsline {table}{\numberline {3}{\ignorespaces Síntese dos cinco protocolos experimentais de validação e sua correspondência com os sete objetivos específicos do trabalho}}{73}{table.caption.53}%
+\contentsline {table}{\numberline {4}{\ignorespaces Comparação do desempenho das arquiteturas da família YOLO durante o treinamento da Fase 1 (conjunto de validação)}}{76}{table.caption.57}%
+\contentsline {table}{\numberline {5}{\ignorespaces Comparação do desempenho das arquiteturas da família YOLO durante o treinamento da Fase 2 (conjunto de validação)}}{77}{table.caption.58}%
+\contentsline {table}{\numberline {6}{\ignorespaces Comparação do desempenho das arquiteturas da família YOLO durante o treinamento da Fase 3 (conjunto de validação)}}{77}{table.caption.59}%
+\contentsline {table}{\numberline {7}{\ignorespaces Comparação do desempenho das arquiteturas da família YOLO na Fase 1 (detecção macroscópica da armadilha)}}{79}{table.caption.63}%
+\contentsline {table}{\numberline {8}{\ignorespaces Comparação do desempenho das arquiteturas da família YOLO no conjunto de teste da Fase 2 (detecção multi-classe das alças e da tampa)}}{80}{table.caption.64}%
+\contentsline {table}{\numberline {9}{\ignorespaces Comparação do desempenho das arquiteturas da família YOLO no conjunto de teste da Fase 3 (detecção do aro central para alinhamento fino a $0{,}20\text { m}$ de altitude)}}{81}{table.caption.65}%
+\contentsline {table}{\numberline {10}{\ignorespaces Resultados da avaliação estatística do Filtro EKF em 50 simulações independentes de Monte Carlo ($N = 50$)}}{83}{table.caption.68}%
+\contentsline {table}{\numberline {11}{\ignorespaces Desempenho do alinhamento autônomo de guinada na Fase 2 ($N = 60$)}}{88}{table.caption.73}%
+\contentsline {table}{\numberline {12}{\ignorespaces Consolidação estatística dos resultados das missões autônomas na bateria de testes de Monte Carlo}}{89}{table.caption.75}%
+\contentsline {table}{\numberline {13}{\ignorespaces Síntese dos resultados e avaliação do atendimento aos objetivos específicos da pesquisa}}{94}{table.caption.80}%
 \contentsfinish 

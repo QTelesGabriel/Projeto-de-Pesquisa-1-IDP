@@ -51,12 +51,6 @@ Z.~Q. Zhao, P.~Zheng, S.~T. Xu, and X.~Wu, ``Object detection with deep
   learning: A review,'' \emph{IEEE Transactions on Neural Networks and Learning
   Systems}, vol.~30, no.~11, pp. 3212--3232, 11 2019.
 
-\bibitem{ladig2021}
-R.~Ladig, H.~Paul, R.~Miyazaki, and K.~Shimonomura, ``Aerial manipulation using
-  multirotor uav: A review from the aspect of operating space and force,''
-  \emph{Journal of Robotics and Mechatronics}, vol.~33, no.~2, pp. 196--204,
-  2021.
-
 \bibitem{amjoud2023}
 A.~B. Amjoud and M.~Amrouch, ``Object detection using deep learning, cnns and
   vision transformers: A review,'' \emph{IEEE Access}, vol.~11, pp.
@@ -259,9 +253,15 @@ A.~Keipour, G.~A.~S. Pereira, R.~Bonatti, R.~Garg, P.~Rastogi, G.~Dubey, and
   S.~Scherer, ``Visual servoing approach to autonomous uav landing on a moving
   vehicle,'' \emph{Sensors}, vol.~22, no.~17, p. 6549, 9 2022.
 
-\bibitem{adorama2017}
+\bibitem{adorama2017zenmuse}
 {Adorama}, ``{DJI Zenmuse Z15-A7 3-Axis Gimbal for Sony a7S/a7R Camera},''
-  \url{https://www.adorama.com/djiz15a7.html}, 2017, acessado em: 14 out. 2017.
+  \url{https://www.adorama.com/djiz15a7.html}, 2017, acesso em: 14 out. 2017.
+
+\bibitem{ladig2021}
+R.~Ladig, H.~Paul, R.~Miyazaki, and K.~Shimonomura, ``Aerial manipulation using
+  multirotor uav: A review from the aspect of operating space and force,''
+  \emph{Journal of Robotics and Mechatronics}, vol.~33, no.~2, pp. 196--204,
+  2021.
 
 \bibitem{ubellacker2024}
 S.~Ubellacker, A.~Ray, J.~M. Bern, J.~Strader, and L.~Carlone, ``High-speed
