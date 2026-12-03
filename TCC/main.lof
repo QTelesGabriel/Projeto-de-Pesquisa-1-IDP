@@ -8,33 +8,33 @@
 \contentsline {figure}{\numberline {7}{\ignorespaces Exemplo de \textit {gimbal} motorizado de três eixos para estabilização de câmeras}}{21}{figure.caption.13}%
 \contentsline {figure}{\numberline {8}{\ignorespaces Comparação qualitativa entre os esquemas IBVS e PBVS: (a) trajetória das características no plano da imagem no IBVS; (b) trajetória da câmera no espaço cartesiano 3D no IBVS; (c) trajetória das características no plano da imagem no PBVS; e (d) trajetória da câmera no espaço cartesiano 3D no PBVS}}{22}{figure.caption.14}%
 \contentsline {figure}{\numberline {9}{\ignorespaces Representação geométrica da projeção em perspectiva baseada no modelo de câmera \textit {Pinhole}}}{23}{figure.caption.15}%
-\contentsline {figure}{\numberline {10}{\ignorespaces Classificação dos espaços operacionais e zonas de contato em sistemas de manipulação aérea}}{26}{figure.caption.17}%
-\contentsline {figure}{\numberline {11}{\ignorespaces Sistema de manipulação aérea com garra flexível acoplada sob o \textit {frame} de um multirrotor}}{27}{figure.caption.18}%
-\contentsline {figure}{\numberline {12}{\ignorespaces Sequência de captura e empoleiramento (\textit {perching}) dinâmico em alvo cilíndrico}}{28}{figure.caption.21}%
-\contentsline {figure}{\numberline {13}{\ignorespaces Sequência temporal da aproximação e captura aérea dinâmica em voo livre utilizando garra macia e flexível}}{29}{figure.caption.22}%
-\contentsline {figure}{\numberline {14}{\ignorespaces Comparação entre a estimativa do Filtro de Kalman e a detecção bruta da caixa delimitadora}}{31}{figure.caption.24}%
-\contentsline {figure}{\numberline {15}{\ignorespaces Comparação do erro de rastreamento entre controlador PID convencional e PID Neural sob perturbação: (a) sinal de controle do PID convencional; (b) erro de rastreamento do PID convencional; (c) sinal de controle do PID Neural; e (d) erro de rastreamento do PID Neural}}{34}{figure.caption.26}%
-\contentsline {figure}{\numberline {16}{\ignorespaces Arquitetura em malha fechada e fluxo operacional em três fases do sistema}}{42}{figure.caption.30}%
-\contentsline {figure}{\numberline {17}{\ignorespaces Ambiente tridimensional de simulação no Gazebo Sim}}{44}{figure.caption.31}%
-\contentsline {figure}{\numberline {18}{\ignorespaces Modelo tridimensional renderizado do octocóptero X8}}{46}{figure.caption.33}%
-\contentsline {figure}{\numberline {19}{\ignorespaces Vista inferior do octocóptero X8 com o deslocamento câmera--garra e a convenção dos eixos locais}}{49}{figure.caption.34}%
-\contentsline {figure}{\numberline {20}{\ignorespaces Modelo tridimensional renderizado da armadilha com as três alças de captura}}{50}{figure.caption.35}%
-\contentsline {figure}{\numberline {21}{\ignorespaces Vista superior da armadilha e orientação angular de $+93{,}37^\circ $ das alças}}{51}{figure.caption.36}%
-\contentsline {figure}{\numberline {22}{\ignorespaces Representação tridimensional do acoplamento mecânico entre o VANT e a armadilha}}{52}{figure.caption.37}%
-\contentsline {figure}{\numberline {23}{\ignorespaces Amostras representativas dos \textit {datasets} sintéticos gerados no Gazebo Sim: (a) Fase 1 -- visão macroscópica ($2{,}00\text { m}$ a $20{,}0\text { m}$); (b) Fase 2 -- alinhamento de guinada ($0{,}35\text { m}$ a $2{,}00\text { m}$); e (c) Fase 3 -- alinhamento fino ($0{,}20\text { m}$ a $0{,}35\text { m}$)}}{55}{figure.caption.40}%
-\contentsline {figure}{\numberline {24}{\ignorespaces Interface de monitoramento em OpenCV durante a Fase 1 ($Z = 5{,}8\text { m}$): (a) quadro completo; e (b) ampliação da região de interesse}}{63}{figure.caption.45}%
-\contentsline {figure}{\numberline {25}{\ignorespaces Interface de monitoramento em OpenCV durante a Fase 2 ($Z = 1{,}40\text { m}$): (a) quadro completo; e (b) ampliação da região de interesse}}{63}{figure.caption.46}%
-\contentsline {figure}{\numberline {26}{\ignorespaces Interface de monitoramento em OpenCV durante a Fase 3 ($Z = 0{,}26\text { m}$): (a) quadro completo; e (b) ampliação da região de interesse}}{64}{figure.caption.47}%
-\contentsline {figure}{\numberline {27}{\ignorespaces Diagrama da máquina de estados e fluxo operacional da missão autônoma}}{65}{figure.caption.49}%
-\contentsline {figure}{\numberline {28}{\ignorespaces Trajetória tridimensional de busca ativa (ciclo de $18{,}0\text { s}$ após \textit {hover} de $2{,}5\text { s}$): (a) padrão espacial 3D nos eixos do VANT ($Y \to X \to Z$) e ampliação do campo de visão; e (b) perfis temporais normalizados por eixo}}{68}{figure.caption.50}%
-\contentsline {figure}{\numberline {29}{\ignorespaces Perfil de altitude e transição dos estados operacionais ao longo da missão}}{71}{figure.caption.51}%
-\contentsline {figure}{\numberline {30}{\ignorespaces Curvas de aprendizagem do modelo \textit {YOLO26n} na Fase 1 (150 épocas)}}{80}{figure.caption.60}%
-\contentsline {figure}{\numberline {31}{\ignorespaces Curvas de aprendizagem do modelo \textit {YOLOv10n} na Fase 2 (300 épocas)}}{80}{figure.caption.61}%
-\contentsline {figure}{\numberline {32}{\ignorespaces Curvas de aprendizagem do modelo \textit {YOLOv10n} na Fase 3 (200 épocas)}}{81}{figure.caption.62}%
-\contentsline {figure}{\numberline {33}{\ignorespaces Exemplos de detecção dos modelos selecionados: (a) Fase 1 (\textit {YOLO26n}); (b) Fase 2 (\textit {YOLOv10n}); e (c) Fase 3 (\textit {YOLOv10n})}}{84}{figure.caption.66}%
-\contentsline {figure}{\numberline {34}{\ignorespaces Desempenho dinâmico do Filtro EKF ($N = 50$): (a) trajetória no eixo $X$ em ensaio representativo com oclusão transitória e \textit {reset} determinístico; (b) trajetória no eixo $Y$ em ensaio representativo com deriva acumulada na oclusão; (c) continuidade de guinada no cruzamento de $\pm 180^\circ $ em $S^1$; e (d) evolução estatística do erro radial médio ($\pm 1\sigma $) e reaquisição pós-oclusão}}{87}{figure.caption.69}%
-\contentsline {figure}{\numberline {35}{\ignorespaces Esquema da histerese visual de duas zonas e chaveamento preventivo da descida}}{89}{figure.caption.71}%
-\contentsline {figure}{\numberline {36}{\ignorespaces Esquema geométrico do cálculo do erro radial de posicionamento por Teorema de Pitágoras}}{92}{figure.caption.76}%
-\contentsline {figure}{\numberline {37}{\ignorespaces Diagrama de dispersão dos pontos finais de pouso nos 60 ensaios de Monte Carlo}}{93}{figure.caption.77}%
-\contentsline {figure}{\numberline {38}{\ignorespaces Acoplamento terminal entre a interface ventral do VANT e a alça da armadilha no ambiente simulado}}{94}{figure.caption.78}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Classificação dos espaços operacionais e zonas de contato em sistemas de manipulação aérea}}{25}{figure.caption.17}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Sistema de manipulação aérea com garra flexível acoplada sob o \textit {frame} de um multirrotor}}{26}{figure.caption.18}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Sequência de captura e empoleiramento (\textit {perching}) dinâmico em alvo cilíndrico}}{27}{figure.caption.21}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Sequência temporal da aproximação e captura aérea dinâmica em voo livre utilizando garra macia e flexível}}{28}{figure.caption.22}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Comparação entre a estimativa do Filtro de Kalman e a detecção bruta da caixa delimitadora}}{30}{figure.caption.24}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Comparação do erro de rastreamento entre controlador PID convencional e PID Neural sob perturbação: (a) sinal de controle do PID convencional; (b) erro de rastreamento do PID convencional; (c) sinal de controle do PID Neural; e (d) erro de rastreamento do PID Neural}}{33}{figure.caption.26}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Arquitetura em malha fechada e fluxo operacional em três fases do sistema}}{41}{figure.caption.30}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Ambiente tridimensional de simulação no Gazebo Sim}}{43}{figure.caption.31}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Modelo tridimensional renderizado do octocóptero X8}}{45}{figure.caption.33}%
+\contentsline {figure}{\numberline {19}{\ignorespaces Vista inferior do octocóptero X8 com o deslocamento câmera--garra e a convenção dos eixos locais}}{48}{figure.caption.34}%
+\contentsline {figure}{\numberline {20}{\ignorespaces Modelo tridimensional renderizado da armadilha com as três alças de captura}}{49}{figure.caption.35}%
+\contentsline {figure}{\numberline {21}{\ignorespaces Vista superior da armadilha e orientação angular de $+93{,}37^\circ $ das alças}}{50}{figure.caption.36}%
+\contentsline {figure}{\numberline {22}{\ignorespaces Representação tridimensional do acoplamento mecânico entre o VANT e a armadilha}}{50}{figure.caption.37}%
+\contentsline {figure}{\numberline {23}{\ignorespaces Amostras representativas dos \textit {datasets} sintéticos gerados no Gazebo Sim: (a) Fase 1 -- visão macroscópica ($2{,}00\text { m}$ a $20{,}0\text { m}$); (b) Fase 2 -- alinhamento de guinada ($0{,}35\text { m}$ a $2{,}00\text { m}$); e (c) Fase 3 -- alinhamento fino ($0{,}20\text { m}$ a $0{,}35\text { m}$)}}{53}{figure.caption.40}%
+\contentsline {figure}{\numberline {24}{\ignorespaces Interface de monitoramento em OpenCV durante a Fase 1 ($Z = 5{,}8\text { m}$): (a) quadro completo; e (b) ampliação da região de interesse}}{61}{figure.caption.45}%
+\contentsline {figure}{\numberline {25}{\ignorespaces Interface de monitoramento em OpenCV durante a Fase 2 ($Z = 1{,}40\text { m}$): (a) quadro completo; e (b) ampliação da região de interesse}}{61}{figure.caption.46}%
+\contentsline {figure}{\numberline {26}{\ignorespaces Interface de monitoramento em OpenCV durante a Fase 3 ($Z = 0{,}26\text { m}$): (a) quadro completo; e (b) ampliação da região de interesse}}{61}{figure.caption.47}%
+\contentsline {figure}{\numberline {27}{\ignorespaces Diagrama da máquina de estados e fluxo operacional da missão autônoma}}{62}{figure.caption.49}%
+\contentsline {figure}{\numberline {28}{\ignorespaces Trajetória tridimensional de busca ativa (ciclo de $18{,}0\text { s}$ após \textit {hover} de $2{,}5\text { s}$): (a) padrão espacial 3D nos eixos do VANT ($Y \to X \to Z$) e ampliação do campo de visão; e (b) perfis temporais normalizados por eixo}}{65}{figure.caption.50}%
+\contentsline {figure}{\numberline {29}{\ignorespaces Perfil de altitude e transição dos estados operacionais ao longo da missão}}{68}{figure.caption.51}%
+\contentsline {figure}{\numberline {30}{\ignorespaces Curvas de aprendizagem do modelo \textit {YOLO26n} na Fase 1 (150 épocas)}}{76}{figure.caption.60}%
+\contentsline {figure}{\numberline {31}{\ignorespaces Curvas de aprendizagem do modelo \textit {YOLOv10n} na Fase 2 (300 épocas)}}{77}{figure.caption.61}%
+\contentsline {figure}{\numberline {32}{\ignorespaces Curvas de aprendizagem do modelo \textit {YOLOv10n} na Fase 3 (200 épocas)}}{77}{figure.caption.62}%
+\contentsline {figure}{\numberline {33}{\ignorespaces Exemplos de detecção dos modelos selecionados: (a) Fase 1 (\textit {YOLO26n}); (b) Fase 2 (\textit {YOLOv10n}); e (c) Fase 3 (\textit {YOLOv10n})}}{80}{figure.caption.66}%
+\contentsline {figure}{\numberline {34}{\ignorespaces Desempenho dinâmico do Filtro EKF ($N = 50$): (a) trajetória no eixo $X$ em ensaio representativo com oclusão transitória e \textit {reset} determinístico; (b) trajetória no eixo $Y$ em ensaio representativo com deriva acumulada na oclusão; (c) continuidade de guinada no cruzamento de $\pm 180^\circ $ em $S^1$; e (d) evolução estatística do erro radial médio ($\pm 1\sigma $) e reaquisição pós-oclusão}}{83}{figure.caption.69}%
+\contentsline {figure}{\numberline {35}{\ignorespaces Esquema da histerese visual de duas zonas e chaveamento preventivo da descida}}{85}{figure.caption.71}%
+\contentsline {figure}{\numberline {36}{\ignorespaces Esquema geométrico do cálculo do erro radial de posicionamento por Teorema de Pitágoras}}{88}{figure.caption.76}%
+\contentsline {figure}{\numberline {37}{\ignorespaces Diagrama de dispersão dos pontos finais de pouso nos 60 ensaios de Monte Carlo}}{89}{figure.caption.77}%
+\contentsline {figure}{\numberline {38}{\ignorespaces Acoplamento terminal entre a interface ventral do VANT e a alça da armadilha no ambiente simulado}}{90}{figure.caption.78}%
 \contentsfinish 

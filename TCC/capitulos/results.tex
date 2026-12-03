@@ -21,12 +21,12 @@ As Tabelas~\ref{tab:comparativo_yolo_fase1}, \ref{tab:comparativo_yolo_fase2} e 
 \begin{table}[H]
 	\centering
 	\footnotesize
-	\renewcommand{\arraystretch}{1.25}
+	\renewcommand{\arraystretch}{1.15}
 	\setlength{\tabcolsep}{4pt}
 	\captionsetup{justification=centering}
 	\caption{Comparação do desempenho das arquiteturas da família YOLO durante o treinamento da Fase 1 (conjunto de validação)}
 	\label{tab:comparativo_yolo_fase1}
-	\vspace{0.2cm}
+	\vspace{0.06cm}
 	\begin{tabular}{lccccc}
 		\hline
 		\textbf{Modelo} & \textbf{Precisão ($P$)} & \textbf{Recall ($R$)} & \textbf{$\text{mAP}@50$} & \textbf{$\text{mAP}@50\text{--}95$} & \textbf{Tempo de Treino} \\
@@ -37,7 +37,6 @@ As Tabelas~\ref{tab:comparativo_yolo_fase1}, \ref{tab:comparativo_yolo_fase2} e 
 		\textbf{YOLO26n} & \textbf{98,41\%} & \textbf{98,71\%} & \textbf{99,34\%} & \textbf{74,59\%} & \textbf{2 h 50 min} \\
 		\hline
 	\end{tabular}
-	\vspace{0.2cm}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -46,12 +45,12 @@ As Tabelas~\ref{tab:comparativo_yolo_fase1}, \ref{tab:comparativo_yolo_fase2} e 
 \begin{table}[H]
 	\centering
 	\footnotesize
-	\renewcommand{\arraystretch}{1.25}
+	\renewcommand{\arraystretch}{1.15}
 	\setlength{\tabcolsep}{4pt}
 	\captionsetup{justification=centering}
 	\caption{Comparação do desempenho das arquiteturas da família YOLO durante o treinamento da Fase 2 (conjunto de validação)}
 	\label{tab:comparativo_yolo_fase2}
-	\vspace{0.2cm}
+	\vspace{0.06cm}
 	\begin{tabular}{lccccc}
 		\hline
 		\textbf{Modelo} & \textbf{Precisão ($P$)} & \textbf{Recall ($R$)} & \textbf{$\text{mAP}@50$} & \textbf{$\text{mAP}@50\text{--}95$} & \textbf{Tempo de Treino} \\
@@ -62,7 +61,6 @@ As Tabelas~\ref{tab:comparativo_yolo_fase1}, \ref{tab:comparativo_yolo_fase2} e 
 		YOLO26n  & 99,30\%  & 99,21\%  & 99,47\% & 87,27\% & 2 h 01 min \\
 		\hline
 	\end{tabular}
-	\vspace{0.2cm}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -71,12 +69,12 @@ As Tabelas~\ref{tab:comparativo_yolo_fase1}, \ref{tab:comparativo_yolo_fase2} e 
 \begin{table}[H]
 	\centering
 	\footnotesize
-	\renewcommand{\arraystretch}{1.25}
+	\renewcommand{\arraystretch}{1.15}
 	\setlength{\tabcolsep}{4pt}
 	\captionsetup{justification=centering}
 	\caption{Comparação do desempenho das arquiteturas da família YOLO durante o treinamento da Fase 3 (conjunto de validação)}
 	\label{tab:comparativo_yolo_fase3}
-	\vspace{0.2cm}
+	\vspace{0.06cm}
 	\begin{tabular}{lccccc}
 		\hline
 		\textbf{Modelo} & \textbf{Precisão ($P$)} & \textbf{Recall ($R$)} & \textbf{$\text{mAP}@50$} & \textbf{$\text{mAP}@50\text{--}95$} & \textbf{Box Loss Mín.} \\
@@ -87,7 +85,6 @@ As Tabelas~\ref{tab:comparativo_yolo_fase1}, \ref{tab:comparativo_yolo_fase2} e 
 		YOLO26n  & 99,93\% & 100,00\% & 99,50\% & 99,50\% & 0,1347 \\
 		\hline
 	\end{tabular}
-	\vspace{0.2cm}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -100,9 +97,8 @@ As Figuras~\ref{fig:curvas_treino_yolo_fase1}, \ref{fig:curvas_treino_yolo_fase2
 	\captionsetup{justification=centering}
 	\caption{Curvas de aprendizagem do modelo \textit{YOLO26n} na Fase 1 (150 épocas)}
 	\label{fig:curvas_treino_yolo_fase1}
-	\vspace{0.2cm}
-	\includegraphics[width=0.98\linewidth, trim=20 2595 20 80, clip]{figuras/curvas_treinamento_yolo.png}
-	\vspace{0.2cm}
+	\vspace{0.06cm}
+	\includegraphics[width=0.84\linewidth, trim=20 2595 20 80, clip]{figuras/curvas_treinamento_yolo.png}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -113,9 +109,8 @@ As Figuras~\ref{fig:curvas_treino_yolo_fase1}, \ref{fig:curvas_treino_yolo_fase2
 	\captionsetup{justification=centering}
 	\caption{Curvas de aprendizagem do modelo \textit{YOLOv10n} na Fase 2 (300 épocas)}
 	\label{fig:curvas_treino_yolo_fase2}
-	\vspace{0.2cm}
-	\includegraphics[width=0.98\linewidth, trim=20 1308 20 1370, clip]{figuras/curvas_treinamento_yolo.png}
-	\vspace{0.2cm}
+	\vspace{0.06cm}
+	\includegraphics[width=0.84\linewidth, trim=20 1308 20 1370, clip]{figuras/curvas_treinamento_yolo.png}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -126,9 +121,8 @@ As Figuras~\ref{fig:curvas_treino_yolo_fase1}, \ref{fig:curvas_treino_yolo_fase2
 	\captionsetup{justification=centering}
 	\caption{Curvas de aprendizagem do modelo \textit{YOLOv10n} na Fase 3 (200 épocas)}
 	\label{fig:curvas_treino_yolo_fase3}
-	\vspace{0.2cm}
-	\includegraphics[width=0.98\linewidth, trim=20 20 20 2658, clip]{figuras/curvas_treinamento_yolo.png}
-	\vspace{0.2cm}
+	\vspace{0.06cm}
+	\includegraphics[width=0.84\linewidth, trim=20 20 20 2658, clip]{figuras/curvas_treinamento_yolo.png}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -139,12 +133,12 @@ Observa-se, nos três regimes operacionais, uma convergência rápida e estável
 \begin{table}[H]
 	\centering
 	\footnotesize
-	\renewcommand{\arraystretch}{1.25}
+	\renewcommand{\arraystretch}{1.14}
 	\setlength{\tabcolsep}{3.5pt}
 	\captionsetup{justification=centering}
 	\caption{Comparação do desempenho das arquiteturas da família YOLO na Fase 1 (detecção macroscópica da armadilha)}
 	\label{tab:comparativo_yolo_fase1_resultados}
-	\vspace{0.2cm}
+	\vspace{0.06cm}
 	\begin{tabular}{lcccccc}
 		\hline
 		\textbf{Arquitetura} & \textbf{Precisão ($P$)} & \textbf{Recall ($R$)} & \textbf{$\text{mAP}@50$} & \textbf{$\text{mAP}@50\text{--}95$} & \textbf{Latência (ms)} & \textbf{Taxa (FPS)} \\
@@ -155,7 +149,6 @@ Observa-se, nos três regimes operacionais, uma convergência rápida e estável
 		\textbf{YOLO26n} & \textbf{98,39\%} & \textbf{97,77\%} & \textbf{99,23\%} & \textbf{75,68\%} & \textbf{19,3} & \textbf{51,8} \\
 		\hline
 	\end{tabular}
-	\vspace{0.2cm}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -168,12 +161,12 @@ A Tabela~\ref{tab:comparativo_yolo_fase2_resultados} apresenta os resultados de 
 \begin{table}[H]
 	\centering
 	\footnotesize
-	\renewcommand{\arraystretch}{1.25}
+	\renewcommand{\arraystretch}{1.14}
 	\setlength{\tabcolsep}{3.5pt}
 	\captionsetup{justification=centering}
 	\caption{Comparação do desempenho das arquiteturas da família YOLO no conjunto de teste da Fase 2 (detecção multi-classe das alças e da tampa)}
 	\label{tab:comparativo_yolo_fase2_resultados}
-	\vspace{0.2cm}
+	\vspace{0.06cm}
 	\begin{tabular}{lcccccc}
 		\hline
 		\textbf{Arquitetura} & \textbf{Precisão ($P$)} & \textbf{Recall ($R$)} & \textbf{$\text{mAP}@50$} & \textbf{$\text{mAP}@50\text{--}95$} & \textbf{Latência (ms)} & \textbf{Taxa (FPS)} \\
@@ -184,7 +177,6 @@ A Tabela~\ref{tab:comparativo_yolo_fase2_resultados} apresenta os resultados de 
 		YOLO26n    & 98,69\%      & 98,70\%    & 99,46\%    & 88,80\%         & 19,3           & 51,8 \\
 		\hline
 	\end{tabular}
-	\vspace{0.2cm}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -197,12 +189,12 @@ Por fim, a Tabela~\ref{tab:comparativo_yolo_etapa3_alinhamento} apresenta os res
 \begin{table}[H]
 	\centering
 	\footnotesize
-	\renewcommand{\arraystretch}{1.25}
+	\renewcommand{\arraystretch}{1.14}
 	\setlength{\tabcolsep}{3.5pt}
 	\captionsetup{justification=centering}
 	\caption{Comparação do desempenho das arquiteturas da família YOLO no conjunto de teste da Fase 3 (detecção do aro central para alinhamento fino a $0{,}20\text{ m}$ de altitude)}
 	\label{tab:comparativo_yolo_etapa3_alinhamento}
-	\vspace{0.2cm}
+	\vspace{0.06cm}
 	\begin{tabular}{lcccccc}
 		\hline
 		\textbf{Modelo} & \textbf{Precisão ($P$)} & \textbf{Recall ($R$)} & \textbf{$\text{mAP}@50$} & \textbf{$\text{mAP}@50\text{--}95$} & \textbf{Latência (ms)} & \textbf{Taxa (FPS)} \\
@@ -213,7 +205,6 @@ Por fim, a Tabela~\ref{tab:comparativo_yolo_etapa3_alinhamento} apresenta os res
 		YOLO26n   & 99,93\%    & 100,00\%    & 99,50\%    & 99,50\%         & 19,3 & 51,8 \\
 		\hline
 	\end{tabular}
-	\vspace{0.5cm}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -230,14 +221,13 @@ A Figura~\ref{fig:predicoes_yolo_tres_fases} apresenta exemplos reais de detecç
 	\captionsetup{justification=centering}
 	\caption{Exemplos de detecção dos modelos selecionados: (a) Fase 1 (\textit{YOLO26n}); (b) Fase 2 (\textit{YOLOv10n}); e (c) Fase 3 (\textit{YOLOv10n})}
 	\label{fig:predicoes_yolo_tres_fases}
-	\vspace{0.2cm}
-	\includegraphics[width=1\linewidth, trim=20 864 20 65, clip]{figuras/predicoes_validacao_yolo.png}\\[2pt]
-	{\footnotesize (a)}\\[8pt]
-	\includegraphics[width=1\linewidth, trim=20 443 20 486, clip]{figuras/predicoes_validacao_yolo.png}\\[2pt]
-	{\footnotesize (b)}\\[8pt]
-	\includegraphics[width=1\linewidth, trim=20 20 20 907, clip]{figuras/predicoes_validacao_yolo.png}\\[2pt]
+	\vspace{0.06cm}
+	\includegraphics[width=0.86\linewidth, trim=20 864 20 65, clip]{figuras/predicoes_validacao_yolo.png}\\[1pt]
+	{\footnotesize (a)}\\[4pt]
+	\includegraphics[width=0.86\linewidth, trim=20 443 20 486, clip]{figuras/predicoes_validacao_yolo.png}\\[1pt]
+	{\footnotesize (b)}\\[4pt]
+	\includegraphics[width=0.86\linewidth, trim=20 20 20 907, clip]{figuras/predicoes_validacao_yolo.png}\\[1pt]
 	{\footnotesize (c)}
-	\vspace{0.8cm}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -293,31 +283,30 @@ A Figura~\ref{fig:validacao_ekf_4segundos} apresenta os resultados gráficos da 
 	\captionsetup{justification=centering}
 	\caption{Desempenho dinâmico do Filtro EKF ($N = 50$): (a) trajetória no eixo $X$ em ensaio representativo com oclusão transitória e \textit{reset} determinístico; (b) trajetória no eixo $Y$ em ensaio representativo com deriva acumulada na oclusão; (c) continuidade de guinada no cruzamento de $\pm 180^\circ$ em $S^1$; e (d) evolução estatística do erro radial médio ($\pm 1\sigma$) e reaquisição pós-oclusão}
 	\label{fig:validacao_ekf_4segundos}
-	\vspace{0.2cm}
-	\begin{minipage}[t]{0.49\linewidth}
+	\vspace{0.06cm}
+	\begin{minipage}[t]{0.45\linewidth}
 		\centering
-		\includegraphics[width=\linewidth, trim=8 327 507 97, clip]{figuras/validacao_ekf_4segundos.png}\\[0.1cm]
+		\includegraphics[width=\linewidth, trim=8 327 507 97, clip]{figuras/validacao_ekf_4segundos.png}\\[0.06cm]
 		{\footnotesize (a)}
-	\end{minipage}\hfill
-	\begin{minipage}[t]{0.49\linewidth}
+	\end{minipage}\hspace{0.03\linewidth}
+	\begin{minipage}[t]{0.45\linewidth}
 		\centering
-		\includegraphics[width=\linewidth, trim=507 327 8 97, clip]{figuras/validacao_ekf_4segundos.png}\\[0.1cm]
+		\includegraphics[width=\linewidth, trim=507 327 8 97, clip]{figuras/validacao_ekf_4segundos.png}\\[0.06cm]
 		{\footnotesize (b)}
 	\end{minipage}
 
-	\vspace{0.25cm}
+	\vspace{0.12cm}
 
-	\begin{minipage}[t]{0.49\linewidth}
+	\begin{minipage}[t]{0.45\linewidth}
 		\centering
-		\includegraphics[width=\linewidth, trim=8 21 507 378, clip]{figuras/validacao_ekf_4segundos.png}\\[0.1cm]
+		\includegraphics[width=\linewidth, trim=8 21 507 378, clip]{figuras/validacao_ekf_4segundos.png}\\[0.06cm]
 		{\footnotesize (c)}
-	\end{minipage}\hfill
-	\begin{minipage}[t]{0.49\linewidth}
+	\end{minipage}\hspace{0.03\linewidth}
+	\begin{minipage}[t]{0.45\linewidth}
 		\centering
-		\includegraphics[width=\linewidth, trim=507 21 8 378, clip]{figuras/validacao_ekf_4segundos.png}\\[0.1cm]
+		\includegraphics[width=\linewidth, trim=507 21 8 378, clip]{figuras/validacao_ekf_4segundos.png}\\[0.06cm]
 		{\footnotesize (d)}
 	\end{minipage}
-	\vspace{0.2cm}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -355,7 +344,7 @@ A Figura~\ref{fig:esquema_histerese_visual} ilustra esquematicamente o mecanismo
 	\caption{Esquema da histerese visual de duas zonas e chaveamento preventivo da descida}
 	\label{fig:esquema_histerese_visual}
 	
-	\vspace{0.2cm}
+	\vspace{0.06cm}
 	
 	% ======================================================================
 	%  Figura 35 — Histerese visual de duas zonas e chaveamento da descida
@@ -443,8 +432,6 @@ A Figura~\ref{fig:esquema_histerese_visual} ilustra esquematicamente o mecanismo
 		
 	\end{tikzpicture}
 	
-	\vspace{0.2cm}
-	
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -460,12 +447,12 @@ O quarto ensaio avaliou a estabilidade do controle em cascata multivelocidade ($
 \begin{table}[H]
 	\centering
 	\footnotesize
-	\renewcommand{\arraystretch}{1.3}
+	\renewcommand{\arraystretch}{1.15}
 	\setlength{\tabcolsep}{6pt}
 	\captionsetup{justification=centering}
 	\caption{Desempenho do alinhamento autônomo de guinada na Fase 2 ($N = 60$)}
 	\label{tab:resultados_alinhamento_guinada}
-	\vspace{0.2cm}
+	\vspace{0.06cm}
 	\begin{tabular}{lccc}
 		\hline
 		\textbf{Métrica de Alinhamento Angular} & \textbf{Valor Obtido} & \textbf{Objetivo} & \textbf{Resultado} \\
@@ -475,7 +462,6 @@ O quarto ensaio avaliou a estabilidade do controle em cascata multivelocidade ($
 		Estabilização ($|e_\psi| \le 1{,}00^\circ$ por $\Delta t \ge 0{,}30\text{ s}$) & $100{,}0\%$ ($6$ ciclos a $20\text{ Hz}$) & $100{,}0\%$ dos voos & Atendido \\
 		\hline
 	\end{tabular}
-	\vspace{0.2cm}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -492,12 +478,12 @@ A Tabela~\ref{tab:consolidado_monte_carlo} apresenta a síntese dos principais i
 \begin{table}[H]
 	\centering
 	\footnotesize
-	\renewcommand{\arraystretch}{1.3}
+	\renewcommand{\arraystretch}{1.15}
 	\setlength{\tabcolsep}{4pt}
 	\captionsetup{justification=centering}
 	\caption{Consolidação estatística dos resultados das missões autônomas na bateria de testes de Monte Carlo}
 	\label{tab:consolidado_monte_carlo}
-	\vspace{0.2cm}
+	\vspace{0.06cm}
 	\begin{tabular}{>{\raggedright\arraybackslash}p{6.2cm}ccc}
 		\hline
 		\textbf{Métrica de Desempenho} & \textbf{Valor Obtido} & \textbf{Meta Estabelecida} & \textbf{Status} \\
@@ -516,19 +502,32 @@ A Tabela~\ref{tab:consolidado_monte_carlo} apresenta a síntese dos principais i
 		Tempo médio total de missão & $111{,}1 \pm 16{,}8\text{ s}$ & $< 90{,}0\text{ s}$ & Justificado \\
 		\hline
 	\end{tabular}
-	\vspace{0.2cm}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
 \end{table}
 
-A taxa de sucesso no encaixe ao término das missões foi de $76{,}7\%$, correspondente a $46$ capturas concluídas dentro de todos os critérios geométricos estabelecidos, em um total de $60$ ensaios, superando a meta mínima de $60{,}0\%$ definida no Objetivo Específico 7. Para assegurar rigor estatístico na verificação do Objetivo Específico 6 ($\text{RMSE} \le 8{,}00\text{ mm}$), distingue-se explicitamente o cálculo do erro de cada ensaio individual das duas métricas agregadas na bateria de $N = 60$ missões. Em cada missão $i$, medem-se pelas coordenadas de referência (\textit{ground truth}) do Gazebo Sim as componentes ortogonais $(e_{x,i},\; e_{y,i})$ entre o centro geométrico da armadilha (\texttt{armadilha\_alvo}, origem) e o ponto final de repouso do eixo central da interface ventral de captura (\texttt{base\_link} do octocóptero X8) após o pouso e o desarmamento dos motores, obtendo-se a distância radial individual pelo Teorema de Pitágoras:
+A taxa de sucesso no encaixe ao término das missões foi de $76{,}7\%$, correspondente a $46$ capturas concluídas dentro de todos os critérios geométricos estabelecidos, em um total de $60$ ensaios, superando a meta mínima de $60{,}0\%$ definida no Objetivo Específico 7. Para assegurar rigor estatístico na verificação do Objetivo Específico 6 ($\text{RMSE} \le 8{,}00\text{ mm}$), distingue-se explicitamente o cálculo do erro de cada ensaio individual das duas métricas agregadas na bateria de $N = 60$ missões. Em cada missão $i$, medem-se pelas coordenadas de referência (\textit{ground truth}) do Gazebo Sim as componentes ortogonais $(e_{x,i},\; e_{y,i})$ entre o centro geométrico da armadilha (\texttt{armadilha\_alvo}, origem) e o ponto final de repouso do eixo central da interface ventral de captura (\texttt{base\_link} do octocóptero X8) após o pouso e o desarmamento dos motores, obtendo-se a distância radial individual pelo Teorema de Pitágoras, conforme expressa a Eq.~\ref{eq:erro_radial_pitagoras}:
 \begin{equation}
 	e_{r,i} = \sqrt{e_{x,i}^2 + e_{y,i}^2}
 	\label{eq:erro_radial_pitagoras}
 \end{equation}
 
-A partir do conjunto de erros individuais $\{e_{r,1}, \dots, e_{r,60}\}$, calculam-se duas estatísticas complementares, porém matematicamente distintas: (i) o \textbf{erro radial médio} ($\bar{e}_r$), obtido pela média aritmética simples das distâncias radiais ($\bar{e}_r = \frac{1}{N}\sum_{i=1}^{N} e_{r,i} = 5{,}25 \pm 2{,}74\text{ mm}$ pós-pouso e $3{,}13 \pm 1{,}12\text{ mm}$ pré-\textit{blind drop}); e (ii) a \textbf{raiz do erro quadrático médio} ($\text{RMSE}$), definida por $\text{RMSE} = \sqrt{\frac{1}{N}\sum_{i=1}^{N} e_{r,i}^2} = \sqrt{\frac{1}{N}\sum_{i=1}^{N} (e_{x,i}^2 + e_{y,i}^2)}$. Como o $\text{RMSE}$ eleva os desvios ao quadrado antes da média, atribuindo maior peso aos ensaios de maior dispersão, seu valor é sempre superior ou igual à média aritmética ($\text{RMSE} \ge \bar{e}_r$). Comparando diretamente os valores quadráticos obtidos com o critério estipulado no Objetivo Específico 6 ($\text{RMSE} \le 8{,}00\text{ mm}$), verifica-se que tanto o $\text{RMSE}$ em voo pré-\textit{blind drop} ($3{,}33\text{ mm}$) quanto o $\text{RMSE}$ terminal pós-pouso ($\mathbf{5{,}92\text{ mm}}$) atendem com folga ao limite de projeto. A Figura~\ref{fig:esquema_calculo_erro_pitagoras} ilustra geometricamente o cálculo de $e_{r,i}$ para um ponto de pouso representativo e resume a relação entre $\bar{e}_r$ e $\text{RMSE}$.
+A partir do conjunto de erros individuais $\{e_{r,1}, \dots, e_{r,60}\}$, calculam-se duas estatísticas complementares, porém matematicamente distintas:
+\begin{itemize}
+	\item \textbf{Erro radial médio ($\bar{e}_r$):} obtido pela média aritmética simples das distâncias radiais, conforme a Eq.~\ref{eq:erro_radial_medio}, resultando em $\bar{e}_r = 5{,}25 \pm 2{,}74\text{ mm}$ pós-pouso e $\bar{e}_r = 3{,}13 \pm 1{,}12\text{ mm}$ pré-\textit{blind drop}:
+	\begin{equation}
+		\bar{e}_r = \frac{1}{N}\sum_{i=1}^{N} e_{r,i}
+		\label{eq:erro_radial_medio}
+	\end{equation}
+	\item \textbf{Raiz do erro quadrático médio ($\text{RMSE}$):} definida pela Eq.~\ref{eq:rmse_erro_radial}, que eleva os desvios ao quadrado antes da média, atribuindo maior peso aos ensaios de maior dispersão:
+	\begin{equation}
+		\text{RMSE} = \sqrt{\frac{1}{N}\sum_{i=1}^{N} e_{r,i}^2} = \sqrt{\frac{1}{N}\sum_{i=1}^{N} \left(e_{x,i}^2 + e_{y,i}^2\right)}
+		\label{eq:rmse_erro_radial}
+	\end{equation}
+\end{itemize}
+
+\noindent Em razão desse peso quadrático na Eq.~\ref{eq:rmse_erro_radial}, seu valor é sempre superior ou igual à média aritmética da Eq.~\ref{eq:erro_radial_medio} ($\text{RMSE} \ge \bar{e}_r$). Comparando diretamente os valores quadráticos obtidos com o critério estipulado no Objetivo Específico 6 ($\text{RMSE} \le 8{,}00\text{ mm}$), verifica-se que tanto o $\text{RMSE}$ em voo pré-\textit{blind drop} ($3{,}33\text{ mm}$) quanto o $\text{RMSE}$ terminal pós-pouso ($\mathbf{5{,}92\text{ mm}}$) atendem com folga ao limite de projeto. A Figura~\ref{fig:esquema_calculo_erro_pitagoras} ilustra geometricamente o cálculo de $e_{r,i}$ para um ponto de pouso representativo e resume a relação entre $\bar{e}_r$ e $\text{RMSE}$.
 
 % ======================================================================
 %  FIGURA 36 — substitui integralmente o bloco \begin{figure}...\end{figure}
@@ -547,7 +546,7 @@ A partir do conjunto de erros individuais $\{e_{r,1}, \dots, e_{r,60}\}$, calcul
 	\caption{Esquema geométrico do cálculo do erro radial de posicionamento por Teorema de Pitágoras}
 	\label{fig:esquema_calculo_erro_pitagoras}
 	
-	\vspace{0.2cm}
+	\vspace{0.06cm}
 	
 	% ======================================================================
 	%  Figura 36 — Erro radial de posicionamento (Teorema de Pitágoras)
@@ -570,10 +569,10 @@ A partir do conjunto de erros individuais $\{e_{r,1}, \dots, e_{r,60}\}$, calcul
 			text=f36ink, inner sep=1.5pt}
 		]
 		
-		\pgfmathsetmacro{\TolR}{4.2}      % raio de tolerância (r = 8,0 mm)
+		\pgfmathsetmacro{\TolR}{2.95}      % raio de tolerância (r = 8,0 mm)
 		\coordinate (O)  at (0,0);         % centro da armadilha
-		\coordinate (P)  at (3.0,2.25);     % ponto de pouso do VANT (interno)
-		\coordinate (Px) at (3.0,0);
+		\coordinate (P)  at (2.15,1.55);   % ponto de pouso do VANT (interno)
+		\coordinate (Px) at (2.15,0);
 		
 		% --------------------- Região de tolerância --------------------------
 		\draw[fill=f36tol!7, draw=f36tol, line width=0.8pt,
@@ -583,35 +582,33 @@ A partir do conjunto de erros individuais $\{e_{r,1}, \dots, e_{r,60}\}$, calcul
 		{Tolerância: $r = 8{,}0$ mm};
 		
 		% ------------------------------- Eixos -------------------------------
-		\draw[axis] (-4.7,0) -- (5.5,0) node[right=2pt, lbl] {$e_x$ (mm)};
-		\draw[axis] (0,-4.7) -- (0,5.2) node[above=2pt, lbl] {$e_y$ (mm)};
+		\draw[axis] (-3.35,0) -- (3.95,0) node[right=2pt, lbl] {$e_x$ (mm)};
+		\draw[axis] (0,-3.25) -- (0,3.55) node[above=2pt, lbl] {$e_y$ (mm)};
 		
 		% ------------------------ Centro da armadilha ------------------------
-		\draw[f36ink, line width=1.2pt] (-0.16,0) -- (0.16,0) (0,-0.16) -- (0,0.16);
-		\node[lbl, anchor=north east, align=right] at (-0.22,-0.28)
+		\draw[f36ink, line width=1.2pt] (-0.14,0) -- (0.14,0) (0,-0.14) -- (0,0.14);
+		\node[lbl, anchor=north east, align=right] at (-0.18,-0.22)
 		{\textbf{Centro da armadilha}\\$(0,\;0)$};
 		
 		% ------------------- Catetos e ângulo reto ---------------------------
 		\draw[f36leg, line width=0.9pt, dash pattern=on 3pt off 1.6pt]
 		(O) -- node[below=3pt, text=f36leg!80!black] {$e_{x,i}$} (Px);
 		\draw[f36leg, line width=0.9pt, dash pattern=on 3pt off 1.6pt]
-		(Px) -- node[right=3pt, text=f36leg!80!black] {$e_{y,i}$} (P);
-		\draw[f36leg, line width=0.5pt] (2.75,0) -- (2.75,0.25) -- (3.0,0.25);
+		(Px) -- node[pos=0.42, right=2.5pt, text=f36leg!80!black] {$e_{y,i}$} (P);
+		\draw[f36leg, line width=0.5pt] (1.93,0) -- (1.93,0.22) -- (2.15,0.22);
 		
 		% -------------- Hipotenusa: distância radial euclidiana --------------
 		\draw[-{Stealth[length=2.8mm, width=2mm]}, line width=1.3pt, draw=f36hyp]
-		(O) -- node[sloped, above=2pt, lbl, text=f36hyp!75!black, pos=0.5]
+		(O) -- node[sloped, above=2pt, lbl, text=f36hyp!75!black, pos=0.48]
 		{$e_{r,i} = \sqrt{e_{x,i}^2 + e_{y,i}^2}$} (P);
 		
 		% ------------------------ Ponto de pouso -----------------------------
 		\fill[f36vnt] (P) circle (2.8pt);
-		\draw[line width=0.4pt, draw=f36ink!80] (P) -- (3.75,3.3);
-		\node[lbl, anchor=south west, align=left] at (3.75,3.23)
+		\draw[line width=0.4pt, draw=f36ink!80] (P) -- (2.75,2.35);
+		\node[lbl, anchor=south west, align=left] at (2.75,2.28)
 		{\textbf{Ponto de pouso do VANT}\\$(e_{x,i},\; e_{y,i})$};
 		
 	\end{tikzpicture}
-	
-	\vspace{0.2cm}
 	
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
@@ -626,9 +623,8 @@ A distribuição dos erros finais de posicionamento nos eixos $x$ e $y$ ao longo
 	\captionsetup{justification=centering}
 	\caption{Diagrama de dispersão dos pontos finais de pouso nos 60 ensaios de Monte Carlo}
 	\label{fig:dispersao_pousos_monte_carlo}
-	\vspace{0.2cm}
-	\includegraphics[width=0.88\linewidth, trim=8 6 8 44, clip]{figuras/dispersao_pousos_monte_carlo.png}
-	\vspace{0.2cm}
+	\vspace{0.06cm}
+	\includegraphics[width=0.68\linewidth, trim=8 6 8 44, clip]{figuras/dispersao_pousos_monte_carlo.png}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -647,9 +643,8 @@ O aumento de aproximadamente $2{,}1\text{ mm}$ na média entre as duas mediçõe
 	\captionsetup{justification=centering}
 	\caption{Acoplamento terminal entre a interface ventral do VANT e a alça da armadilha no ambiente simulado}
 	\label{fig:acoplamento_terminal_gazebo}
-	\vspace{0.2cm}
-	\includegraphics[width=0.85\linewidth]{figuras/acoplamento_terminal_gazebo.png}
-	\vspace{0.2cm}
+	\vspace{0.06cm}
+	\includegraphics[width=0.66\linewidth]{figuras/acoplamento_terminal_gazebo.png}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -670,13 +665,13 @@ A Tabela~\ref{tab:sintese_geral_objetivos} apresenta a síntese do atendimento a
 \begin{table}[H]
 	\centering
 	\footnotesize
-	\renewcommand{\arraystretch}{1.35}
+	\renewcommand{\arraystretch}{1.12}
 	\setlength{\tabcolsep}{3pt}
 	\captionsetup{justification=centering}
 	\caption{Síntese dos resultados e avaliação do atendimento aos objetivos específicos da pesquisa}
 	\label{tab:sintese_geral_objetivos}
-	\vspace{0.2cm}
-	\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.6cm}c}
+	\vspace{0.06cm}
+	\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.5cm}c}
 		\hline
 		\textbf{Objetivo Específico} & \textbf{Critério de Projeto} & \textbf{Meta Estipulada} & \textbf{Resultado Alcançado} & \textbf{Status} \\
 		\hline
@@ -689,7 +684,6 @@ A Tabela~\ref{tab:sintese_geral_objetivos} apresenta a síntese do atendimento a
 		7. Taxa de sucesso integrada & Bateria de Monte Carlo ($N=60$) & Sucesso global $> 60{,}0\%$ & \textbf{76,7\%} (46/60 acoplamentos) & Atendido \\
 		\hline
 	\end{tabular}
-	\vspace{0.2cm}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}

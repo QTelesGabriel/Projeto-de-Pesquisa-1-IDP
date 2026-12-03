@@ -15,11 +15,9 @@ Em missões que envolvem manipulação aérea e captura de objetos não cooperat
 	\caption{Eixos de rotação e convenção de atitude angular (rolagem, arfagem e guinada) em um multirrotor}
 	\label{fig:uav_reference_frames}
 	
-	\vspace{0.2cm}
+	\vspace{0.06cm}
 	
-	\includegraphics[width=0.8\linewidth]{figuras/uav_pitch_roll_yaw.png}
-	
-	\vspace{0.2cm}
+	\includegraphics[width=0.72\linewidth]{figuras/uav_pitch_roll_yaw.png}
 	
 	\begin{flushleft}
 		\footnotesize Fonte: adaptado de Stickman Physics~\cite{stickmanphysics2025}.
@@ -39,11 +37,9 @@ Nessa configuração, oito motores sem escovas (\textit{brushless}) são dispost
 	\caption{Disposição motopropulsora e sentidos de rotação das hélices na configuração coaxial Octaquad X}
 	\label{fig:octaquad_schematic}
 	
-	\vspace{0.2cm}
+	\vspace{0.06cm}
 	
-	\includegraphics[width=0.8\linewidth]{figuras/octaquad_schematic.png}
-	
-	\vspace{0.2cm}
+	\includegraphics[width=0.72\linewidth]{figuras/octaquad_schematic.png}
 	
 	\begin{flushleft}
 		\footnotesize Fonte: adaptado de ArduPilot Development Team~\cite{ardupilot_octaquad_x}.
@@ -76,7 +72,7 @@ O controle inercial de baixo nível é realizado por uma Unidade Controladora de
 	\caption{Diagrama em blocos da arquitetura de hardware e malha inercial de baixo nível do VANT}
 	\label{fig:pixhawk_architecture}
 	
-	\vspace{0.3cm}
+	\vspace{0.08cm}
 	
 	% ======================================================================
 	%  Figura 3 — Arquitetura de hardware e malha inercial de baixo nível
@@ -178,8 +174,6 @@ O controle inercial de baixo nível é realizado por uma Unidade Controladora de
 		
 	\end{tikzpicture}
 	
-	\vspace{0.2cm}
-	
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -209,11 +203,9 @@ Diante dessas restrições de processamento e da necessidade de rastreamento con
     \caption{Arquitetura conceitual da família YOLO}
     \label{fig:yolo_architecture}
 
-    \vspace{0.2cm}
+    \vspace{0.06cm}
 
-    \includegraphics[width=0.8\linewidth]{figuras/yolo_architecture.png}
-
-    \vspace{0.2cm}
+    \includegraphics[width=0.74\linewidth]{figuras/yolo_architecture.png}
 
     \begin{flushleft}
         \footnotesize Fonte: adaptado de Redmon \textit{et al.}~\cite{redmon2016}.
@@ -289,11 +281,9 @@ Em testes comparativos recentes voltados à visão computacional embarcada em dr
     \caption{Exemplo de detecção de alvos em imagens aéreas obtidas por VANT utilizando modelos YOLO}
     \label{fig:yolo_detection_example}
 
-    \vspace{0.2cm}
+    \vspace{0.06cm}
 
     \includegraphics[width=0.6\linewidth]{figuras/yolo_detection_example.png}
-
-    \vspace{0.2cm}
 
     \begin{flushleft}
         \footnotesize Fonte: adaptado de Zhexebay \textit{et al.}~\cite{zhexebay2025}.
@@ -343,7 +333,7 @@ Em seguida, na etapa de correção, o filtro incorpora a medição sensorial ger
 	\caption{Fluxograma do algoritmo do Filtro de Kalman Estendido (EKF)}
 	\label{fig:ekf_flowchart}
 	
-	\vspace{0.3cm}
+	\vspace{0.08cm}
 	
 	\begin{tikzpicture}[
 		% ---------- Isola a figura de estilos globais do documento ---------
@@ -459,8 +449,6 @@ Em seguida, na etapa de correção, o filtro incorpora a medição sensorial ger
 		
 	\end{tikzpicture}
 	
-	\vspace{0.2cm}
-	
 	\begin{flushleft}
 		\footnotesize Fonte: adaptado de Kim~\cite{kalman_beginners}.
 	\end{flushleft}
@@ -524,11 +512,9 @@ Na abordagem IBVS (modelo bidimensional), a malha de controle atua diretamente n
     \caption{Exemplo de \textit{gimbal} motorizado de três eixos para estabilização de câmeras}
     \label{fig:gimbal_camera}
 
-    \vspace{0.2cm}
+    \vspace{0.06cm}
 
     \includegraphics[width=0.45\linewidth]{figuras/gimbal_camera.jpg}
-
-    \vspace{0.2cm}
 
     \begin{flushleft}
         \footnotesize Fonte: Adorama~\cite{adorama2017zenmuse}.
@@ -546,33 +532,31 @@ Diante disso, a Servovisão Baseada em Posição (PBVS, com reconstrução tridi
 	\caption{Comparação qualitativa entre os esquemas IBVS e PBVS: (a) trajetória das características no plano da imagem no IBVS; (b) trajetória da câmera no espaço cartesiano 3D no IBVS; (c) trajetória das características no plano da imagem no PBVS; e (d) trajetória da câmera no espaço cartesiano 3D no PBVS}
 	\label{fig:ibvs_pbvs_comparison}
 	
-	\vspace{0.2cm}
+	\vspace{0.06cm}
 	
 	\begin{minipage}[t]{0.47\linewidth}
 		\centering
-		\includegraphics[width=0.8\linewidth, trim=20 470 325 62, clip]{figuras/ibvs_pbvs_comparison.png}\\[0.15cm]
+		\includegraphics[width=0.74\linewidth, trim=20 470 325 62, clip]{figuras/ibvs_pbvs_comparison.png}\\[0.08cm]
 		{\footnotesize (a)}
 	\end{minipage}\hfill
 	\begin{minipage}[t]{0.47\linewidth}
 		\centering
-		\includegraphics[width=0.8\linewidth, trim=375 470 15 62, clip]{figuras/ibvs_pbvs_comparison.png}\\[0.15cm]
+		\includegraphics[width=0.74\linewidth, trim=375 470 15 62, clip]{figuras/ibvs_pbvs_comparison.png}\\[0.08cm]
 		{\footnotesize (b)}
 	\end{minipage}
 	
-	\vspace{0.35cm}
+	\vspace{0.15cm}
 	
 	\begin{minipage}[t]{0.47\linewidth}
 		\centering
-		\includegraphics[width=0.8\linewidth, trim=20 60 325 470, clip]{figuras/ibvs_pbvs_comparison.png}\\[0.15cm]
+		\includegraphics[width=0.74\linewidth, trim=20 60 325 470, clip]{figuras/ibvs_pbvs_comparison.png}\\[0.08cm]
 		{\footnotesize (c)}
 	\end{minipage}\hfill
 	\begin{minipage}[t]{0.47\linewidth}
 		\centering
-		\includegraphics[width=0.8\linewidth, trim=375 60 15 470, clip]{figuras/ibvs_pbvs_comparison.png}\\[0.15cm]
+		\includegraphics[width=0.74\linewidth, trim=375 60 15 470, clip]{figuras/ibvs_pbvs_comparison.png}\\[0.08cm]
 		{\footnotesize (d)}
 	\end{minipage}
-	
-	\vspace{0.2cm}
 	
 	\begin{flushleft}
 		\footnotesize Fonte: adaptado de Hafez \textit{et al.}~\cite{hafez2013}.
@@ -599,7 +583,7 @@ A reconstrução tridimensional no PBVS fundamenta-se inicialmente no modelo ana
 	\caption{Representação geométrica da projeção em perspectiva baseada no modelo de câmera \textit{Pinhole}}
 	\label{fig:pinhole_camera_model}
 	
-	\vspace{0.2cm}
+	\vspace{0.06cm}
 	
 	% ======================================================================
 	%  Figura 9 — Projeção em perspectiva (modelo de câmera Pinhole)
@@ -697,8 +681,6 @@ A reconstrução tridimensional no PBVS fundamenta-se inicialmente no modelo ana
 		
 	\end{tikzpicture}
 	
-	\vspace{0.2cm}
-	
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -738,11 +720,9 @@ Diante dessas limitações, a literatura classifica o espaço de trabalho da man
     \caption{Classificação dos espaços operacionais e zonas de contato em sistemas de manipulação aérea}
     \label{fig:interaction_zones}
 
-    \vspace{0.2cm}
+    \vspace{0.06cm}
 
-    \includegraphics[width=0.3\linewidth]{figuras/interaction_zones.png}
-
-    \vspace{0.2cm}
+    \includegraphics[width=0.6\linewidth]{figuras/interaction_zones.png}
 
     \begin{flushleft}
         \footnotesize Fonte: Ladig \textit{et al.}~\cite{ladig2021}.
@@ -758,11 +738,9 @@ Como o objetivo deste trabalho concentra-se no resgate de armadilhas pousadas no
     \caption{Sistema de manipulação aérea com garra flexível acoplada sob o \textit{frame} de um multirrotor}
     \label{fig:attached_grippers}
 
-    \vspace{0.2cm}
+    \vspace{0.06cm}
 
-    \includegraphics[width=0.58\linewidth, trim=3 3 3 3, clip]{figuras/attached_grippers.png}
-
-    \vspace{0.2cm}
+    \includegraphics[width=0.50\linewidth, trim=3 3 3 3, clip]{figuras/attached_grippers.png}
 
     \begin{flushleft}
         \footnotesize Fonte: Ubellacker \textit{et al.}~\cite{ubellacker2024}.
@@ -786,11 +764,9 @@ Thomas \textit{et al.}~\cite{thomas2014} investigaram manobras dinâmicas de apr
     \caption{Sequência de captura e empoleiramento (\textit{perching}) dinâmico em alvo cilíndrico}
     \label{fig:thomas_swooping_grasp}
 
-    \vspace{0.2cm}
+    \vspace{0.06cm}
 
-    \includegraphics[width=0.75\linewidth]{figuras/thomas_swooping_grasp.png}
-
-    \vspace{0.2cm}
+    \includegraphics[width=0.70\linewidth]{figuras/thomas_swooping_grasp.png}
 
     \begin{flushleft}
         \footnotesize Fonte: Thomas \textit{et al.}~\cite{thomas2014}.
@@ -810,11 +786,9 @@ Como alternativa, os autores equiparam um quadrirrotor com uma garra macia e fle
     \caption{Sequência temporal da aproximação e captura aérea dinâmica em voo livre utilizando garra macia e flexível}
     \label{fig:bauer_aerial_grasping}
 
-    \vspace{0.2cm}
+    \vspace{0.06cm}
 
-    \includegraphics[width=0.65\linewidth]{figuras/bauer_aerial_grasping.png}
-
-    \vspace{0.2cm}
+    \includegraphics[width=0.58\linewidth]{figuras/bauer_aerial_grasping.png}
 
     \begin{flushleft}
         \footnotesize Fonte: Bauer \textit{et al.}~\cite{bauer2023}.
@@ -844,11 +818,9 @@ Para reduzir essa oscilação, os autores associaram uma rede neural leve (YOLOv
     \caption{Comparação entre a estimativa do Filtro de Kalman e a detecção bruta da caixa delimitadora}
     \label{fig:kalman_barisic_results}
 
-    \vspace{0.2cm}
+    \vspace{0.06cm}
 
-    \includegraphics[width=0.8\linewidth]{figuras/kalman_barisic_results.png}
-
-    \vspace{0.2cm}
+    \includegraphics[width=0.70\linewidth]{figuras/kalman_barisic_results.png}
 
     \begin{flushleft}
         \footnotesize Fonte: Barisic \textit{et al.}~\cite{barisic2019}.
@@ -886,11 +858,9 @@ Para contornar esse problema em um hexarrotor com câmera apontada para baixo, o
     \caption{Comparação do erro de rastreamento entre controlador PID convencional e PID Neural sob perturbação: (a) sinal de controle do PID convencional; (b) erro de rastreamento do PID convencional; (c) sinal de controle do PID Neural; e (d) erro de rastreamento do PID Neural}
     \label{fig:lopezfranco_pid_comparison}
 
-    \vspace{0.2cm}
+    \vspace{0.06cm}
 
-    \includegraphics[width=0.95\linewidth]{figuras/lopezfranco_pid_comparison.png}
-
-    \vspace{0.2cm}
+    \includegraphics[width=0.80\linewidth]{figuras/lopezfranco_pid_comparison.png}
 
     \begin{flushleft}
         \footnotesize Fonte: Lopez-Franco \textit{et al.}~\cite{lopezfranco2017}.
@@ -955,7 +925,11 @@ Com o intuito de fundamentar as escolhas metodológicas deste trabalho, a Tab.~\
 
     Zhang \textit{et al.}~\cite{remotesensing2024} & LCNN-DMT (SqueezeNet com atenção visual) & Não aplicável (Reconhecimento espacial) & Não aplicável & Tendência inicial da rede de fragmentar o alvo em caixas delimitadoras redundantes. & $\text{mAP}$ de 97,50\%; inferência em 6,1~ms consumindo 0,464~GFLOPs e 0,928M de parâmetros (\textit{Low-SWaP}). \\[4pt]
 
-    Pramono~\cite{pramono2025} & Câmera de profundidade e servovisão híbrida & Controle Preditivo Baseado em Modelo (MPC) & Mecanismo de acoplagem (\textit{docking}) & Complexidade geométrica na comutação das matrizes visuais de PBVS para IBVS. & 80\% a 100\% de sucesso; erro residual de 1,0~mm em posição e 0,25$^\circ$ em orientação. \\
+    Pramono~\cite{pramono2025} & Câmera de profundidade e servovisão híbrida & Controle Preditivo Baseado em Modelo (MPC) & Mecanismo de acoplagem (\textit{docking}) & Complexidade geométrica na comutação das matrizes visuais de PBVS para IBVS. & 80\% a 100\% de sucesso; erro residual de 1,0~mm em posição e 0,25$^\circ$ em orientação. \\[4pt]
+
+    Shang \textit{et al.}~\cite{shang2016} & Servovisão com atraso de amostragem & Controle em cascata FOPD (Ordem Fracionária) & Não aplicável (Foco em voo estacionário) & Atraso de processamento de imagem desestabiliza controladores PID convencionais. & Voo estabilizado sob atraso severo de 0,58~s, contendo o desvio em raio de 58~pixels (ganho de 20\%). \\[4pt]
+
+    Carvajal \textit{et al.}~\cite{carvajal2024} & Câmera a 50~Hz (Rastreamento de esfera) & Modos Deslizantes (SMC) com compensador & Não aplicável (Acompanhamento terrestre) & Inércia da aeronave induz atraso de perseguição sem compensador preditivo de aceleração. & Rastreamento durante 120~s em forma de oito a 2,5~m de distância com erro de velocidade nulo. \\
 \end{longtable}
 
 \newpage
@@ -975,10 +949,6 @@ Com o intuito de fundamentar as escolhas metodológicas deste trabalho, a Tab.~\
     \hline
     \textbf{Autor (Ano)} & \textbf{Detecção e Rastreamento} & \textbf{Técnica de Controle} & \textbf{Mecanismo de Captura} & \textbf{Limitações do Estudo} & \textbf{Principais Resultados} \\ \hline
 
-    Shang \textit{et al.}~\cite{shang2016} & Servovisão com atraso de amostragem & Controle em cascata FOPD (Ordem Fracionária) & Não aplicável (Foco em voo estacionário) & Atraso de processamento de imagem desestabiliza controladores PID convencionais. & Voo estabilizado sob atraso severo de 0,58~s, contendo o desvio em raio de 58~pixels (ganho de 20\%). \\[4pt]
-
-    Carvajal \textit{et al.}~\cite{carvajal2024} & Câmera a 50~Hz (Rastreamento de esfera) & Modos Deslizantes (SMC) com compensador & Não aplicável (Acompanhamento terrestre) & Inércia da aeronave induz atraso de perseguição sem compensador preditivo de aceleração. & Rastreamento durante 120~s em forma de oito a 2,5~m de distância com erro de velocidade nulo. \\[4pt]
-
     Lopez-Franco \textit{et al.}~\cite{lopezfranco2017} & Servovisão 2D no plano da imagem & PID Neural adaptativo (PID-ANN) & Não aplicável (Alinhamento sobre o alvo) & Controladores convencionais divergem (1.741~pixels) sob variações súbitas de massa. & Erro contido a 212~pixels mesmo após aumento imprevisto de 50\% no peso da aeronave. \\
     \hline
     \multicolumn{6}{@{}l}{\footnotesize Fonte: elaborado pelo autor (2026).} \\
@@ -988,7 +958,7 @@ Com o intuito de fundamentar as escolhas metodológicas deste trabalho, a Tab.~\
 \setlength{\tabcolsep}{6pt}
 \renewcommand{\arraystretch}{1.0}
 
-\vspace{0.35cm}
+\vspace{0.18cm}
 
 A análise dos trabalhos correlatos mostra que diferentes partes do problema de captura aérea já foram exploradas com sucesso, mas que a integração completa em uma aeronave leve e com sensores puramente embarcados ainda traz desafios práticos importantes. Estudos como o de Thomas \textit{et al.}~\cite{thomas2014} comprovaram que garras mecânicas passivas simplificam a estrutura e economizam peso, embora a dependência de sistemas externos de câmeras (MOCAP) restrinja sua aplicação fora de laboratórios. Em contrapartida, trabalhos mais recentes como os de Bauer \textit{et al.}~\cite{bauer2023} e Ubellacker \textit{et al.}~\cite{ubellacker2024} demonstraram a viabilidade de dispensar marcadores visuais fiduciais e operar em ambientes sem GPS utilizando câmeras e aprendizado profundo embarcado. Em paralelo, as contribuições de Shen \textit{et al.}~\cite{shen2023} e Zhang \textit{et al.}~\cite{remotesensing2024} confirmam que modelos convolucionais leves atingem taxas de acerto elevadas ($\text{mAP} > 90\%$) com tempos de processamento abaixo de 15~ms, justificando a escolha da família YOLO neste trabalho para identificar a armadilha em tempo real ($> 20$~FPS) diretamente no computador de bordo.
 

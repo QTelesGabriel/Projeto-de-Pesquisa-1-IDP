@@ -8,32 +8,32 @@
 \contentsline {subsubsection}{2.1.4Sistemas de Captura e Manipulação Aérea}{24}{section*.16}%
 \contentsline {subsection}{2.2 Trabalhos Correlatos}{27}{section*.19}%
 \contentsline {subsubsection}{2.2.1Captura Autônoma de Objetos por VANTs}{27}{section*.20}%
-\contentsline {subsubsection}{2.2.2Detecção e Rastreamento de Alvos em VANTs}{30}{section*.23}%
-\contentsline {subsubsection}{2.2.3Servovisão Aplicada a VANTs}{32}{section*.25}%
-\contentsline {subsubsection}{2.2.4Análise Comparativa dos Trabalhos Correlatos}{35}{section*.27}%
-\contentsline {section}{\numberline {3}Metodologia}{40}{section*.28}%
-\contentsline {subsection}{3.1 Caracterização da Pesquisa e Arquitetura do Sistema}{40}{section*.29}%
-\contentsline {subsection}{3.2 Ambiente de Simulação e Modelo do VANT}{44}{section*.32}%
-\contentsline {subsection}{3.3 Construção dos \textit {Datasets} e Treinamento dos Modelos de Detecção}{52}{section*.38}%
-\contentsline {subsubsection}{3.3.1Justificativa Física e Óptica para a Introdução do Modelo da Fase 3}{54}{section*.39}%
-\contentsline {subsubsection}{3.3.2Configuração e Treinamento das Arquiteturas YOLO}{55}{section*.41}%
-\contentsline {subsection}{3.4 Implementação da Filtragem Estocástica de Estados (EKF)}{56}{section*.42}%
-\contentsline {subsection}{3.5 Reconstrução Geométrica 3D e Controle Cinemático}{59}{section*.43}%
-\contentsline {subsection}{3.6 Supervisão da Missão e Máquina de Estados}{64}{section*.48}%
-\contentsline {subsection}{3.7 Protocolo Experimental e Procedimentos de Validação}{71}{section*.52}%
-\contentsline {section}{\numberline {4}Resultados e Discussão}{77}{section*.54}%
-\contentsline {subsection}{4.1 Visão Geral da Avaliação Experimental}{77}{section*.55}%
-\contentsline {subsection}{4.2 Ensaio 1: Avaliação Comparativa e Desempenho dos Detectores YOLO (Objetivos Específicos 1 e 2)}{78}{section*.56}%
-\contentsline {subsection}{4.3 Ensaio 2: Validação em Malha Fechada do Filtro EKF (Objetivo Específico 3)}{85}{section*.67}%
-\contentsline {subsection}{4.4 Ensaio 3: Retenção no Campo de Visão e Histerese Visual (Objetivo Específico 4)}{87}{section*.70}%
-\contentsline {subsection}{4.5 Ensaio 4: Controle em Cascata e Alinhamento Autônomo de Guinada (Objetivo Específico 5)}{90}{section*.72}%
-\contentsline {subsection}{4.6 Ensaio 5: Bateria de Monte Carlo da Missão Completa e Avaliação do Acoplamento (Objetivos Específicos 6 e 7)}{90}{section*.74}%
-\contentsline {subsection}{4.7 Síntese dos Resultados e Atendimento aos Objetivos Específicos}{95}{section*.79}%
-\contentsline {section}{\numberline {5}Conclusão}{99}{section*.81}%
-\contentsline {subsection}{5.1 Síntese da Pesquisa e Considerações Gerais}{99}{section*.82}%
-\contentsline {subsection}{5.2 Conclusões sobre os Resultados e Cumprimento dos Objetivos}{100}{section*.83}%
-\contentsline {subsection}{5.3 Contribuições Principais}{102}{section*.84}%
-\contentsline {subsection}{5.4 Limitações da Pesquisa}{102}{section*.85}%
-\contentsline {subsection}{5.5 Trabalhos Futuros}{103}{section*.86}%
-\contentsline {section}{Referências}{105}{section*.87}%
+\contentsline {subsubsection}{2.2.2Detecção e Rastreamento de Alvos em VANTs}{29}{section*.23}%
+\contentsline {subsubsection}{2.2.3Servovisão Aplicada a VANTs}{31}{section*.25}%
+\contentsline {subsubsection}{2.2.4Análise Comparativa dos Trabalhos Correlatos}{33}{section*.27}%
+\contentsline {section}{\numberline {3}Metodologia}{39}{section*.28}%
+\contentsline {subsection}{3.1 Caracterização da Pesquisa e Arquitetura do Sistema}{39}{section*.29}%
+\contentsline {subsection}{3.2 Ambiente de Simulação e Modelo do VANT}{43}{section*.32}%
+\contentsline {subsection}{3.3 Construção dos \textit {Datasets} e Treinamento dos Modelos de Detecção}{50}{section*.38}%
+\contentsline {subsubsection}{3.3.1Justificativa Física e Óptica para a Introdução do Modelo da Fase 3}{52}{section*.39}%
+\contentsline {subsubsection}{3.3.2Configuração e Treinamento das Arquiteturas YOLO}{53}{section*.41}%
+\contentsline {subsection}{3.4 Implementação da Filtragem Estocástica de Estados (EKF)}{55}{section*.42}%
+\contentsline {subsection}{3.5 Reconstrução Geométrica 3D e Controle Cinemático}{57}{section*.43}%
+\contentsline {subsection}{3.6 Supervisão da Missão e Máquina de Estados}{61}{section*.48}%
+\contentsline {subsection}{3.7 Protocolo Experimental e Procedimentos de Validação}{69}{section*.52}%
+\contentsline {section}{\numberline {4}Resultados e Discussão}{74}{section*.54}%
+\contentsline {subsection}{4.1 Visão Geral da Avaliação Experimental}{74}{section*.55}%
+\contentsline {subsection}{4.2 Ensaio 1: Avaliação Comparativa e Desempenho dos Detectores YOLO (Objetivos Específicos 1 e 2)}{75}{section*.56}%
+\contentsline {subsection}{4.3 Ensaio 2: Validação em Malha Fechada do Filtro EKF (Objetivo Específico 3)}{80}{section*.67}%
+\contentsline {subsection}{4.4 Ensaio 3: Retenção no Campo de Visão e Histerese Visual (Objetivo Específico 4)}{83}{section*.70}%
+\contentsline {subsection}{4.5 Ensaio 4: Controle em Cascata e Alinhamento Autônomo de Guinada (Objetivo Específico 5)}{85}{section*.72}%
+\contentsline {subsection}{4.6 Ensaio 5: Bateria de Monte Carlo da Missão Completa e Avaliação do Acoplamento (Objetivos Específicos 6 e 7)}{86}{section*.74}%
+\contentsline {subsection}{4.7 Síntese dos Resultados e Atendimento aos Objetivos Específicos}{91}{section*.79}%
+\contentsline {section}{\numberline {5}Conclusão}{94}{section*.81}%
+\contentsline {subsection}{5.1 Síntese da Pesquisa e Considerações Gerais}{94}{section*.82}%
+\contentsline {subsection}{5.2 Conclusões sobre os Resultados e Cumprimento dos Objetivos}{95}{section*.83}%
+\contentsline {subsection}{5.3 Contribuições Principais}{97}{section*.84}%
+\contentsline {subsection}{5.4 Limitações da Pesquisa}{97}{section*.85}%
+\contentsline {subsection}{5.5 Trabalhos Futuros}{98}{section*.86}%
+\contentsline {section}{Referências}{100}{section*.87}%
 \contentsfinish 
