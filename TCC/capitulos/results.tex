@@ -95,7 +95,7 @@ As Tabelas~\ref{tab:comparativo_yolo_fase1}, \ref{tab:comparativo_yolo_fase2} e 
 
 As Figuras~\ref{fig:curvas_treino_yolo_fase1}, \ref{fig:curvas_treino_yolo_fase2} e \ref{fig:curvas_treino_yolo_fase3} detalham a evolução das curvas de aprendizagem das arquiteturas selecionadas durante o treinamento nas Fases 1 ($150$ épocas), 2 ($300$ épocas) e 3 ($200$ épocas). Cada painel apresenta as perdas de localização (\textit{box\_loss}), classificação (\textit{cls\_loss}) e focalização distribucional (\textit{dfl\_loss}) nos conjuntos de treinamento e validação, juntamente com a progressão de precisão, revocação (\textit{recall}), $\text{mAP}@50$ e $\text{mAP}@50\text{--}95$.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
 	\centering
 	\captionsetup{justification=centering}
 	\caption{Curvas de aprendizagem do modelo \textit{YOLO26n} na Fase 1 (150 épocas)}
@@ -108,7 +108,7 @@ As Figuras~\ref{fig:curvas_treino_yolo_fase1}, \ref{fig:curvas_treino_yolo_fase2
 	\end{flushleft}
 \end{figure}
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
 	\centering
 	\captionsetup{justification=centering}
 	\caption{Curvas de aprendizagem do modelo \textit{YOLOv10n} na Fase 2 (300 épocas)}
@@ -121,7 +121,7 @@ As Figuras~\ref{fig:curvas_treino_yolo_fase1}, \ref{fig:curvas_treino_yolo_fase2
 	\end{flushleft}
 \end{figure}
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
 	\centering
 	\captionsetup{justification=centering}
 	\caption{Curvas de aprendizagem do modelo \textit{YOLOv10n} na Fase 3 (200 épocas)}
@@ -225,19 +225,19 @@ O \textit{YOLOv10n} foi selecionado como modelo para a Fase 3 por apresentar $\t
 
 A Figura~\ref{fig:predicoes_yolo_tres_fases} apresenta exemplos reais de detecções realizadas pelos modelos selecionados nas três fases operacionais da missão, evidenciando o comportamento das caixas delimitadoras e das pontuações de confiança em diferentes altitudes de voo: na Fase 1 (painel~(a)), o \textit{YOLO26n} detecta a classe \texttt{armadilha} (azul-escuro) mesmo em longa distância e sob sombra projetada pelo VANT; na Fase 2 (painel~(b)), o \textit{YOLOv10n} identifica simultaneamente a tampa (ciano, classe \texttt{armadilha}) e as três alças assimétricas (azul-escuro, classe \texttt{alca}); e na Fase 3 (painel~(c)), entre $0{,}20\text{ m}$ e $0{,}35\text{ m}$, o \textit{YOLOv10n} concentra a detecção no aro circular central (azul-escuro, classe \texttt{Alinhamento}).
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
 	\centering
 	\captionsetup{justification=centering}
 	\caption{Exemplos de detecção dos modelos selecionados: (a) Fase 1 (\textit{YOLO26n}); (b) Fase 2 (\textit{YOLOv10n}); e (c) Fase 3 (\textit{YOLOv10n})}
 	\label{fig:predicoes_yolo_tres_fases}
 	\vspace{0.2cm}
-	\includegraphics[width=0.96\linewidth, trim=20 864 20 65, clip]{figuras/predicoes_validacao_yolo.png}\\[2pt]
-	{\footnotesize (a) Fase 1}\\[8pt]
-	\includegraphics[width=0.96\linewidth, trim=20 443 20 486, clip]{figuras/predicoes_validacao_yolo.png}\\[2pt]
-	{\footnotesize (b) Fase 2}\\[8pt]
-	\includegraphics[width=0.96\linewidth, trim=20 20 20 907, clip]{figuras/predicoes_validacao_yolo.png}\\[2pt]
-	{\footnotesize (c) Fase 3}
-	\vspace{0.2cm}
+	\includegraphics[width=1\linewidth, trim=20 864 20 65, clip]{figuras/predicoes_validacao_yolo.png}\\[2pt]
+	{\footnotesize (a)}\\[8pt]
+	\includegraphics[width=1\linewidth, trim=20 443 20 486, clip]{figuras/predicoes_validacao_yolo.png}\\[2pt]
+	{\footnotesize (b)}\\[8pt]
+	\includegraphics[width=1\linewidth, trim=20 20 20 907, clip]{figuras/predicoes_validacao_yolo.png}\\[2pt]
+	{\footnotesize (c)}
+	\vspace{0.8cm}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
@@ -288,13 +288,35 @@ Complementarmente, o EKF foi avaliado em um voo autônomo simulado no Gazebo Sim
 
 A Figura~\ref{fig:validacao_ekf_4segundos} apresenta os resultados gráficos da avaliação dinâmica e estatística dos filtros: nos painéis~(a) e~(b), observa-se o acompanhamento das estimativas nos eixos horizontais $X$ e $Y$ durante a oclusão transitória de $4{,}0\text{ s}$, a deriva acumulada e o \textit{reset} determinístico em $t = 15{,}50\text{ s}$; o painel~(c) evidencia a continuidade angular sem saltos no cruzamento $\pm 180^\circ$ ($\pm\pi\text{ rad}$) em $S^1$; e o painel~(d) mostra a evolução estatística do erro radial médio ($\pm 1\sigma$) nos $N = 50$ ensaios de Monte Carlo até a reaquisição pós-oclusão.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
 	\centering
 	\captionsetup{justification=centering}
-	\caption{Desempenho dinâmico do Filtro EKF ($N = 50$): (a) eixo $X$; (b) eixo $Y$; (c) continuidade de guinada em $S^1$; e (d) erro radial médio}
+	\caption{Desempenho dinâmico do Filtro EKF ($N = 50$): (a) trajetória no eixo $X$ em ensaio representativo com oclusão transitória e \textit{reset} determinístico; (b) trajetória no eixo $Y$ em ensaio representativo com deriva acumulada na oclusão; (c) continuidade de guinada no cruzamento de $\pm 180^\circ$ em $S^1$; e (d) evolução estatística do erro radial médio ($\pm 1\sigma$) e reaquisição pós-oclusão}
 	\label{fig:validacao_ekf_4segundos}
 	\vspace{0.2cm}
-	\includegraphics[width=0.98\linewidth, trim=10 8 10 50, clip]{figuras/validacao_ekf_4segundos.png}
+	\begin{minipage}[t]{0.49\linewidth}
+		\centering
+		\includegraphics[width=\linewidth, trim=8 327 507 97, clip]{figuras/validacao_ekf_4segundos.png}\\[0.1cm]
+		{\footnotesize (a)}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.49\linewidth}
+		\centering
+		\includegraphics[width=\linewidth, trim=507 327 8 97, clip]{figuras/validacao_ekf_4segundos.png}\\[0.1cm]
+		{\footnotesize (b)}
+	\end{minipage}
+
+	\vspace{0.25cm}
+
+	\begin{minipage}[t]{0.49\linewidth}
+		\centering
+		\includegraphics[width=\linewidth, trim=8 21 507 378, clip]{figuras/validacao_ekf_4segundos.png}\\[0.1cm]
+		{\footnotesize (c)}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.49\linewidth}
+		\centering
+		\includegraphics[width=\linewidth, trim=507 21 8 378, clip]{figuras/validacao_ekf_4segundos.png}\\[0.1cm]
+		{\footnotesize (d)}
+	\end{minipage}
 	\vspace{0.2cm}
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
@@ -316,57 +338,117 @@ A avaliação foi realizada por meio de $60$ missões autônomas independentes d
 
 A Figura~\ref{fig:esquema_histerese_visual} ilustra esquematicamente o mecanismo de histerese visual de duas zonas no plano da imagem e sua lógica de chaveamento da velocidade vertical $v_z$, enquanto um registro real da sobreposição dessa envoltória no ambiente simulado foi apresentado anteriormente na Fig.~\ref{fig:visao_opencv_fase1}.
 
-\begin{figure}[htpb!]
+% ======================================================================
+%  FIGURA 35 — substitui integralmente o bloco \begin{figure}...\end{figure}
+%  original. Não exige nenhuma alteração no preâmbulo: a classe idp-model
+%  já carrega tikz e xcolor, e as bibliotecas necessárias são carregadas
+%  logo abaixo (carregar de novo uma biblioteca já carregada é inofensivo).
+%  Compilação: XeLaTeX/LuaLaTeX (fontspec), como o restante do TCC.
+%  Fonte: herdada do documento (Arial, via \setmainfont da classe).
+%  Sem escala (scale/transform shape): tamanhos de texto fixos e locais.
+% ======================================================================
+\usetikzlibrary{fit,backgrounds,arrows.meta,positioning}
+
+\begin{figure}[H]
 	\centering
 	\captionsetup{justification=centering}
 	\caption{Esquema da histerese visual de duas zonas e chaveamento preventivo da descida}
 	\label{fig:esquema_histerese_visual}
+	
 	\vspace{0.2cm}
+	
+	% ======================================================================
+	%  Figura 35 — Histerese visual de duas zonas e chaveamento da descida
+	%  As zonas são desenhadas em escala: 60 %, 40 % e 29,1 % dos semieixos
+	%  de um quadro 16:9 (1920 x 1080 px), conforme d_max.
+	%  Tipografia: herdada do documento (Arial). Tamanhos locais: 9/8 pt.
+	% ======================================================================
 	\begin{tikzpicture}[
-		>=Latex,
-		font=\small,
-		frameouter/.style={draw=black, very thick, minimum width=13.4cm, minimum height=7.2cm},
-		zoneescape/.style={draw=black, thick, dashed, fill=gray!12, minimum width=10.2cm, minimum height=5.0cm},
-		zonesafe/.style={draw=black, thick, fill=white, minimum width=5.6cm, minimum height=2.85cm},
-		statebox/.style={draw=black, thick, rounded corners=2pt, fill=white, minimum width=4.2cm, minimum height=1.35cm, align=center, font=\footnotesize}
-	]
-		% Campo de visao externo (100%)
-		\node[frameouter] (fov) at (0,0) {};
-		\node[anchor=north, font=\small\bfseries] at (0, 3.35) {Campo de Visão da Câmera (FOV) -- Limite externo ($100\%$)};
-
-		% Zona limite de fuga (60%) + faixa de histerese
-		\node[zoneescape] (esc) at (0,-0.25) {};
-		\node[font=\footnotesize] at (0, 1.72) {Faixa de histerese ($40\%$ a $60\%$): mantém estado atual de descida};
-		\node[font=\footnotesize\bfseries] at (0, -2.28) {Limite de fuga ($d_{\max} = 60\%$ do semieixo)};
-
-		% Zona segura (40%)
-		\node[zonesafe] (safe) at (0,-0.25) {};
-		\node[font=\footnotesize\bfseries] at (0, 0.85) {Zona Segura ($d_{\max} \le 40\%$)};
-
-		% Envoltoria media experimental (29.1%) e centro (totalmente livre de sobreposições)
-		\draw[black, densely dotted, thick] (0,-0.22) circle (0.40cm);
-		\filldraw[black] (0,-0.22) circle (2.0pt);
-		\node[font=\scriptsize, align=center] at (0, -1.08) {Centro óptico ($0\%$) --- Média obs.: $29{,}1\%$};
-
-		% Bloco inferior pontilhado: maquina de chaveamento por histerese (bem mais alto/espaçado)
-		\coordinate (hist_top) at (0, -3.95);
-		\coordinate (hist_bot) at (0, -8.35);
-
-		\node[statebox] (s_desc) at (-4.05,-6.15) {\textbf{Descida Ativa}\\$v_z > 0$ (frenagem gradual)};
-		\node[statebox] (s_pause) at (4.05,-6.15) {\textbf{Descida Pausada}\\$v_z = 0$ (recentragem $XY$)};
-
-		\draw[->, thick] ([yshift=10pt]s_desc.east) -- node[above=5pt, font=\scriptsize, align=center] {$d_{\max} > 60\%$\\(borda de fuga)} ([yshift=10pt]s_pause.west);
-		\draw[->, thick] ([yshift=-10pt]s_pause.west) -- node[below=5pt, font=\scriptsize, align=center] {$d_{\max} \le 40\%$\\(zona segura)} ([yshift=-10pt]s_desc.east);
-
+		% ---------- Isola a figura de estilos globais do documento ---------
+		every node/.style = {}, every path/.style = {},
+		/utils/exec={%
+			\definecolor{f35out}{RGB}{176,58,46}%   além do limite de fuga
+			\definecolor{f35hys}{RGB}{201,138,20}%  faixa de histerese
+			\definecolor{f35saf}{RGB}{46,125,79}%   zona segura
+			\definecolor{f35fov}{RGB}{31,58,95}%    campo de visão
+			\definecolor{f35ink}{RGB}{38,44,52}%    texto e setas
+		},
+		font = \linespread{1}\fontsize{9}{11}\selectfont,
+		lbl/.style  = {font=\linespread{1}\fontsize{8}{9.6}\selectfont,
+			text=f35ink, inner sep=1pt, align=center},
+		lblb/.style = {lbl, font=\linespread{1}\fontsize{8}{9.6}\selectfont\bfseries},
+		state/.style = {draw=#1, fill=#1!7, line width=0.8pt, rounded corners=2pt,
+			minimum width=46mm, minimum height=13mm, align=center,
+			text=black,
+			path picture={\fill[#1] (path picture bounding box.south west)
+				rectangle ([xshift=2.2pt]path picture bounding box.north west);}},
+		flow/.style = {-{Stealth[length=2.6mm, width=1.9mm]},
+			line width=0.75pt, draw=f35ink},
+		group/.style = {draw=black!45, fill=black!2.5, line width=0.6pt,
+			dash pattern=on 4pt off 2.5pt, rounded corners=4pt}
+		]
+		
+		% ---------------- Semieixos do quadro (16:9) e níveis ----------------
+		\pgfmathsetmacro{\HW}{7.2}   % meia largura  (100 %)
+		\pgfmathsetmacro{\HH}{4.05}  % meia altura   (100 %)
+		
+		% Campo de visão (100 %)
+		\draw[fill=f35out!7, draw=f35fov, line width=1pt]
+		(-\HW,-\HH) rectangle (\HW,\HH);
+		% Limite de fuga (60 %)
+		\draw[fill=f35hys!16, draw=f35out, line width=0.8pt, dash pattern=on 4pt off 2pt]
+		({-0.6*\HW},{-0.6*\HH}) rectangle ({0.6*\HW},{0.6*\HH});
+		% Zona segura (40 %)
+		\draw[fill=f35saf!9, draw=f35saf, line width=0.8pt]
+		({-0.4*\HW},{-0.4*\HH}) rectangle ({0.4*\HW},{0.4*\HH});
+		% Envoltória média observada (29,1 %)
+		\draw[draw=f35ink!80, line width=0.6pt, dash pattern=on 0.8pt off 1.4pt]
+		({-0.291*\HW},{-0.291*\HH}) rectangle ({0.291*\HW},{0.291*\HH});
+		
+		% Centro óptico
+		\fill[f35ink] (0,0) circle (2pt);
+		
+		% ------------------------------ Rótulos ------------------------------
+		\node[lblb, text=f35fov] at (0,{0.8*\HH})
+		{Campo de Visão da Câmera (FOV) -- Limite externo ($100\%$)};
+		\node[lbl] at (0,{0.5*\HH})
+		{Faixa de histerese ($40\%$ a $60\%$):\\mantém estado atual de descida};
+		\node[lblb, text=f35saf!75!black] at (0,{0.3455*\HH})
+		{Zona Segura ($d_{\max} \le 40\%$)};
+		\node[lbl] at (0,-0.55)
+		{Centro óptico ($0\%$) ---\\Média obs.: $29{,}1\%$};
+		\node[lblb, text=f35out] at (0,{-0.7*\HH})
+		{Limite de fuga ($d_{\max} = 60\%$ do semieixo)};
+		
+		% ------------------ Lógica de chaveamento (estados) ------------------
+		\coordinate (gtop) at (0,{-\HH-0.75});
+		\node[state=f35saf] (sdesc) at (-4.05,{-\HH-2.45})
+		{\textbf{Descida Ativa}\\$v_z > 0$ (frenagem gradual)};
+		\node[state=f35out] (spause) at (4.05,{-\HH-2.45})
+		{\textbf{Descida Pausada}\\$v_z = 0$ (recentragem $XY$)};
+		
+		\draw[flow] ([yshift=9pt]sdesc.east) --
+		node[lbl, above=4pt] (tup) {$d_{\max} > 60\%$\\(borda de fuga)}
+		([yshift=9pt]spause.west);
+		\draw[flow] ([yshift=-9pt]spause.west) --
+		node[lbl, below=4pt] (tdn) {$d_{\max} \le 40\%$\\(zona segura)}
+		([yshift=-9pt]sdesc.east);
+		
 		\begin{scope}[on background layer]
-			\node[draw=black, dashed, thick, rounded corners=3pt, fit=(hist_top)(hist_bot)(s_desc)(s_pause), inner xsep=18pt, inner ysep=10pt] (grp_hist) {};
+			\node[group, fit=(gtop)(sdesc)(spause)(tup)(tdn), inner xsep=5mm, inner ysep=3mm]
+			(grp) {};
 		\end{scope}
-		\node[anchor=north, font=\footnotesize\bfseries] at ([yshift=-6pt]grp_hist.north) {Lógica de Chaveamento Preventivo por Histerese};
+		\node[lblb, anchor=north] at ([yshift=-2.6mm]grp.north)
+		{Lógica de Chaveamento Preventivo por Histerese};
+		
 	\end{tikzpicture}
+	
 	\vspace{0.2cm}
+	
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
+	
 \end{figure}
 
 A ausência de pausas na descida durante as missões avaliadas está diretamente relacionada ao ajuste da desaceleração vertical aplicada entre $6{,}0\text{ m}$ e $2{,}00\text{ m}$ de altitude. Conforme estabelecido na Eq.~\ref{eq:fator_frenagem}, a velocidade de descida foi reduzida gradualmente de $1{,}50\text{ m/s}$ para $0{,}15\text{ m/s}$ à medida que o drone se aproximava da altitude de transição entre as fases operacionais. Essa redução progressiva proporcionou ao controlador proporcional-derivativo (PD) horizontal tempo suficiente para corrigir os desvios de posicionamento e centralizar a aeronave em relação à armadilha, mantendo o desvio médio do alvo em relação ao centro da imagem em $29{,}1\%$, sem ultrapassar o limite de segurança de $60\%$. Esse comportamento demonstra que o mecanismo de histerese atua como proteção preventiva sem comprometer a fluidez da descida em condições nominais; entretanto, diante de perturbações externas intensas ou erros iniciais acentuados que desloquem o alvo além de $60\%$, o sistema interrompe temporariamente o movimento vertical ($v_z = 0$) até que a centralização horizontal retorne para a zona inferior a $40\%$, reduzindo o risco de perda visual do alvo.
@@ -448,53 +530,98 @@ A taxa de sucesso no encaixe ao término das missões foi de $76{,}7\%$, corresp
 
 A partir do conjunto de erros individuais $\{e_{r,1}, \dots, e_{r,60}\}$, calculam-se duas estatísticas complementares, porém matematicamente distintas: (i) o \textbf{erro radial médio} ($\bar{e}_r$), obtido pela média aritmética simples das distâncias radiais ($\bar{e}_r = \frac{1}{N}\sum_{i=1}^{N} e_{r,i} = 5{,}25 \pm 2{,}74\text{ mm}$ pós-pouso e $3{,}13 \pm 1{,}12\text{ mm}$ pré-\textit{blind drop}); e (ii) a \textbf{raiz do erro quadrático médio} ($\text{RMSE}$), definida por $\text{RMSE} = \sqrt{\frac{1}{N}\sum_{i=1}^{N} e_{r,i}^2} = \sqrt{\frac{1}{N}\sum_{i=1}^{N} (e_{x,i}^2 + e_{y,i}^2)}$. Como o $\text{RMSE}$ eleva os desvios ao quadrado antes da média, atribuindo maior peso aos ensaios de maior dispersão, seu valor é sempre superior ou igual à média aritmética ($\text{RMSE} \ge \bar{e}_r$). Comparando diretamente os valores quadráticos obtidos com o critério estipulado no Objetivo Específico 6 ($\text{RMSE} \le 8{,}00\text{ mm}$), verifica-se que tanto o $\text{RMSE}$ em voo pré-\textit{blind drop} ($3{,}33\text{ mm}$) quanto o $\text{RMSE}$ terminal pós-pouso ($\mathbf{5{,}92\text{ mm}}$) atendem com folga ao limite de projeto. A Figura~\ref{fig:esquema_calculo_erro_pitagoras} ilustra geometricamente o cálculo de $e_{r,i}$ para um ponto de pouso representativo e resume a relação entre $\bar{e}_r$ e $\text{RMSE}$.
 
-\begin{figure}[htpb!]
+% ======================================================================
+%  FIGURA 36 — substitui integralmente o bloco \begin{figure}...\end{figure}
+%  original. Não exige nenhuma alteração no preâmbulo: a classe idp-model
+%  já carrega tikz e xcolor, e as bibliotecas necessárias são carregadas
+%  logo abaixo (carregar de novo uma biblioteca já carregada é inofensivo).
+%  Compilação: XeLaTeX/LuaLaTeX (fontspec), como o restante do TCC.
+%  Fonte: herdada do documento (Arial, via \setmainfont da classe).
+%  Sem escala (scale/transform shape): tamanhos de texto fixos e locais.
+% ======================================================================
+\usetikzlibrary{fit,backgrounds,arrows.meta,positioning}
+
+\begin{figure}[H]
 	\centering
 	\captionsetup{justification=centering}
 	\caption{Esquema geométrico do cálculo do erro radial de posicionamento por Teorema de Pitágoras}
 	\label{fig:esquema_calculo_erro_pitagoras}
+	
 	\vspace{0.2cm}
+	
+	% ======================================================================
+	%  Figura 36 — Erro radial de posicionamento (Teorema de Pitágoras)
+	%  Tipografia: herdada do documento (Arial). Tamanhos locais: 9/8 pt.
+	% ======================================================================
 	\begin{tikzpicture}[
-		>=Latex,
-		font=\small,
-		scale=0.95, transform shape
-	]
-		% Plano cartesiano de erro centrado na armadilha
-		\draw[->, thin, black!75] (-3.8,0) -- (4.5,0) node[right=3pt, font=\footnotesize] {$e_x\text{ (mm)}$};
-		\draw[->, thin, black!75] (0,-3.8) -- (0,4.2) node[above=3pt, font=\footnotesize] {$e_y\text{ (mm)}$};
-
-		% Circulo de tolerancia r = 8.0 mm
-		\draw[black, dashed, thick] (0,0) circle (3.4cm);
-		\node[font=\footnotesize, fill=white, inner sep=2pt] at (-2.35, -3.15) {Tolerância: $r = 8{,}0\text{ mm}$};
-
-		% Centro da armadilha (0,0) no quadrante III totalmente livre
-		\draw[black, very thick] (-0.15,0) -- (0.15,0) (0,-0.15) -- (0,0.15);
-		\node[anchor=north east, font=\footnotesize, align=right] at (-0.25, -0.30) {\textbf{Centro da armadilha}\\$(0,\;0)$};
-
-		% Ponto de repouso do VANT P_i = (2.6, 2.0) dentro da tolerancia
-		\coordinate (P) at (2.6, 2.0);
-		\coordinate (Px) at (2.6, 0);
-
-		% Catetos ortogonais (Pitagoras) e simbolo de angulo reto
-		\draw[black, thick, densely dashed] (0,0) -- node[midway, below=5pt, font=\small] {$e_{x,i}$} (Px);
-		\draw[black, thick, densely dashed] (Px) -- node[midway, right=5pt, font=\small] {$e_{y,i}$} (P);
-		\draw[black, thin] (2.35,0) -- (2.35,0.25) -- (2.6,0.25);
-
-		% Hipotenusa (distancia radial euclidiana) e rotulo limpo no quadrante II sem cruzar eixo Y
-		\draw[->, very thick, black] (0,0) -- (P);
-		\draw[<-, thin, black!75] (1.25, 0.96) -- (-0.45, 2.15) node[above left, draw=black!50, fill=white, rounded corners=2pt, inner sep=4pt, font=\footnotesize, align=center] {$e_{r,i} = \sqrt{e_{x,i}^2 + e_{y,i}^2}$};
-		\filldraw[black] (P) circle (2.6pt);
-		\node[anchor=south west, font=\footnotesize, align=left] at (2.75, 2.10) {\textbf{Ponto de pouso do VANT}\\$(e_{x,i},\; e_{y,i})$};
+		% ---------- Isola a figura de estilos globais do documento ---------
+		every node/.style = {}, every path/.style = {},
+		/utils/exec={%
+			\definecolor{f36tol}{RGB}{46,125,79}%   região de tolerância
+			\definecolor{f36leg}{RGB}{44,111,172}%  catetos (componentes)
+			\definecolor{f36hyp}{RGB}{192,101,31}%  hipotenusa (erro radial)
+			\definecolor{f36vnt}{RGB}{106,76,147}%  ponto de pouso do VANT
+			\definecolor{f36ink}{RGB}{38,44,52}%    eixos e texto
+		},
+		font = \linespread{1}\fontsize{9}{11}\selectfont,
+		axis/.style = {-{Stealth[length=2.2mm, width=1.6mm]},
+			line width=0.6pt, draw=f36ink!80},
+		lbl/.style  = {font=\linespread{1}\fontsize{8}{9.6}\selectfont,
+			text=f36ink, inner sep=1.5pt}
+		]
+		
+		\pgfmathsetmacro{\TolR}{4.2}      % raio de tolerância (r = 8,0 mm)
+		\coordinate (O)  at (0,0);         % centro da armadilha
+		\coordinate (P)  at (3.0,2.25);     % ponto de pouso do VANT (interno)
+		\coordinate (Px) at (3.0,0);
+		
+		% --------------------- Região de tolerância --------------------------
+		\draw[fill=f36tol!7, draw=f36tol, line width=0.8pt,
+		dash pattern=on 4pt off 2pt] (O) circle (\TolR);
+		\draw[f36tol, line width=0.5pt] (O) -- (135:\TolR);
+		\node[lbl, anchor=south east, text=f36tol!75!black] at (135:\TolR)
+		{Tolerância: $r = 8{,}0$ mm};
+		
+		% ------------------------------- Eixos -------------------------------
+		\draw[axis] (-4.7,0) -- (5.5,0) node[right=2pt, lbl] {$e_x$ (mm)};
+		\draw[axis] (0,-4.7) -- (0,5.2) node[above=2pt, lbl] {$e_y$ (mm)};
+		
+		% ------------------------ Centro da armadilha ------------------------
+		\draw[f36ink, line width=1.2pt] (-0.16,0) -- (0.16,0) (0,-0.16) -- (0,0.16);
+		\node[lbl, anchor=north east, align=right] at (-0.22,-0.28)
+		{\textbf{Centro da armadilha}\\$(0,\;0)$};
+		
+		% ------------------- Catetos e ângulo reto ---------------------------
+		\draw[f36leg, line width=0.9pt, dash pattern=on 3pt off 1.6pt]
+		(O) -- node[below=3pt, text=f36leg!80!black] {$e_{x,i}$} (Px);
+		\draw[f36leg, line width=0.9pt, dash pattern=on 3pt off 1.6pt]
+		(Px) -- node[right=3pt, text=f36leg!80!black] {$e_{y,i}$} (P);
+		\draw[f36leg, line width=0.5pt] (2.75,0) -- (2.75,0.25) -- (3.0,0.25);
+		
+		% -------------- Hipotenusa: distância radial euclidiana --------------
+		\draw[-{Stealth[length=2.8mm, width=2mm]}, line width=1.3pt, draw=f36hyp]
+		(O) -- node[sloped, above=2pt, lbl, text=f36hyp!75!black, pos=0.5]
+		{$e_{r,i} = \sqrt{e_{x,i}^2 + e_{y,i}^2}$} (P);
+		
+		% ------------------------ Ponto de pouso -----------------------------
+		\fill[f36vnt] (P) circle (2.8pt);
+		\draw[line width=0.4pt, draw=f36ink!80] (P) -- (3.75,3.3);
+		\node[lbl, anchor=south west, align=left] at (3.75,3.23)
+		{\textbf{Ponto de pouso do VANT}\\$(e_{x,i},\; e_{y,i})$};
+		
 	\end{tikzpicture}
+	
 	\vspace{0.2cm}
+	
 	\begin{flushleft}
 		\footnotesize Fonte: elaboração própria.
 	\end{flushleft}
+	
 \end{figure}
 
 A distribuição dos erros finais de posicionamento nos eixos $x$ e $y$ ao longo de todas as $60$ missões é apresentada no gráfico de dispersão da Fig.~\ref{fig:dispersao_pousos_monte_carlo}, confirmando visualmente que a maioria expressiva dos pontos de pouso ($46$ de $60$, ou $76{,}7\%$) concentrou-se no interior do círculo correspondente à tolerância geométrica de $r = 8{,}0\text{ mm}$.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
 	\centering
 	\captionsetup{justification=centering}
 	\caption{Diagrama de dispersão dos pontos finais de pouso nos 60 ensaios de Monte Carlo}
@@ -515,7 +642,7 @@ Um aspecto relevante identificado na análise dos resultados foi a discrepância
 
 O aumento de aproximadamente $2{,}1\text{ mm}$ na média entre as duas medições está associado a efeitos aerodinâmicos e mecânicos presentes na etapa terminal da descida. Entre os fenômenos que contribuem para esse comportamento destaca-se o efeito solo (\textit{Ground Effect}), estudado em aeronaves multirrotores por Sanchez-Cuevas, Heredia e Ollero~\cite{sanchezcuevas2017ground}. Quando o octocóptero X8 opera a distâncias inferiores a $25\text{ cm}$ da superfície superior da armadilha, o fluxo de ar gerado pelas oito hélices interage com essa superfície rígida, produzindo alterações na distribuição de pressão e escoamentos recirculantes capazes de provocar pequenos deslocamentos laterais. Para reduzir a influência dessas perturbações, implementou-se a descida vertical em \textit{blind drop} a $0{,}80\text{ m/s}$ com posição horizontal fixada no referencial \texttt{LOCAL\_NED}; contudo, após o toque inicial, pequenos deslizamentos de $1$ a $2\text{ mm}$ ainda podem ocorrer até o reconhecimento do pouso e o desarmamento dos motores pelo piloto automático. Nos $14$ ensaios com erro final entre $8{,}1\text{ mm}$ e $11{,}04\text{ mm}$, a base da garra encostou na borda externa das alças e, dado o critério geométrico estrito de $\le 8{,}0\text{ mm}$, esses casos foram classificados como falhas. A Figura~\ref{fig:acoplamento_terminal_gazebo} ilustra o acoplamento terminal após o pouso bem-sucedido no simulador.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
 	\centering
 	\captionsetup{justification=centering}
 	\caption{Acoplamento terminal entre a interface ventral do VANT e a alça da armadilha no ambiente simulado}

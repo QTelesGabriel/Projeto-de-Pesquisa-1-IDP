@@ -24,148 +24,234 @@ O desenvolvimento da pesquisa foi estruturado em seis etapas metodológicas sequ
 
 Para operacionalizar essas etapas e coordenar a missão autônoma de descida e captura, o sistema foi estruturado em uma arquitetura em malha fechada organizada em camadas hierárquicas multi-taxa (\textit{multi-rate}), detalhada no diagrama da Fig.~\ref{fig:arquitetura_geral_sistema}.
 
-\begin{figure}[htpb!]
-    \centering
-    \captionsetup{justification=centering}
+\usetikzlibrary{positioning,fit,backgrounds,arrows.meta}
 
-    \caption{Arquitetura em malha fechada e fluxo operacional em três fases do sistema}
-    \label{fig:arquitetura_geral_sistema}
-
-    \vspace{0.2cm}
-
-    \begin{tikzpicture}[
-        scale=0.62, transform shape,
-        >=Stealth,
-        box/.style={draw=black, fill=white, thick, rounded corners=3pt, align=center, font=\footnotesize, minimum height=1.45cm, inner sep=5pt},
-        box_fase/.style={draw=black, fill=white, thick, rounded corners=3pt, align=left, font=\footnotesize, text width=4.65cm, inner sep=7pt},
-        groupbox/.style={draw=black!80, dashed, thick, rounded corners=4pt, fill=gray!5},
-        subgroup/.style={draw=black!65, dotted, thick, rounded corners=3pt, fill=white},
-        line/.style={draw=black, thick, ->},
-        feedline/.style={draw=black!85, thick, dashed, ->}
-    ]
-
-        % Espaçadores superiores exclusivos para títulos dos agrupamentos
-        \coordinate (top_ros) at (-1.0, 16.5);
-        \coordinate (top_perc) at (-0.8, 15.35);
-        \coordinate (top_low) at (5.0, 0.35);
-
-        % =========================================================================
-        % NÍVEL 1: PERCEPÇÃO VISUAL E RECONSTRUÇÃO 3D (y = 13.7)
-        % =========================================================================
-        \node[box, text width=2.8cm] (cam) at (0.6, 13.7) {\textbf{Câmera Nadir}\\Aquisição Óptica\\Gimbal Estabilizado};
-        \node[box, text width=3.0cm] (yolo) at (6.0, 13.7) {\textbf{Detecção YOLO}\\Três Redes Dedicadas\\Caixa $(u,v)$};
-        \node[box, text width=2.8cm] (ekf) at (11.4, 13.7) {\textbf{Filtro EKF}\\Atenuação de Ruído\\Predição de Estados};
-        \node[box, text width=2.85cm] (pinhole) at (16.8, 13.7) {\textbf{Pinhole 3D}\\Projeção Inversa\\Erro $(\Delta X, \Delta Y)$};
-
-        % Conexões horizontais do Nível 1 (setas amplas >= 2,2 cm livres)
-        \draw[line] (cam) -- node[midway, above=5pt, font=\scriptsize, align=center] {Quadros\\($20\text{ FPS}$)} (yolo);
-        \draw[line] (yolo) -- node[midway, above=5pt, font=\scriptsize] {Pixel $(u,v)$} (ekf);
-        \draw[line] (ekf) -- node[midway, above=5pt, font=\scriptsize] {Filtrado $(\tilde{u},\tilde{v})$} (pinhole);
-
-        % =========================================================================
-        % NÍVEL 2: DECISÃO E CONTROLE OPERACIONAL EM TRÊS FASES (y = 8.1)
-        % =========================================================================
-        \node[box_fase] (fase1) at (2.1, 8.1) {
-            \textbf{FASE 1: Funil Ótico}\\
-            \textbf{($20{,}0\text{ m}$ a $2{,}00\text{ m}$)}\\
-            $\bullet$ Modelo YOLO26n (Armadilha)\\
-            $\bullet$ Histerese ($40\%$ e $60\%$ FOV)\\
-            $\bullet$ Frenagem ($6{,}0\text{ m} \to 2{,}0\text{ m}$)
-        };
-
-        \node[box_fase] (fase2) at (8.7, 8.1) {
-            \textbf{FASE 2: Guinada}\\
-            \textbf{($2{,}00\text{ m}$ a $0{,}35\text{ m}$; alinh. $1{,}50\text{ m}$)}\\
-            $\bullet$ YOLOv10n (Alças e tampa)\\
-            $\bullet$ Estimador EKF em $S^1$ ($\pm 180^\circ$)\\
-            $\bullet$ Alinhamento $|e_\psi| \le 1{,}0^\circ$
-        };
-
-        \node[box_fase] (fase3) at (15.3, 8.1) {
-            \textbf{FASE 3: Ajuste Fino c/ Offset}\\
-            \textbf{($0{,}35\text{ m}$ a $0{,}20\text{ m}$)}\\
-            $\bullet$ YOLOv10n (\textit{Alinhamento})\\
-            $\bullet$ Compensação ($+42{,}16\text{ mm}$)\\
-            $\bullet$ Ancoragem $\le 5\text{ mm}$ / \textit{Blind Drop}
-        };
-
-        % Corredor horizontal bem espaçado de ramificação do Pinhole 3D (y = 11.75 -> y = 9.45)
-        \coordinate (split_pinhole) at (16.8, 11.75);
-        \draw[thick] (pinhole.south) -- (split_pinhole);
-        \draw[line] (split_pinhole) -| (fase3.north) node[pos=0.75, right=5pt, font=\scriptsize, align=left] {$0{,}35\text{ m} \ge Z$\\$> 0{,}20\text{ m}$};
-        \draw[line] (split_pinhole) -- (8.7, 11.75) -- (fase2.north) node[midway, right=5pt, font=\scriptsize, align=left] {$2{,}00\text{ m} \ge Z$\\$> 0{,}35\text{ m}$};
-        \draw[line] (8.7, 11.75) -- (2.1, 11.75) -- (fase1.north) node[midway, right=5pt, font=\scriptsize, align=left] {$20{,}0\text{ m} \ge Z$\\$> 2{,}00\text{ m}$};
-
-        % =========================================================================
-        % NÍVEL 3: CONTROLADOR CINEMÁTICO PD EM CASCATA (y = 3.8)
-        % =========================================================================
-        \node[box, text width=16.8cm] (pd) at (8.7, 3.8) {
-            \textbf{Controlador Cinemático PD em Cascata e Gerador de Trajetória}\\
-            Cálculo das velocidades translacionais $(v_x, v_y, v_z)$ e taxa de guinada ($r = \dot{\psi}$) adaptadas a cada fase
-        };
-
-        % Setas longas (>= 2,3 cm) entre Fases e Controlador PD
-        \draw[line] (fase1.south) -- node[midway, right=5pt, font=\scriptsize, align=left] {Velocidade $v_z$\\e histerese} (fase1.south |- pd.north);
-        \draw[line] (fase2.south) -- node[midway, right=5pt, font=\scriptsize, align=left] {Controle de \textit{yaw}\\$\dot{\psi} = r$} (fase2.south |- pd.north);
-        \draw[line] (fase3.south) -- node[midway, right=5pt, font=\scriptsize, align=left] {\textit{Offset} $+42{,}16\text{ mm}$\\e ancoragem} (fase3.south |- pd.north);
-
-        % =========================================================================
-        % NÍVEL 4: ATUAÇÃO, PILOTO AUTOMÁTICO E SIMULAÇÃO FÍSICA (y = -1.3)
-        % =========================================================================
-        \node[box, text width=3.3cm] (mavlink) at (2.1, -1.3) {\textbf{Ponte MAVLink}\\Envio de \textit{Setpoints}\\Comandos locais NED};
-        \node[box, text width=4.4cm] (ardupilot) at (8.7, -1.3) {\textbf{ArduPilot SITL ($400\text{ Hz}$)}\\Malha Fechada de Atitude\\Controle de Motores (PWM)};
-        \node[box, text width=4.0cm] (gazebo) at (15.3, -1.3) {\textbf{Simulador Gazebo ($1000\text{ Hz}$)}\\Física do Multirrotor ($1\text{ ms}$)\\Câmera e Alvo no Solo};
-
-        % Agrupamentos em blocos pontilhados/tracejados (Camada ROS 2 vs Baixo Nível)
-        \begin{scope}[on background layer]
-            \node[subgroup, fit=(top_perc)(cam)(yolo)(ekf)(pinhole), inner xsep=0.40cm, inner ysep=0.45cm] (grp_perc) {};
-            \node[groupbox, fit=(top_ros)(grp_perc)(fase1)(fase2)(fase3)(pd), inner xsep=0.60cm, inner ysep=0.50cm] (grp_ros) {};
-            \node[groupbox, fit=(top_low)(ardupilot)(gazebo), inner xsep=0.55cm, inner ysep=0.45cm] (grp_low) {};
-        \end{scope}
-
-        \node[anchor=north west, font=\footnotesize\bfseries] at ([xshift=8pt, yshift=-5pt]grp_ros.north west)
-            {Camada Superior -- Computador Auxiliar / ROS~2 ($20\text{ Hz}$)};
-        \node[anchor=north west, font=\scriptsize\bfseries] at ([xshift=6pt, yshift=-4pt]grp_perc.north west)
-            {Percepção Visual e Estimação de Estados};
-        \node[anchor=north west, font=\footnotesize\bfseries] at ([xshift=8pt, yshift=-5pt]grp_low.north west)
-            {Camada Inferior -- Piloto Automático e Simulação Física};
-
-        % Conexões longas Nível 3 -> Nível 4 (corredor vertical amplo ~2,0 cm entre blocos)
-        \draw[line] (mavlink.north |- pd.south) -- node[midway, right=6pt, font=\scriptsize, align=left] {\textit{Setpoints} $(v_x,v_y,v_z,r)$} (mavlink.north);
-        \draw[line] (mavlink) -- node[midway, above=5pt, font=\scriptsize, align=center] {Comandos\\MAVLink} (ardupilot);
-        \draw[line] (ardupilot) -- node[midway, above=5pt, font=\scriptsize, align=center] {Sinais\\PWM} (gazebo);
-
-        % =========================================================================
-        % MALHAS DE REALIMENTAÇÃO EXTERNAS (BEM AFASTADAS DOS BLOCOS)
-        % =========================================================================
-        \draw[feedline] (gazebo.east) -- (19.6, -1.3) |- node[pos=0.25, right=5pt, font=\scriptsize, align=left] {Telemetria\\Altitude $Z$} (pinhole.east);
-        \draw[feedline] (gazebo.south) -- (15.3, -3.4) -- node[midway, below=5pt, font=\scriptsize] {Fluxo de vídeo da cena virtual no Gazebo ($20\text{ FPS}$)} (-2.4, -3.4) |- (cam.west);
-
-    \end{tikzpicture}
-
-    \vspace{0.2cm}
-
-    \begin{flushleft}
-        \footnotesize Fonte: elaboração própria.
-    \end{flushleft}
+\begin{figure}[H]
+	\centering
+	\captionsetup{justification=centering}
+	\caption{Arquitetura em malha fechada e fluxo operacional em três fases do sistema}
+	\label{fig:arquitetura_geral_sistema}
+	
+	\vspace{0.2cm}
+	
+	\begin{tikzpicture}[
+		% ---------- Isola a figura de estilos globais do documento ---------
+		every node/.style = {}, every path/.style = {},
+		% ---------- Paleta funcional (contorno; preenchimento = 7 %) --------
+		/utils/exec={%
+			\definecolor{agperc}{RGB}{23,128,126}%  percepção visual / estimação
+			\definecolor{agfase}{RGB}{44,111,172}%  decisão / fases operacionais
+			\definecolor{agpd}{RGB}{31,58,95}%      controle cinemático PD
+			\definecolor{agmav}{RGB}{192,101,31}%   ponte MAVLink
+			\definecolor{agardu}{RGB}{46,125,79}%   piloto automático / atuação
+			\definecolor{aggaz}{RGB}{106,76,147}%   simulação física / planta
+			\definecolor{agink}{RGB}{38,44,52}%     setas e rótulos
+		},
+		% ---------- Bloco padrão com faixa lateral -------------------------
+		blk/.style = {
+			draw = #1, fill = #1!7, line width = 0.8pt,
+			rounded corners = 2pt,
+			minimum height = 13mm,
+			align = center,
+			inner xsep = 1.5mm, inner ysep = 1.5mm,
+			font = \linespread{1}\fontsize{6.4}{8.0}\selectfont, text = black,
+			path picture = {
+				\fill[solid, #1] (path picture bounding box.south west)
+				rectangle ([xshift=2.2pt]path picture bounding box.north west);
+			}
+		},
+		% ---------- Bloco de fase operacional (alinhado à esquerda) --------
+		blkfase/.style = {
+			blk = #1,
+			align = left,
+			text width = 36.5mm,
+			minimum height = 21.5mm,
+			inner xsep = 2.2mm, inner ysep = 1.7mm,
+			font = \linespread{1.05}\fontsize{6.5}{8.1}\selectfont
+		},
+		% ---------- Conectores ---------------------------------------------
+		flow/.style  = {-{Stealth[length=2.3mm, width=1.7mm]},
+			line width = 0.75pt, draw = agink},
+		fback/.style = {flow, dash pattern = on 3.2pt off 2.2pt},
+		lbl/.style   = {font = \linespread{1}\fontsize{6.1}{7.4}\selectfont,
+			text = agink, inner sep = 1.1pt},
+		% ---------- Títulos e agrupamentos ---------------------------------
+		grptitle/.style = {font = \linespread{1}\fontsize{7.2}{8.6}\selectfont\bfseries,
+			text = agink, inner sep = 0pt},
+		group/.style = {draw = black!45, fill = black!2.5,
+			line width = 0.6pt, dash pattern = on 4pt off 2.5pt,
+			rounded corners = 4pt},
+		subgroup/.style = {draw = black!45, fill = white,
+			line width = 0.55pt, dash pattern = on 2pt off 1.8pt,
+			rounded corners = 3pt}
+		]
+		
+		% ===================================================================
+		% NÍVEL 1: PERCEPÇÃO VISUAL E RECONSTRUÇÃO 3D (posicionamento relativo)
+		% ===================================================================
+		\node[blk=agperc] (cam) {%
+			\textbf{Câmera Nadir}\\Aquisição Óptica\\Gimbal Estabilizado};
+		
+		\node[blk=agperc, right=11.5mm of cam] (yolo) {%
+			\textbf{Detecção YOLO}\\Três Redes Dedicadas\\Caixa $(u,v)$};
+		
+		\node[blk=agperc, right=11.5mm of yolo] (pinhole) {%
+			\textbf{Pinhole 3D}\\Projeção Inversa\\Erro Bruto $(x_m, y_m)$};
+		
+		\node[blk=agperc, right=11.5mm of pinhole] (ekf) {%
+			\textbf{Filtro EKF}\\Atenuação e Predição\\Estado $(\Delta X, \Delta Y)$};
+		
+		\draw[flow] (cam)     -- node[lbl, midway, above=1.2mm, align=center] {Quadros\\($20\text{ FPS}$)} (yolo);
+		\draw[flow] (yolo)    -- node[lbl, midway, above=1.2mm, align=center] {Pixel\\$(u,v)$} (pinhole);
+		\draw[flow] (pinhole) -- node[lbl, midway, above=1.2mm, align=center] {Métrico\\$(x_m, y_m)$} (ekf);
+		
+		% Títulos da camada superior e subgrupo de percepção
+		\node[grptitle, font=\linespread{1}\fontsize{6.6}{8.0}\selectfont\bfseries,
+		anchor=south west] (ttl_perc)
+		at ([yshift=2.6mm]cam.north west)
+		{Percepção Visual e Estimação de Estados};
+		
+		\node[grptitle, anchor=south west] (ttl_ros)
+		at ([xshift=-2mm, yshift=4.6mm]ttl_perc.north west)
+		{Camada Superior -- Computador Auxiliar / ROS~2 ($20\text{ Hz}$)};
+		
+		% ===================================================================
+		% NÍVEL 2: DECISÃO E CONTROLE OPERACIONAL EM TRÊS FASES
+		% ===================================================================
+		\node[blkfase=agfase, anchor=north west] (fase1)
+		at ([yshift=-18.5mm]cam.south west) {%
+			\textbf{FASE 1: Funil Ótico}\\
+			\textbf{(até $20{,}0\text{ m}$ a $2{,}00\text{ m}$)}\\
+			$\bullet$ Modelo YOLO26n (Armadilha)\\
+			$\bullet$ Histerese ($40\%$ e $60\%$ FOV)\\
+			$\bullet$ Frenagem ($6{,}0\text{ m} \to 2{,}0\text{ m}$)};
+		
+		\node[blkfase=agfase, right=4mm of fase1] (fase2) {%
+			\textbf{FASE 2: Guinada e \textit{Offset}}\\
+			\textbf{($2{,}00\text{ m}$ a $0{,}35\text{ m}$; alinh. $1{,}50\text{ m}$)}\\
+			$\bullet$ YOLOv10n (Alças e tampa)\\
+			$\bullet$ EKF $S^1$ ($|e_\psi| \le 1{,}0^\circ$ a $1{,}50\text{ m}$)\\
+			$\bullet$ \textit{Offset} ($+42{,}16\text{ mm}$) pós-giro};
+		
+		\node[blkfase=agfase, right=4mm of fase2] (fase3) {%
+			\textbf{FASE 3: Ajuste Fino e Pouso}\\
+			\textbf{($0{,}35\text{ m}$ a $0{,}20\text{ m}$ + pouso)}\\
+			$\bullet$ YOLOv10n (\textit{Alinhamento})\\
+			$\bullet$ \textit{Offset} res. ($+0{,}24/+0{,}88\text{ mm}$)\\
+			$\bullet$ Ancor. $\le 5\text{ mm}$ / \textit{Blind Drop}};
+		
+		% Barramento horizontal de ramificação do Filtro EKF (saída métrica filtrada)
+		\coordinate (bus_y) at ([yshift=-5.5mm]cam.south);
+		\draw[line width=0.75pt, draw=agink]
+		(ekf.south) -- (ekf.south |- bus_y) -- (fase1.north |- bus_y);
+		\draw[flow] (fase1.north |- bus_y)
+		-- node[lbl, midway, right=1.3mm, align=left] {$Z > 2{,}00\text{ m}$\\($Z_0 \le 20{,}0\text{ m}$)}
+		(fase1.north);
+		\draw[flow] (fase2.north |- bus_y)
+		-- node[lbl, midway, right=1.3mm, align=left] {$2{,}00\text{ m} \ge Z$\\$> 0{,}35\text{ m}$}
+		(fase2.north);
+		\draw[flow] (fase3.north |- bus_y)
+		-- node[lbl, midway, right=1.3mm, align=left] {$0{,}35\text{ m} \ge Z$\\(ancor. $0{,}20\text{ m}$)}
+		(fase3.north);
+		
+		% ===================================================================
+		% NÍVEL 3: CONTROLADOR CINEMÁTICO PD EM CASCATA
+		% ===================================================================
+		\node[blk=agpd, below=12mm of fase2, minimum width=130.7mm, minimum height=11.5mm] (pd) {%
+			\textbf{Controlador Cinemático PD em Cascata e Gerador de Trajetória}\\
+			Cálculo das velocidades translacionais $(v_x, v_y, v_z)$ e taxa de guinada ($r = \dot{\psi}$) adaptadas a cada fase};
+		
+		\draw[flow] (fase1.south) -- node[lbl, midway, right=1.3mm, align=left] {Velocidade $v_z$\\e histerese} (fase1.south |- pd.north);
+		\draw[flow] (fase2.south) -- node[lbl, midway, right=1.3mm, align=left] {Guinada ($\dot{\psi}=r$)\\e \textit{offset} $+42{,}16\text{ mm}$} (fase2.south |- pd.north);
+		\draw[flow] (fase3.south) -- node[lbl, midway, right=1.3mm, align=left] {Ajuste no aro,\\ancor. e \textit{Blind Drop}} (fase3.south |- pd.north);
+		
+		% Agrupamentos superiores (grp_ros desenhado antes para não encobrir grp_perc)
+		\begin{scope}[on background layer]
+			\node[group, fit=(ttl_ros)(ttl_perc)(cam)(ekf)(fase1)(fase3)(pd),
+			inner xsep=4.2mm, inner ysep=3mm] (grp_ros) {};
+			\node[subgroup, fit=(ttl_perc)(cam)(yolo)(pinhole)(ekf),
+			inner xsep=2mm, inner ysep=2.2mm] (grp_perc) {};
+		\end{scope}
+		
+		% ===================================================================
+		% NÍVEL 4: ATUAÇÃO, PILOTO AUTOMÁTICO E SIMULAÇÃO FÍSICA
+		% ===================================================================
+		\coordinate (mav_ref) at (fase1.west |- grp_ros.south);
+		\node[blk=agmav, minimum width=30mm, anchor=north west] (mavlink)
+		at ([yshift=-11.5mm]mav_ref) {%
+			\textbf{Ponte MAVLink}\\Envio de \textit{Setpoints}\\Quadros \texttt{BODY}/\texttt{LOCAL NED}};
+		
+		\node[blk=agardu, minimum width=34.5mm, right=15mm of mavlink] (ardupilot) {%
+			\textbf{ArduPilot SITL ($400\text{ Hz}$)}\\Malha Fechada de Atitude\\Controle de Motores (PWM)};
+		
+		\node[blk=aggaz, minimum width=34.5mm, right=14mm of ardupilot] (gazebo) {%
+			\textbf{Simulador Gazebo ($1000\text{ Hz}$)}\\Física do Multirrotor ($1\text{ ms}$)\\Câmera e Alvo no Solo};
+		
+		\node[grptitle, anchor=south west] (ttl_low)
+		at ([yshift=2.6mm]ardupilot.north west)
+		{Camada Inferior -- Piloto Automático e Simulação Física};
+		
+		\begin{scope}[on background layer]
+			\node[group, fit=(ttl_low)(ardupilot)(gazebo),
+			inner xsep=2.8mm, inner ysep=2.6mm] (grp_low) {};
+		\end{scope}
+		
+		% Conexões Nível 3 -> Nível 4 e encadeamento inferior
+		\coordinate (setp_ref) at (mavlink.north |- grp_ros.south);
+		\draw[flow] (mavlink.north |- pd.south) -- (mavlink.north);
+		\node[lbl, anchor=west, align=left]
+		at ([xshift=1.4mm, yshift=-5.8mm]setp_ref)
+		{\textit{Setpoints} NED\\$(v_x,v_y,v_z,r)$ / trava};
+		
+		\draw[flow] (mavlink) -- (ardupilot);
+		\node[lbl, anchor=south, align=center]
+		at ([xshift=6.6mm, yshift=1.1mm]mavlink.east)
+		{Comandos\\MAVLink};
+		
+		\draw[flow] ([yshift=2.2mm]ardupilot.east) -- node[lbl, midway, above=0.8mm, align=center] {PWM} ([yshift=2.2mm]gazebo.west);
+		\draw[fback] ([yshift=-2.2mm]gazebo.west) -- node[lbl, midway, below=0.8mm, align=center] {Sensores} ([yshift=-2.2mm]ardupilot.east);
+		
+		% ===================================================================
+		% MALHAS DE REALIMENTAÇÃO EXTERNAS
+		% ===================================================================
+		\coordinate (fb_pin_top) at ([yshift=3.8mm]pinhole.north);
+		\coordinate (fb_r_bot) at (grp_ros.east |- grp_low.east);
+		\coordinate (fb_r_top) at (grp_ros.east |- fb_pin_top);
+		\draw[fback] (grp_low.east) -- ([xshift=7.5mm]fb_r_bot)
+		-- node[lbl, pos=0.47, fill=white, inner sep=1.4pt, align=center] {Telemetria\\Altitude $Z$\\(ArduPilot)}
+		([xshift=7.5mm]fb_r_top) -- (fb_pin_top) -- (pinhole.north);
+		
+		\coordinate (fb_b) at ([yshift=-5.5mm]grp_low.south);
+		\coordinate (fb_l) at ([xshift=-4.5mm]grp_ros.west);
+		\draw[fback] (gazebo.south) -- (gazebo.south |- fb_b)
+		-- node[lbl, midway, below=1.2mm] {Fluxo de vídeo da cena virtual no Gazebo ($20\text{ FPS}$)}
+		(fb_l |- fb_b) -- (fb_l |- cam) -- (cam.west);
+		
+	\end{tikzpicture}
+	
+	\vspace{0.2cm}
+	
+	\begin{flushleft}
+		\footnotesize Fonte: elaboração própria.
+	\end{flushleft}
 \end{figure}
 
-A arquitetura ilustrada na Fig.~\ref{fig:arquitetura_geral_sistema} organiza o sistema em duas grandes camadas funcionais integradas em malha fechada multi-taxa (\textit{multi-rate}), operando em três frequências coordenadas. Na camada superior, executada a $20\text{ Hz}$ no computador auxiliar via ROS~2, concentram-se a percepção visual baseada em redes YOLO, a filtragem estocástica via Filtro de Kalman Estendido (EKF), a reconstrução métrica pelo modelo \textit{Pinhole}, a lógica de transição entre as três fases operacionais e o controlador cinemático PD em cascata, cujas referências de velocidade são enviadas ao piloto automático por meio da ponte MAVLink. Na camada inferior, o piloto automático ArduPilot SITL processa a malha fechada de estabilização inercial e o controle dos motores por modulação PWM a $400\text{ Hz}$, atuando sobre o modelo físico no simulador Gazebo Sim, cujo motor dinâmico integra as forças aerodinâmicas e de contato em passo de $1\text{ ms}$ ($1000\text{ Hz}$), realimentando a telemetria de altitude $Z$ e o fluxo contínuo de vídeo a $20\text{ FPS}$ à camada superior.
+A arquitetura ilustrada na Fig.~\ref{fig:arquitetura_geral_sistema} organiza o sistema em duas grandes camadas funcionais integradas em malha fechada multi-taxa (\textit{multi-rate}), operando em três frequências coordenadas. Na camada superior, executada a $20\text{ Hz}$ no computador auxiliar via ROS~2, concentram-se a percepção visual baseada em redes YOLO, a reconstrução métrica pelo modelo \textit{Pinhole}, a filtragem estocástica via Filtro de Kalman Estendido (EKF), a lógica de transição entre as três fases operacionais e o controlador cinemático PD em cascata, cujas referências de movimentação são enviadas ao piloto automático por meio da ponte MAVLink. Na camada inferior, o piloto automático ArduPilot SITL processa a malha fechada de estabilização inercial e o controle dos motores por modulação PWM a $400\text{ Hz}$, atuando sobre o modelo físico no simulador Gazebo Sim, cujo motor dinâmico integra as forças aerodinâmicas e de contato em passo de $1\text{ ms}$ ($1000\text{ Hz}$), realimentando à camada superior o fluxo contínuo de vídeo a $20\text{ FPS}$ e a telemetria de altitude $Z$ estimada pelo piloto automático.
 
-No fluxo de percepção, a câmera nadir estabilizada no \textit{gimbal} envia quadros contínuos ao nó de visão computacional. O detector neural localiza a armadilha e extrai as coordenadas da caixa delimitadora no plano da imagem. Para reduzir o ruído de alta frequência (\textit{jitter}) da inferência, essas coordenadas passam pelo Filtro de Kalman Estendido (EKF), que estima as velocidades relativas e sustenta estimativas preditivas em caso de oclusão momentânea.
+No fluxo de percepção, a câmera nadir estabilizada no \textit{gimbal} envia quadros contínuos ao nó de visão computacional. O detector neural localiza a armadilha (ou suas partes estruturais) e extrai as coordenadas da caixa delimitadora $(u, v)$ no plano da imagem. Com base nessas coordenadas bidimensionais --- já ajustadas, nas fases finais, pela suavização exponencial da mira e pelo deslocamento geométrico (\textit{offset}) entre a câmera e a garra --- e na telemetria de altitude $Z$ fornecida pelo ArduPilot SITL, o modelo analítico \textit{Pinhole} inverso projeta o erro visual em coordenadas métricas brutas $(x_m, y_m)$ no espaço tridimensional. Em seguida, essas estimativas métricas passam pelo Filtro de Kalman Estendido (EKF), que atenua o ruído de alta frequência (\textit{jitter}) das inferências, estima as velocidades relativas de aproximação, realiza o rastreamento angular em $S^1$ e sustenta predições em caso de oclusão momentânea, entregando o estado suavizado $(\Delta X, \Delta Y)$ à malha de decisão.
 
-A partir das coordenadas filtradas e da telemetria de altitude do piloto automático, o modelo analítico \textit{Pinhole} inverso calcula a distância métrica $(\Delta X, \Delta Y)$ entre o drone e o alvo. Em função da variação de escala e das mudanças de perspectiva ao longo da descida, a estratégia de aproximação foi estruturada em três regimes operacionais:
+Em função da variação de escala e das mudanças de perspectiva ao longo da descida, a estratégia de aproximação foi estruturada em três regimes operacionais:
 \begin{itemize}
-    \item \textbf{Aproximação inicial e descida em funil (Fase 1):} executada no intervalo de altitude de $20{,}0\text{ m}$ a $2{,}00\text{ m}$, focada na detecção macroscópica da armadilha e no uso de histerese visual para manter o alvo enquadrado enquanto modula a velocidade de descida;
-    \item \textbf{Alinhamento angular de guinada (Fase 2):} compreendida no intervalo de altitude de $2{,}00\text{ m}$ a $0{,}35\text{ m}$ (com parada em voo estacionário a $1{,}50\text{ m}$), focada na identificação das alças da armadilha para alinhar a orientação da aeronave com a geometria de engate da garra e iniciar a compensação do deslocamento da câmera;
-    \item \textbf{Alinhamento fino e acoplamento (Fase 3):} executada no intervalo de altitude de $0{,}35\text{ m}$ a $0{,}20\text{ m}$, com foco no aro central da estrutura e compensação fina do deslocamento mecânico da garra (\textit{lever arm}), preparando a aeronave para a ancoragem e a descida vertical cega final até o contato.
+    \item \textbf{Aproximação inicial e descida em funil (Fase 1):} executada a partir da altitude inicial de busca ($0{,}95 \cdot Z_{\text{inicial}}$, com $Z_{\text{inicial}} \in [16{,}0;\; 20{,}0]\text{ m}$) até $2{,}00\text{ m}$, focada na detecção macroscópica da armadilha e no uso de histerese visual para manter o alvo enquadrado enquanto modula a velocidade de descida;
+    \item \textbf{Alinhamento angular de guinada e descida com \textit{offset} (Fase 2):} compreendida no intervalo de altitude de $2{,}00\text{ m}$ a $0{,}35\text{ m}$ (com parada em voo estacionário a $1{,}50\text{ m}$), focada na identificação das alças da armadilha para alinhar a orientação da aeronave com a geometria de engate da garra ($|e_\psi| \le 1{,}0^\circ$) e, após concluído o giro, compensar o deslocamento longitudinal da câmera ($+42{,}16\text{ mm}$) ao longo da descida até $0{,}35\text{ m}$;
+    \item \textbf{Alinhamento fino e acoplamento (Fase 3):} executada no intervalo de altitude de $0{,}35\text{ m}$ a $0{,}20\text{ m}$ (seguida da descida vertical sem câmera até o solo), com foco no aro central da estrutura e compensação fina residual do deslocamento mecânico da garra (\textit{lever arm}), preparando a aeronave para a ancoragem e a descida cega terminal até o contato.
 \end{itemize}
 
-Os erros métricos e angulares calculados alimentam controladores Proporcionais-Derivativos (PD) em cascata. As velocidades geradas são convertidas em mensagens padronizadas do protocolo MAVLink (\texttt{SET\_POSITION\_TARGET\_LOCAL\_NED}) e enviadas ao ArduPilot, permitindo que a aeronave responda em tempo real às correções de trajetória dentro do simulador Gazebo.
+Os erros métricos e angulares filtrados alimentam controladores Proporcionais-Derivativos (PD) em cascata. Os comandos gerados são convertidos em mensagens padronizadas do protocolo MAVLink (\texttt{SET\_POSITION\_TARGET\_LOCAL\_NED}), adotando referencial móvel solidário à aeronave (\texttt{BODY\_NED}) no envio das velocidades de servovisão e trava posicional no referencial local do solo (\texttt{LOCAL\_NED}) durante a descida cega final, permitindo que o ArduPilot execute as correções em tempo real no simulador Gazebo.
 
 A configuração tridimensional desse ambiente simulado pode ser visualizada na Fig.~\ref{fig:cenario_simulacao_gazebo}, que ilustra a disposição espacial inicial do VANT em altitude de busca sobre o terreno e a localização da armadilha de vetores biológicos posicionada estaticamente no solo. A partir dessa cena virtual, a câmera óptica acoplada ao \textit{gimbal} gera o fluxo contínuo de quadros que alimenta a camada de percepção em malha fechada.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
     \centering
     \captionsetup{justification=centering}
 
@@ -201,7 +287,7 @@ Por fim, a disposição simétrica dos motores, com pares de hélices girando em
 
 A configuração estrutural do octocóptero X8, incluindo o trem de pouso e o mecanismo de captura ventral, é apresentada na Fig.~\ref{fig:modelo_drone_octaquad}.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
     \centering
     \captionsetup{justification=centering}
 
@@ -255,7 +341,7 @@ Entretanto, devido à geometria do \textit{frame} e à posição de fixação do
 
 Consequentemente, caso o sistema de visão buscasse posicionar o centro da armadilha exatamente no centro da imagem ($u=c_x,\; v=c_y$), sem considerar esse deslocamento, a garra apresentaria um desalinhamento longitudinal superior a $4\text{ cm}$ em relação ao ponto ideal de captura. Essa discrepância poderia comprometer o acoplamento, resultando em falha na captura ou colisão com a estrutura da armadilha. A diferença de posicionamento entre o centro óptico da câmera e o ponto de referência da garra é ilustrada na vista inferior do drone apresentada na Fig.~\ref{fig:modelo_drone_offset}.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
     \centering
     \captionsetup{justification=centering}
 
@@ -322,7 +408,7 @@ O objeto-alvo não cooperativo modelado no ambiente virtual corresponde à armad
 
 A armadilha possui base circular de $0{,}1275\text{ m}$ de raio (diâmetro de $0{,}2550\text{ m}$) e altura de $0{,}317\text{ m}$ do solo até a superfície superior da tampa. Sobre a tampa plástica, encontram-se três alças triangulares salientes fabricadas por impressão 3D, destinadas ao içamento e travamento do dispositivo, conforme ilustrado na Fig.~\ref{fig:modelo_armadilha_vts}.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
     \centering
     \captionsetup{justification=centering}
 
@@ -342,7 +428,7 @@ A armadilha possui base circular de $0{,}1275\text{ m}$ de raio (diâmetro de $0
 
 A disposição geométrica das três alças não apresenta simetria em relação aos eixos cartesianos da armadilha, formando um ângulo de rotação de $+93{,}37^\circ$ em relação à linha de referência longitudinal de sua base, conforme ilustrado na vista superior da Fig.~\ref{fig:armadilha_visao_cima}. Essa configuração geométrica impõe uma restrição ao processo de acoplamento, uma vez que a abertura útil das mandíbulas da garra ventral apresenta tolerância angular limitada. Dessa forma, a captura não pode ser realizada a partir de orientações arbitrárias, sendo necessário ajustar a atitude de guinada (\textit{yaw}) da aeronave para compatibilizar a orientação da garra com a disposição das alças. Esse alinhamento é fundamental para permitir a entrada adequada das mandíbulas e o posterior travamento mecânico da armadilha.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
     \centering
     \captionsetup{justification=centering}
 
@@ -362,7 +448,7 @@ A disposição geométrica das três alças não apresenta simetria em relação
 
 A geometria desse acoplamento e a interação mecânica entre os subsistemas são mostradas na Fig.~\ref{fig:acoplamento_mecanico_lateral}.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
     \centering
     \captionsetup{justification=centering}
 
@@ -410,11 +496,11 @@ Para resolver esses dois problemas, a Fase 3 troca o foco da visão computaciona
 
 A coleta de imagens da Fase 3 foi feita de forma automática no Gazebo Sim, com o drone subindo e descendo continuamente de forma centralizada entre $0{,}35\text{ m}$ e $0{,}20\text{ m}$, reproduzindo fielmente as sombras projetadas pelo \textit{frame} sobre a tampa. Ao todo, foram reunidas $400$ imagens marcadas manualmente na classe \textit{Alinhamento}, divididas em $280$ para treinamento ($70{,}0\%$), $80$ para validação ($20{,}0\%$) e $40$ para teste independente ($10{,}0\%$). A Figura~\ref{fig:amostras_dataset_fases} ilustra amostras representativas dos três conjuntos gerados: em (a), observa-se a visão macroscópica da armadilha na Fase 1 ($20{,}0\text{ m}$ a $2{,}00\text{ m}$); em (b), destacam-se as caixas delimitadoras das três alças triangulares e da tampa na Fase 2 ($2{,}00\text{ m}$ a $0{,}35\text{ m}$); e em (c), exibe-se o enquadramento exclusivo do aro circular central na Fase 3 ($0{,}35\text{ m}$ a $0{,}20\text{ m}$) sob sombras projetadas.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
     \centering
     \captionsetup{justification=centering}
 
-    \caption{Amostras representativas dos \textit{datasets} sintéticos gerados no Gazebo Sim: (a) Fase 1; (b) Fase 2; e (c) Fase 3}
+    \caption{Amostras representativas dos \textit{datasets} sintéticos gerados no Gazebo Sim: (a) Fase 1 -- visão macroscópica ($2{,}00\text{ m}$ a $20{,}0\text{ m}$); (b) Fase 2 -- alinhamento de guinada ($0{,}35\text{ m}$ a $2{,}00\text{ m}$); e (c) Fase 3 -- alinhamento fino ($0{,}20\text{ m}$ a $0{,}35\text{ m}$)}
     \label{fig:amostras_dataset_fases}
 
     \vspace{0.2cm}
@@ -468,7 +554,7 @@ Para atenuar esses efeitos sem comprometer significativamente a capacidade de pr
 
 Na estrutura de \textit{software} desenvolvida em ROS~2, a filtragem foi implementada por meio de dois módulos complementares, integrados ao sistema de controle de voo e sincronizados a uma frequência de $20\text{ Hz}$ ($\Delta t = 0{,}05\text{ s}$).
 
-O primeiro módulo, denominado \texttt{FiltroAlvoEKF}, realiza o rastreamento translacional horizontal no plano da imagem e é empregado de forma contínua nas três fases operacionais da missão (acompanhando o centro da armadilha nas Fases 1 e 2, o aro circular central na Fase 3, além de instâncias independentes para suavizar os pontos geométricos das três alças $P_0, P_1, P_2$ na Fase 2). Ele recebe as posições medidas ($x$ e $y$) e estima conjuntamente as velocidades de aproximação ($v_x$ e $v_y$). Na prática, o filtro foi calibrado para equilibrar a confiança nas medições visuais e a inércia do movimento, ignorando as pequenas vibrações momentâneas da caixa delimitadora e preservando a suavidade do voo.
+O primeiro módulo, denominado \texttt{FiltroAlvoEKF}, realiza o rastreamento translacional horizontal em coordenadas métricas (metros) após a projeção inversa pelo modelo \textit{Pinhole} e é empregado de forma contínua nas três fases operacionais da missão (acompanhando o centro da armadilha nas Fases 1 e 2, o aro circular central na Fase 3, além de instâncias independentes no mesmo espaço métrico para suavizar os pontos geométricos das três alças $P_0, P_1, P_2$ na Fase 2). Ele recebe as posições reconstruídas em metros ($x_m$ e $y_m$) e estima conjuntamente as posições filtradas e as velocidades relativas de aproximação ($v_x$ e $v_y$). Na prática, o filtro foi calibrado para equilibrar a confiança nas medições visuais projetadas e a inércia do movimento, ignorando as pequenas vibrações momentâneas das inferências e preservando a suavidade do voo.
 
 Quando o drone atinge uma altitude inferior a $0{,}35\text{ m}$ e o sistema passa a utilizar o detector dedicado ao alinhamento final --- etapa em que a resolução espacial da imagem permite identificar desvios de menor magnitude ---, o filtro altera automaticamente sua configuração para apresentar uma resposta mais rápida às variações posicionais. Dessa forma, torna-se possível corrigir pequenos desvios durante a etapa final de aproximação, preservando a capacidade de atenuar as vibrações mecânicas da estrutura da aeronave.
 
@@ -476,20 +562,20 @@ O segundo módulo, denominado \texttt{FiltroAnguloEKF}, é dedicado exclusivamen
 
 Para evitar descontinuidades matemáticas quando o ângulo estimado atravessa o limite entre $+180^\circ$ e $-180^\circ$, o algoritmo calcula a diferença angular considerando sempre o menor deslocamento entre as duas orientações. Sem esse tratamento, a transição entre esses limites poderia ser interpretada incorretamente como uma variação próxima de $360^\circ$, levando o controlador a emitir comandos de rotação excessivos e desnecessários. Dessa forma, a correção angular é realizada pelo menor percurso possível, contribuindo para movimentos mais suaves e estáveis da aeronave.
 
-Outro recurso implementado no filtro é o tratamento de perdas temporárias de detecção visual. Durante a etapa final da descida, especialmente abaixo de $1{,}50\text{ m}$ de altitude, a posição relativa entre o drone, a fonte de iluminação e a armadilha pode favorecer a projeção de sombras sobre a tampa do objeto. Essas sombras podem comprometer temporariamente a identificação das alças ou do corpo da armadilha pelo modelo YOLO. Quando não há detecção válida em determinado quadro, o EKF deixa de incorporar novas medições visuais e passa a propagar a estimativa do estado com base no modelo de movimento e nas informações previamente estimadas. Assim, o sistema mantém a estimativa da orientação e da velocidade angular durante a interrupção temporária do sinal visual, permitindo que os controladores deem continuidade à operação com base no estado previsto pelo filtro.
+Outro recurso implementado no sistema é o tratamento de perdas temporárias de detecção visual, diferenciado conforme a etapa do voo. Na Fase 1 (\texttt{RastreadorYOLO}), qualquer perda do alvo reinicializa imediatamente o filtro translacional para evitar que velocidades residuais propagadas afastem o VANT, mantendo voo estacionário por $2{,}5\text{ s}$ antes de acionar a rotina de busca ativa tridimensional. Já durante as etapas finais em baixa altitude (Fases 2 e 3, \texttt{RastreadorFinoYOLO}), especialmente abaixo de $1{,}50\text{ m}$, a posição relativa entre o drone, a fonte de iluminação e a armadilha pode favorecer a projeção de sombras sobre a tampa do objeto e ocultar momentaneamente o alvo ou as alças. Nesses regimes, quando não há detecção válida em determinado quadro, o EKF deixa de incorporar novas medições visuais e passa a propagar a estimativa do estado com base no modelo de movimento e nas informações previamente estimadas, permitindo que os controladores mantenham a continuidade do guiamento.
 
-Como medida de segurança, foi estabelecido um limite máximo de $4{,}0\text{ s}$ de perda contínua da detecção visual, correspondente a $80$ ciclos de processamento na frequência de $20\text{ Hz}$. Caso a detecção seja restabelecida dentro desse intervalo, o filtro retoma a incorporação das medições da câmera, ajustando gradualmente suas estimativas para evitar variações abruptas nos comandos enviados ao controlador. Entretanto, se a ausência de detecção ultrapassar $4{,}0\text{ s}$, é acionada uma rotina de segurança (\textit{reset}), que reinicializa os estados internos do filtro e interrompe a descida do drone, mantendo-o em voo estacionário (\textit{hover}) até o recebimento de um novo comando.
+Como medida de segurança nessa propagação preditiva das Fases 2 e 3, foi estabelecido um limite máximo de $4{,}0\text{ s}$ de perda contínua da detecção visual, correspondente a $80$ ciclos de processamento na frequência de $20\text{ Hz}$. Caso a detecção seja restabelecida dentro desse intervalo, o filtro retoma a incorporação das medições da câmera, ajustando gradualmente suas estimativas para evitar variações abruptas nos comandos enviados ao controlador. Entretanto, se a ausência de detecção ultrapassar $4{,}0\text{ s}$, é acionada uma rotina de segurança (\textit{reset}), que reinicializa os estados internos do filtro e zera os comandos de movimento, mantendo a aeronave em voo estacionário seguro (\textit{hover}) com retomada automática do guiamento visual tão logo a armadilha volte a ser detectada pela câmera.
 
 \subsecao{Reconstrução Geométrica 3D e Controle Cinemático}
 \label{sec:reconstrucao_controle}
 
-Para converter a posição do alvo vista em \textit{pixels} na tela em distâncias reais no espaço 3D (abordagem PBVS), o sistema utiliza o modelo matemático inverso de câmera \textit{Pinhole}. A partir das coordenadas estimadas e suavizadas pelo filtro EKF, as distâncias horizontais em metros $(x_m, y_m)$ até o alvo no solo são calculadas pela Eq.~\ref{eq:pinhole_inverso}:
+Para converter a posição do alvo vista em \textit{pixels} na tela em distâncias reais no espaço 3D (abordagem PBVS), o sistema utiliza o modelo matemático inverso de câmera \textit{Pinhole}. A partir das coordenadas obtidas no plano da imagem (correspondentes ao centro da detecção na Fase 1 ou ao ponto virtual ajustado por \textit{offset} e suavizado por média móvel exponencial nas Fases 2 e 3), as distâncias horizontais brutas em metros $(x_m, y_m)$ até o alvo são calculadas pela Eq.~\ref{eq:pinhole_inverso}, sendo em seguida filtradas e suavizadas no espaço métrico pelo módulo \texttt{FiltroAlvoEKF}:
 \begin{equation}
-	x_m = \frac{(\tilde{u} - c_x) \cdot Z}{f_x}, \quad y_m = \frac{(\tilde{v} - c_y) \cdot Z}{f_y}
+	x_m = \frac{(u - c_x) \cdot Z}{f_x}, \quad y_m = \frac{(v - c_y) \cdot Z}{f_y}
 	\label{eq:pinhole_inverso}
 \end{equation}
 
-\noindent na qual $(\tilde{u}, \tilde{v})$ representam as coordenadas do centro do alvo expressas em \textit{pixels} no plano da imagem (já suavizadas pelo filtro EKF); $(c_x, c_y)$ denotam as coordenadas do centro óptico em \textit{pixels}; $(f_x, f_y)$ correspondem às distâncias focais em \textit{pixels}; e $Z$ indica a distância vertical efetiva entre a lente da câmera e o plano do alvo em metros. Na implementação computacional em ROS~2, esses parâmetros intrínsecos da lente são lidos automaticamente pelo tópico \texttt{/camera/\allowbreak camera\_info} na resolução Full HD ($1920 \times 1080\text{ px}$), com centro óptico em $(c_x, c_y) = (960{,}0;\; 540{,}0)\text{ px}$ e distâncias focais $f_x = f_y = 1124{,}0\text{ px}$.
+\noindent na qual $(u, v)$ representam as coordenadas de referência do alvo expressas em \textit{pixels} no plano da imagem; $(c_x, c_y)$ denotam as coordenadas do centro óptico em \textit{pixels}; $(f_x, f_y)$ correspondem às distâncias focais em \textit{pixels}; e $Z$ indica a distância vertical efetiva entre a lente da câmera e o plano do alvo em metros. Na implementação computacional em ROS~2, esses parâmetros intrínsecos da lente são lidos automaticamente pelo tópico \texttt{/camera/\allowbreak camera\_info} na resolução Full HD ($1920 \times 1080\text{ px}$), com centro óptico em $(c_x, c_y) = (960{,}0;\; 540{,}0)\text{ px}$ e distâncias focais $f_x = f_y = 1124{,}0\text{ px}$.
 
 A distância vertical $Z$, utilizada nesse cálculo, varia de acordo com a altitude de voo e a fase operacional do sistema. Na Fase 1 (entre $20{,}0\text{ m}$ e $2{,}0\text{ m}$), a altura da armadilha é desprezível em relação à altitude do drone, não sendo necessária uma transformação geométrica de maior precisão. Por esse motivo, utiliza-se diretamente a altitude da aeronave em relação ao solo, definida como $Z = Z_{\text{alt}}$.
 
@@ -561,21 +647,21 @@ O controle automático de movimento utiliza controladores proporcional-derivativ
 
 O funcionamento em tempo real da percepção computacional, da filtragem estocástica e do alinhamento visual nas três fases operacionais é acompanhado pela interface gráfica de monitoramento em OpenCV, ilustrada separadamente nas Figs.~\ref{fig:visao_opencv_fase1}, \ref{fig:visao_opencv_fase2} e~\ref{fig:visao_opencv_fase3}, exibindo à esquerda o quadro integral da câmera e, à direita, a ampliação da região de interesse com as caixas delimitadoras. Na Fase 1 (Fig.~\ref{fig:visao_opencv_fase1}, a $5{,}8\text{ m}$ de altitude), observam-se a região segura interna ($40\%$), o limite externo de fuga ($60\%$), a caixa de detecção da armadilha gerada pelo YOLO26n e o centroide filtrado pelo EKF alinhado à mira da câmera. Na Fase 2 (Fig.~\ref{fig:visao_opencv_fase2}, a $1{,}40\text{ m}$), o sistema identifica e interliga geometricamente as três alças superiores ($P_0$, $P_1$ e $P_2$) para calcular e corrigir o ângulo de guinada da aeronave. Por fim, na Fase 3 (Fig.~\ref{fig:visao_opencv_fase3}, a $0{,}26\text{ m}$), o detector comuta para o modelo da classe \textit{Alinhamento}, destacando o deslocamento intencional entre o ponto virtual de encaixe da garra (\textit{ALVO (ALINHAMENTO)}) e o centro óptico da câmera (\textit{MIRA (Centro Camera)}) decorrente da compensação analítica do \textit{offset}.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
 	\centering
 	\captionsetup{justification=centering}
-	\caption{Interface de monitoramento em OpenCV durante a Fase 1 ($Z = 5{,}8\text{ m}$)}
+	\caption{Interface de monitoramento em OpenCV durante a Fase 1 ($Z = 5{,}8\text{ m}$): (a) quadro completo; e (b) ampliação da região de interesse}
 	\label{fig:visao_opencv_fase1}
 	\vspace{0.2cm}
 	\begin{minipage}[c]{0.58\linewidth}
 		\centering
 		\setlength{\fboxsep}{0pt}\fbox{\includegraphics[width=\linewidth, trim=14 37 14 88, clip]{figuras/visao-fase1.png}}\\[0.1cm]
-		{\footnotesize (a) Quadro completo}
+		{\footnotesize (a)}
 	\end{minipage}\hfill
 	\begin{minipage}[c]{0.39\linewidth}
 		\centering
 		\setlength{\fboxsep}{0pt}\fbox{\includegraphics[width=\linewidth, trim=790 390 678 425, clip]{figuras/visao-fase1.png}}\\[0.1cm]
-		{\footnotesize (b) Ampliação da região de interesse}
+		{\footnotesize (b)}
 	\end{minipage}
 	\vspace{0.2cm}
 	\begin{flushleft}
@@ -583,21 +669,21 @@ O funcionamento em tempo real da percepção computacional, da filtragem estocá
 	\end{flushleft}
 \end{figure}
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
 	\centering
 	\captionsetup{justification=centering}
-	\caption{Interface de monitoramento em OpenCV durante a Fase 2 ($Z = 1{,}40\text{ m}$)}
+	\caption{Interface de monitoramento em OpenCV durante a Fase 2 ($Z = 1{,}40\text{ m}$): (a) quadro completo; e (b) ampliação da região de interesse}
 	\label{fig:visao_opencv_fase2}
 	\vspace{0.2cm}
 	\begin{minipage}[c]{0.58\linewidth}
 		\centering
 		\setlength{\fboxsep}{0pt}\fbox{\includegraphics[width=\linewidth]{figuras/test_clean_fase2.png}}\\[0.1cm]
-		{\footnotesize (a) Quadro completo}
+		{\footnotesize (a)}
 	\end{minipage}\hfill
 	\begin{minipage}[c]{0.39\linewidth}
 		\centering
 		\setlength{\fboxsep}{0pt}\fbox{\includegraphics[width=\linewidth, trim=715 335 705 335, clip]{figuras/test_clean_fase2.png}}\\[0.1cm]
-		{\footnotesize (b) Ampliação da região de interesse}
+		{\footnotesize (b)}
 	\end{minipage}
 	\vspace{0.2cm}
 	\begin{flushleft}
@@ -605,21 +691,21 @@ O funcionamento em tempo real da percepção computacional, da filtragem estocá
 	\end{flushleft}
 \end{figure}
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
 	\centering
 	\captionsetup{justification=centering}
-	\caption{Interface de monitoramento em OpenCV durante a Fase 3 ($Z = 0{,}26\text{ m}$)}
+	\caption{Interface de monitoramento em OpenCV durante a Fase 3 ($Z = 0{,}26\text{ m}$): (a) quadro completo; e (b) ampliação da região de interesse}
 	\label{fig:visao_opencv_fase3}
 	\vspace{0.2cm}
 	\begin{minipage}[c]{0.58\linewidth}
 		\centering
 		\setlength{\fboxsep}{0pt}\fbox{\includegraphics[width=\linewidth, trim=14 37 14 88, clip]{figuras/visao-fase3.png}}\\[0.1cm]
-		{\footnotesize (a) Quadro completo}
+		{\footnotesize (a)}
 	\end{minipage}\hfill
 	\begin{minipage}[c]{0.39\linewidth}
 		\centering
 		\setlength{\fboxsep}{0pt}\fbox{\includegraphics[width=\linewidth, trim=710 415 718 360, clip]{figuras/visao-fase3.png}}\\[0.1cm]
-		{\footnotesize (b) Ampliação da região de interesse}
+		{\footnotesize (b)}
 	\end{minipage}
 	\vspace{0.2cm}
 	\begin{flushleft}
@@ -633,71 +719,175 @@ Para coordenar a transição entre as diferentes etapas do voo e garantir a exec
 
 O funcionamento lógico da missão é mostrado na Fig.~\ref{fig:maquina_estados_missao}, que reúne os oito estados de operação, as regras de distância e tempo para mudar de uma etapa para outra, os ciclos de controle e as rotinas de segurança utilizadas.
 
-\begin{figure}[htpb!]
+\usetikzlibrary{positioning,fit,backgrounds,arrows.meta}
+
+\begin{figure}[H]
 	\centering
 	\captionsetup{justification=centering}
-	
 	\caption{Diagrama da máquina de estados e fluxo operacional da missão autônoma}
 	\label{fig:maquina_estados_missao}
 	
 	\vspace{0.2cm}
 	
 	\begin{tikzpicture}[
-		scale=0.61, transform shape,
-		>=Stealth,
-		state/.style={draw=black, fill=white, thick, rounded corners=3pt, align=center, font=\footnotesize, text width=4.4cm, minimum height=1.50cm, inner sep=5pt},
-		cont/.style={draw=black, fill=white, thick, dashed, rounded corners=3pt, align=center, font=\footnotesize, text width=4.1cm, minimum height=1.40cm, inner sep=5pt},
-		grp/.style={draw=black!80, dashed, thick, rounded corners=4pt, fill=gray!5},
-		tr/.style={draw=black, thick, ->},
-		ctrl/.style={draw=black!80, thick, dashed, <->}
-	]
-		% Espaçadores superiores exclusivos para títulos dos agrupamentos pontilhados
-		\coordinate (t_init) at (0.0, 14.3);
-		\coordinate (t_vis) at (8.4, 14.3);
-		\coordinate (t_cont) at (16.8, 14.3);
-
-		% Coluna esquerda: Estados 0, 1, 2
-		\node[state] (s0) at (0.0, 12.6) {\textbf{Estado 0: Pré-Voo}\\Conexão UDP / \textit{heartbeat}\\Parâmetros e \textit{gimbal} $-90^\circ$};
-		\node[state] (s1) at (0.0, 8.7) {\textbf{Estado 1: Decolagem}\\Modo \texttt{GUIDED} e subida\\$Z_{\text{inicial}} \sim \mathcal{U}(16{,}0;\, 20{,}0)\text{ m}$};
-		\node[state] (s2) at (0.0, 4.8) {\textbf{Estado 2: Nav. GPS}\\Erro radial $[1{,}0;\, 4{,}5]\text{ m}$\\Giro inicial e \textit{hover} $5{,}0\text{ s}$};
-
-		% Coluna central: Estados 3, 4, 5, 6, 7 (setas longas = 2,4 cm)
-		\node[state] (s3) at (8.4, 12.6) {\textbf{Estado 3: Fase 1 (Funil)}\\Detector YOLO26n + EKF\\Histerese ($40\% / 60\%$)};
-		\node[state] (s4) at (8.4, 8.7) {\textbf{Estado 4: Comutação}\\Encerra \texttt{RastreadorYOLO}\\Carrega modelos YOLOv10n};
-		\node[state] (s5) at (8.4, 4.8) {\textbf{Estado 5: Fase 2 (Guinada)}\\Alças a $1{,}50\text{ m}$ ($+93{,}37^\circ$)\\$|e_\psi| \le 1{,}00^\circ$ por $0{,}30\text{ s}$};
-		\node[state] (s6) at (8.4, 0.9) {\textbf{Estado 6: Fase 3 (Acopl.)}\\Aro central ($\le 0{,}35\text{ m}$) + \textit{offset}\\Ancor. $\le 5\text{ mm}$ e \textit{Blind Drop}};
-		\node[state] (s7) at (8.4, -4.15) {\textbf{Estado 7: Finalização}\\Modo \texttt{LAND} ($0{,}8\text{ m/s}$), desarme\\e registro \textit{Ground Truth} CSV};
-
-		% Coluna direita: Contingências e segurança
-		\node[cont] (c_busca) at (16.8, 12.6) {\textbf{Busca Ativa 3D}\\\textit{Hover} $2{,}5\text{ s}$ após perda\\Varredura $Y/X/Z$ ($18\text{ s}$)};
-		\node[cont] (c_sombra) at (16.8, 4.8) {\textbf{Giro Anti-Sombra}\\Oclusão de alça $> 3{,}0\text{ s}$\\Rotação $\omega = 0{,}25\text{ rad/s}$};
-		\node[cont] (c_reset) at (16.8, 0.9) {\textbf{Segurança EKF}\\\textit{Timeout} visual $> 4{,}0\text{ s}$\\\textit{Reset} e \textit{hover} seguro};
-
-		% Agrupamentos pontilhados (espaços amplos e títulos no topo)
+		% ---------- Isola a figura de estilos globais do documento ---------
+		every node/.style = {}, every path/.style = {},
+		% ---------- Paleta funcional (contorno; preenchimento = 7 %) --------
+		/utils/exec={%
+			\definecolor{meinit}{RGB}{31,58,95}%    inicialização e navegação
+			\definecolor{mevis}{RGB}{44,111,172}%   guiamento visual multinível
+			\definecolor{mefin}{RGB}{46,125,79}%    finalização / pouso
+			\definecolor{mecont}{RGB}{192,101,31}%  contingências e segurança
+			\definecolor{meink}{RGB}{38,44,52}%     setas e rótulos
+		},
+		% ---------- Bloco de estado com faixa lateral ----------------------
+		blk/.style = {
+			draw = #1, fill = #1!7, line width = 0.8pt,
+			rounded corners = 2pt,
+			minimum width = 43.5mm, minimum height = 13mm,
+			align = center,
+			inner xsep = 1.6mm, inner ysep = 1.5mm,
+			font = \linespread{1}\fontsize{6.6}{8.3}\selectfont, text = black,
+			path picture = {
+				\fill[solid, #1] (path picture bounding box.south west)
+				rectangle ([xshift=2.2pt]path picture bounding box.north west);
+			}
+		},
+		% ---------- Bloco de contingência (borda tracejada) ----------------
+		blkcont/.style = {
+			blk = #1,
+			minimum width = 30.5mm,
+			dash pattern = on 3.2pt off 2.2pt
+		},
+		% ---------- Conectores ---------------------------------------------
+		flow/.style  = {-{Stealth[length=2.3mm, width=1.7mm]},
+			line width = 0.75pt, draw = meink},
+		fback/.style = {flow, dash pattern = on 3.2pt off 2.2pt},
+		bi/.style    = {{Stealth[length=2.2mm, width=1.6mm]}-{Stealth[length=2.2mm, width=1.6mm]},
+			line width = 0.75pt, draw = meink, dash pattern = on 3.2pt off 2.2pt},
+		lbl/.style   = {font = \linespread{1}\fontsize{6.2}{7.5}\selectfont,
+			text = meink, inner sep = 1.1pt},
+		% ---------- Títulos e agrupamentos tracejados ----------------------
+		grptitle/.style = {font = \linespread{1}\fontsize{6.4}{7.8}\selectfont\bfseries,
+			text = meink, inner sep = 0pt},
+		group/.style = {draw = black!45, fill = black!2.5,
+			line width = 0.6pt, dash pattern = on 4pt off 2.5pt,
+			rounded corners = 4pt}
+		]
+		
+		% ===================================================================
+		% COLUNA ESQUERDA: ESTADOS 0, 1, 2
+		% ===================================================================
+		\node[blk=meinit, minimum width=36mm] (s0) {%
+			\textbf{Estado 0: Pré-Voo}\\Conexão UDP / \textit{heartbeat}\\Parâmetros e \textit{gimbal} $-90^\circ$};
+		
+		\node[blk=meinit, minimum width=36mm, below=10.5mm of s0] (s1) {%
+			\textbf{Estado 1: Decolagem}\\Modo \texttt{GUIDED} e subida\\$Z_{\text{inicial}} \sim \mathcal{U}(16{,}0;\, 20{,}0)\text{ m}$};
+		
+		\node[blk=meinit, minimum width=36mm, below=10.5mm of s1] (s2) {%
+			\textbf{Estado 2: Nav. GPS}\\Erro radial $[1{,}0;\, 4{,}5]\text{ m}$\\Giro inicial e \textit{hover} $5{,}0\text{ s}$};
+		
+		\node[grptitle, anchor=south west] (ttl_init)
+		at ([yshift=2.8mm]s0.north west)
+		{Inicialização e Navegação};
+		
 		\begin{scope}[on background layer]
-			\node[grp, fit=(t_init)(s0)(s1)(s2), inner xsep=0.50cm, inner ysep=0.50cm] (g_init) {};
-			\node[grp, fit=(t_vis)(s3)(s4)(s5)(s6), inner xsep=0.80cm, inner ysep=0.50cm] (g_vis) {};
-			\node[grp, fit=(t_cont)(c_busca)(c_sombra)(c_reset), inner xsep=0.50cm, inner ysep=0.50cm] (g_cont) {};
+			\node[group, fit=(ttl_init)(s0)(s1)(s2),
+			inner xsep=2.6mm, inner ysep=2.6mm] (g_init) {};
 		\end{scope}
-
-		\node[anchor=north west, font=\scriptsize\bfseries] at ([xshift=6pt, yshift=-4pt]g_init.north west) {Inicialização e Navegação};
-		\node[anchor=north west, font=\scriptsize\bfseries] at ([xshift=6pt, yshift=-4pt]g_vis.north west) {Guiamento Visual Multinível (PBVS + EKF)};
-		\node[anchor=north west, font=\scriptsize\bfseries] at ([xshift=6pt, yshift=-4pt]g_cont.north west) {Contingências e Segurança};
-
-		% Transições principais (em corredores abertos sem tocar em caixas nem linhas)
-		\draw[tr] (s0) -- node[midway, right=5pt, font=\scriptsize] {\texttt{is\_armable}} (s1);
-		\draw[tr] (s1) -- node[midway, right=5pt, font=\scriptsize] {$Z_{\text{alt}} \ge 0{,}95\, Z_{\text{inicial}}$} (s2);
-		\draw[tr] (s2.east) -- (4.15, 4.8) |- node[pos=0.25, fill=white, inner sep=2.5pt, font=\scriptsize, align=center] {$d_{\text{GPS}} \le 1{,}20\text{ m}$\\(estabilizado)} (s3.west);
-
-		\draw[tr] (s3) -- node[midway, right=5pt, font=\scriptsize] {$Z_{\text{alt}} \le 2{,}00\text{ m}$} (s4);
-		\draw[tr] (s4) -- node[midway, right=5pt, font=\scriptsize] {GPU pronta ($20\text{ Hz}$)} (s5);
-		\draw[tr] (s5) -- node[midway, right=5pt, font=\scriptsize, align=left] {Alinhado\\($|e_\psi| \le 1{,}00^\circ$)} (s6);
-		\draw[tr] (s6) -- node[pos=0.72, right=6pt, font=\scriptsize] {$Z_{\text{alt}}$ ou $Z_{\text{rel}} \le 0{,}025\text{ m}$} (s7);
-
-		% Conexões com contingências centradas no corredor livre (x=10.6..14.7)
-		\draw[ctrl] (s3.east) -- node[pos=0.52, above=4pt, font=\scriptsize, align=center] {Perda\\do alvo} (c_busca.west);
-		\draw[ctrl] (s5.east) -- node[pos=0.52, above=4pt, font=\scriptsize, align=center] {Sem $3$\\alças} (c_sombra.west);
-		\draw[draw=black!80, thick, dashed, ->] (s6.east) -- node[pos=0.52, above=4pt, font=\scriptsize, align=center] {Bloqueio\\$> 4{,}0\text{ s}$} (c_reset.west);
+		
+		% ===================================================================
+		% COLUNA CENTRAL: ESTADOS 3, 4, 5, 6, 7
+		% ===================================================================
+		\coordinate (s3_ref) at (g_init.east |- s0);
+		\node[blk=mevis, anchor=west] (s3) at ([xshift=20.0mm]s3_ref) {%
+			\textbf{Estado 3: Fase 1 (Funil)}\\Detector YOLO26n + EKF\\Histerese ($40\% / 60\%$)};
+		
+		\node[blk=mevis, below=10.5mm of s3] (s4) {%
+			\textbf{Estado 4: Comutação}\\Encerra \texttt{RastreadorYOLO}\\Carrega modelos YOLOv10n};
+		
+		\node[blk=mevis, below=10.5mm of s4] (s5) {%
+			\textbf{Estado 5: Fase 2 (Guinada)}\\Descida $2{,}00 \to 1{,}50\text{ m}$; $+93{,}37^\circ$\\$|e_\psi| \le 1{,}00^\circ$ por $0{,}30\text{ s}$};
+		
+		\node[blk=mevis, below=10.5mm of s5] (s6) {%
+			\textbf{Estado 6: Fases 2--3 (Acopl.)}\\\textit{Offset} $+42{,}16\text{ mm}$ ($1{,}50 \to 0{,}35\text{ m}$)\\Aro ($\le 0{,}35\text{ m}$), $\le 5\text{ mm}$ / \textit{Blind Drop}};
+		
+		\node[blk=mefin, below=13.5mm of s6] (s7) {%
+			\textbf{Estado 7: Finalização}\\Modo \texttt{LAND} ($0{,}8\text{ m/s}$), desarme\\e registro \textit{Ground Truth} CSV};
+		
+		\node[grptitle, anchor=south west] (ttl_vis)
+		at ([yshift=2.8mm]s3.north west)
+		{Guiamento Visual Multinível (PBVS + EKF)};
+		
+		\begin{scope}[on background layer]
+			\node[group, fit=(ttl_vis)(s3)(s4)(s5)(s6),
+			inner xsep=3mm, inner ysep=2.6mm] (g_vis) {};
+		\end{scope}
+		
+		% ===================================================================
+		% COLUNA DIREITA: CONTINGÊNCIAS E SEGURANÇA (corredor livre de 14,9 mm)
+		% ===================================================================
+		\coordinate (cb_ref) at (g_vis.east |- s3);
+		\node[blkcont=mecont, anchor=west] (c_busca) at ([xshift=17.5mm]cb_ref) {%
+			\textbf{Busca Ativa 3D}\\\textit{Hover} $2{,}5\text{ s}$ após perda\\Varredura $Y/X/Z$ ($18\text{ s}$)};
+		
+		\node[blkcont=mecont] (c_sombra) at (c_busca |- s5) {%
+			\textbf{Giro Anti-Sombra}\\Oclusão de alça $> 3{,}0\text{ s}$\\Rotação $\omega = 0{,}25\text{ rad/s}$};
+		
+		\node[blkcont=mecont] (c_reset) at (c_busca |- s6) {%
+			\textbf{Segurança EKF (F2--F3)}\\\textit{Timeout} visual $> 4{,}0\text{ s}$\\\textit{Reset}, \textit{hover} e retomada};
+		
+		\node[grptitle, anchor=south west] (ttl_cont)
+		at ([yshift=2.8mm]c_busca.north west)
+		{Contingências e Segurança};
+		
+		\begin{scope}[on background layer]
+			\node[group, fit=(ttl_cont)(c_busca)(c_sombra)(c_reset),
+			inner xsep=2.6mm, inner ysep=2.6mm] (g_cont) {};
+		\end{scope}
+		
+		% ===================================================================
+		% TRANSIÇÕES PRINCIPAIS
+		% ===================================================================
+		\draw[flow] (s0) -- node[lbl, midway, right=1.3mm] {\texttt{is\_armable}} (s1);
+		\draw[flow] (s1) -- node[lbl, midway, right=1.3mm, align=left] {$Z_{\text{alt}} \ge$\\$0{,}95\, Z_{\text{inicial}}$} (s2);
+		
+		\coordinate (cor1_bot) at (g_init.east |- s2);
+		\coordinate (cor1_top) at (g_init.east |- s3);
+		\draw[flow] (s2.east) -- ([xshift=8.5mm]cor1_bot)
+		-- node[lbl, midway, fill=white, inner sep=1.4pt, align=center] {$d_{\text{GPS}} \le 1{,}20\text{ m}$\\ou $25{,}0\text{ s}$}
+		([xshift=8.5mm]cor1_top) -- (s3.west);
+		
+		\draw[flow] (s3) -- node[lbl, midway, right=1.3mm] {$Z_{\text{alt}} \le 2{,}00\text{ m}$} (s4);
+		\draw[flow] (s4) -- node[lbl, midway, right=1.3mm] {GPU pronta ($20\text{ Hz}$)} (s5);
+		\draw[flow] (s5) -- node[lbl, midway, right=1.3mm, align=left] {Alinhado\\($|e_\psi| \le 1{,}00^\circ$)} (s6);
+		\draw[flow] (s6) -- node[lbl, pos=0.52, right=1.4mm, align=left] {$Z_{\text{alt}}, Z_{\text{rel}} \le 0{,}025\text{ m}$\\ou estagn./$6{,}0\text{ s}$} (s7);
+		
+		% ===================================================================
+		% CONEXÕES COM CONTINGÊNCIAS (rótulos centralizados no corredor livre)
+		% ===================================================================
+		\coordinate (cor2_3) at (g_vis.east |- s3);
+		\coordinate (cor2_5) at (g_vis.east |- s5);
+		\coordinate (cor2_6) at (g_vis.east |- s6);
+		
+		\draw[bi] (s3.east) -- (c_busca.west);
+		\draw[bi] (s5.east) -- (c_sombra.west);
+		
+		\coordinate (s5_ekf) at ([yshift=-4.0mm]s5.east);
+		\coordinate (ekf_top) at ([xshift=1.8mm]cor2_5 |- s5_ekf);
+		\coordinate (ekf_jct) at ([xshift=1.8mm]cor2_6);
+		\draw[bi] (s5_ekf) -- (ekf_top) -- (ekf_jct) -- (c_reset.west);
+		\draw[{Stealth[length=2.2mm, width=1.6mm]}-, line width=0.75pt, draw=meink, dash pattern=on 3.2pt off 2.2pt]
+		(s6.east) -- (ekf_jct);
+		\fill[meink] (ekf_jct) circle (1.2pt);
+		
+		\node[lbl, anchor=south, align=center]
+		at ([xshift=7.45mm, yshift=1.1mm]cor2_3) {Perda\\do alvo};
+		\node[lbl, anchor=south, align=center]
+		at ([xshift=7.45mm, yshift=1.1mm]cor2_5) {Sem $3$\\alças};
+		\node[lbl, anchor=south, align=center]
+		at ([xshift=8.35mm, yshift=1.1mm]cor2_6) {Bloqueio\\$> 4{,}0\text{ s}$};
+		
 	\end{tikzpicture}
 	
 	\vspace{0.2cm}
@@ -731,9 +921,37 @@ A missão foi estruturada em oito estados operacionais, numerados de $0$ a $7$, 
 	\item \textbf{Estado 3 (Servovisão Macro -- Fase 1):} Com o drone estabilizado, entra em ação o módulo \texttt{RastreadorYOLO} no ROS~2, que passa a enviar comandos de velocidade a $20\text{ Hz}$ baseados no referencial da aeronave (\texttt{MAV\_FRAME\_BODY\_NED}). A rede neural YOLO26n analisa as imagens da câmera voltada para baixo para encontrar a armadilha e enviar sua posição ao filtro EKF. Esse estado conta com duas rotinas complementares:
 	\begin{enumerate}
 		\item \textbf{Descida controlada por margem de segurança na tela (histerese visual):} regula a velocidade de descida $v_z$ conforme detalhado na Seção~\ref{sec:reconstrucao_controle}, pausando a descida caso a armadilha chegue muito perto das bordas da imagem e voltando a descer assim que o drone se centralizar novamente sobre o alvo;
-		\item \textbf{Busca ativa tridimensional em caso de perda da detecção do alvo:} quando a rede neural deixa de detectar a armadilha, o drone permanece em voo estacionário (\textit{hover}) por $2{,}5\text{ s}$, aguardando o possível restabelecimento da detecção e verificando se a ocorrência corresponde a uma falha momentânea, eventualmente provocada por reflexos de luz. Caso o alvo continue sem ser detectado após esse intervalo, é iniciada uma manobra de busca com duração de $18{,}0\text{ s}$, utilizando velocidades de $0{,}50\text{ m/s}$ nos deslocamentos horizontais e de $0{,}40\text{ m/s}$ nos deslocamentos verticais.
+		\item \textbf{Busca ativa tridimensional em caso de perda da detecção do alvo:} quando a rede neural deixa de detectar a armadilha, o sistema reinicializa imediatamente os estados do filtro EKF para evitar desvios por velocidade residual e o drone permanece em voo estacionário (\textit{hover}) por $2{,}5\text{ s}$, aguardando o possível restabelecimento da detecção e verificando se a ocorrência corresponde a uma falha momentânea, eventualmente provocada por reflexos de luz. Caso o alvo continue sem ser detectado após esse intervalo, é iniciada uma manobra de busca com duração de $18{,}0\text{ s}$, utilizando velocidades de $0{,}40\text{ m/s}$ nos deslocamentos horizontais e de $0{,}25\text{ m/s}$ nos deslocamentos verticais.
 
 		Conforme ilustrado na Fig.~\ref{fig:varredura_busca_3d}, a trajetória de busca compreende tanto o padrão espacial simétrico nos três eixos com ampliação progressiva do campo de visão sobre o solo (painel~(a)) quanto os perfis temporais normalizados divididos em três etapas consecutivas ao longo do ciclo de $18{,}0\text{ s}$ (painel~(b)): inicialmente, entre $0$ e $6{,}0\text{ s}$, o drone realiza movimentos laterais de ida e volta ao longo do eixo $Y$; em seguida, entre $6{,}0$ e $12{,}0\text{ s}$, executa deslocamentos de avanço e recuo ao longo do eixo $X$; por fim, entre $12{,}0$ e $18{,}0\text{ s}$, realiza movimentos ascendentes e descendentes ao longo do eixo $Z$, variando a altitude entre $3{,}0\text{ m}$ e $22{,}0\text{ m}$. Essa sequência amplia a região observada pela câmera, aumentando a probabilidade de restabelecer a detecção visual da armadilha.
+		
+		\begin{figure}[H]
+			\centering
+			\captionsetup{justification=centering}
+			
+			\caption{Trajetória tridimensional de busca ativa (ciclo de $18{,}0\text{ s}$ após \textit{hover} de $2{,}5\text{ s}$): (a) padrão espacial 3D nos eixos do VANT ($Y \to X \to Z$) e ampliação do campo de visão; e (b) perfis temporais normalizados por eixo}
+			\label{fig:varredura_busca_3d}
+			
+			\vspace{0.2cm}
+			
+			\begin{minipage}[c]{0.56\linewidth}
+				\centering
+				\includegraphics[width=\linewidth, trim=44 45 1030 135, clip]{figuras/varredura_busca_3d.png}\\[0.1cm]
+				{\footnotesize (a)}
+			\end{minipage}\hfill
+			\begin{minipage}[c]{0.42\linewidth}
+				\centering
+				\includegraphics[width=\linewidth, trim=1414 45 44 135, clip]{figuras/varredura_busca_3d.png}\\[0.1cm]
+				{\footnotesize (b)}
+			\end{minipage}
+			
+			\vspace{0.2cm}
+			
+			\begin{flushleft}
+				\footnotesize Fonte: elaboração própria.
+			\end{flushleft}
+		\end{figure}
+		
 	\end{enumerate}
 
 	A transição da Fase 1 para a etapa seguinte é condicionada ao atendimento do critério de altitude estabelecido na Eq.~\ref{eq:condicao_transicao_fase1}:
@@ -754,10 +972,10 @@ A missão foi estruturada em oito estados operacionais, numerados de $0$ a $7$, 
 	\end{equation}
 	\noindent na qual $e_{\psi}$ representa o erro angular instantâneo entre a orientação estimada das alças da armadilha e o ângulo calibrado de $+93{,}37^\circ$, e $\Delta t_{\text{yaw}}$ denota o tempo contínuo de permanência dentro dessa janela. Essa condição exige que o erro angular permaneça dentro da margem de tolerância de $1{,}00^\circ$ por, no mínimo, $0{,}30\text{ s}$ consecutivos, o que corresponde a seis leituras consecutivas na frequência de processamento de $20\text{ Hz}$. Caso uma das alças permaneça encoberta pela sombra projetada pelo próprio drone por mais de $3{,}0\text{ s}$, o sistema aciona uma rotação lenta da aeronave, com velocidade angular de $\omega = 0{,}25\text{ rad/s}$, buscando alterar a posição da sombra e restabelecer a visibilidade dos elementos necessários ao alinhamento;
 
-	\item \textbf{Estado 6 (Alinhamento Fino e Ancoragem Terminal -- Fase 3):} Concluído o alinhamento de guinada a $1{,}50\text{ m}$ e prosseguindo até a altitude de $0{,}35\text{ m}$, o sistema executa a aproximação final e a compensação do \textit{offset} entre a câmera e a garra em três etapas:
+	\item \textbf{Estado 6 (Descida com Compensação e Acoplamento Terminal -- Fases 2 e 3):} Concluído o alinhamento de guinada a $1{,}50\text{ m}$, o módulo \texttt{RastreadorFinoYOLO} prossegue na conclusão da Fase 2 até a altitude de $0{,}35\text{ m}$ e executa integralmente a Fase 3 até o contato final --- mantendo em ambas as etapas (assim como no Estado 5) a propagação preditiva do EKF por até $4{,}0\text{ s}$ sob oclusões visuais, com \textit{reset} do filtro, suspensão do movimento (\textit{hover} seguro) e retomada automática após o restabelecimento da detecção --- por meio de três subetapas:
 	\begin{enumerate}
-		\item \textbf{Descida com \textit{offset} (de $1{,}50\text{ m}$ até $0{,}35\text{ m}$):} o ponto de mira passa a ser o Ponto de Captura Virtual (Eq.~\ref{eq:alvo_virtual_offset}), deslocado $+42{,}16\text{ mm}$ no sentido longitudinal para compensar o deslocamento da câmera. O drone desce mantendo a garra alinhada até cruzar a altitude $Z_{\text{alt}} \le 0{,}35\text{ m}$;
-		\item \textbf{Descida guiada pelo aro central (de $0{,}35\text{ m}$ até $0{,}20\text{ m}$):} o sistema comuta para o modelo da classe \textit{Alinhamento} e ajusta os parâmetros do filtro EKF para respostas mais rápidas. O drone desce guiado pelo centro do aro interno (Eq.~\ref{eq:alvo_virtual_alinhamento}), reduzindo gradualmente a velocidade. Por segurança, a descida é pausada ($v_z = 0{,}0\text{ m/s}$) caso o aro deixe de ser detectado ou o erro lateral supere $40\text{ mm}$;
+		\item \textbf{Conclusão da Fase 2 --- Descida com \textit{offset} (de $1{,}50\text{ m}$ até $0{,}35\text{ m}$):} ainda sob o detector da Fase 2 (\textit{YOLOv10n}), o ponto de mira passa a ser o Ponto de Captura Virtual (Eq.~\ref{eq:alvo_virtual_offset}), deslocado $+42{,}16\text{ mm}$ no sentido longitudinal para compensar o deslocamento da câmera. O drone desce mantendo a garra alinhada até cruzar a altitude $Z_{\text{alt}} \le 0{,}35\text{ m}$;
+		\item \textbf{Fase 3 --- Descida guiada pelo aro central (de $0{,}35\text{ m}$ até $0{,}20\text{ m}$):} o sistema comuta para o modelo da classe \textit{Alinhamento}, ajusta os parâmetros do filtro EKF para respostas mais rápidas e aplica a compensação residual da lente (Eq.~\ref{eq:alvo_virtual_alinhamento}). O drone desce guiado pelo centro do aro interno, reduzindo gradualmente a velocidade. Por segurança, a descida é pausada ($v_z = 0{,}0\text{ m/s}$) caso o aro deixe de ser detectado ou o erro lateral supere $40\text{ mm}$;
 		\item \textbf{Ancoragem a $0{,}20\text{ m}$ e descida sem realimentação visual:} ao atingir $0{,}20\text{ m}$ de altitude, o drone interrompe o deslocamento vertical e permanece em voo estacionário ($v_z = 0{,}0\text{ m/s}$). A liberação da descida final sem realimentação da câmera, denominada \textit{blind drop}, está condicionada ao atendimento dos critérios de precisão estabelecidos na Eq.~\ref{eq:criterio_hover_etapa4b}:
 		\begin{equation}
 			\|e_{xy}\| = \sqrt{e_x^2 + e_y^2} \le 0{,}005\text{ m} \; (5\text{ mm}), \quad \Delta t \ge 2{,}50\text{ s}, \quad Z_{\text{alt}} \le 0{,}20\text{ m}
@@ -768,42 +986,15 @@ A missão foi estruturada em oito estados operacionais, numerados de $0$ a $7$, 
 			Z_{\text{alt}} \le 0{,}025\text{ m} \quad \text{ou} \quad Z_{\text{rel}} \le 0{,}025\text{ m} \; (25\text{ mm})
 			\label{eq:criterio_blind_drop}
 		\end{equation}
-		Como critério adicional, o contato com a superfície superior da armadilha também pode ser identificado pela interrupção do movimento descendente do drone, caracterizada por uma altitude $Z_{\text{alt}} \le 0{,}06\text{ m}$ e uma variação inferior a $4\text{ mm}$ durante $0{,}60\text{ s}$. Uma vez satisfeito qualquer um dos critérios de encerramento, o módulo de visão é finalizado por meio da instrução \texttt{raise SystemExit};
+		Como critérios adicionais de encerramento dessa etapa, o contato com a superfície superior da armadilha também pode ser identificado pela interrupção do movimento descendente do drone --- caracterizada por uma altitude $Z_{\text{alt}} \le 0{,}06\text{ m}$ com variação inferior a $4\text{ mm}$ durante $0{,}60\text{ s}$ --- ou pelo limite máximo de segurança de $6{,}0\text{ s}$ em descida cega. Uma vez satisfeito qualquer um dos critérios de encerramento, o módulo de visão é finalizado por meio da instrução \texttt{raise SystemExit};
 	\end{enumerate}
 
 	\item \textbf{Estado 7 (Pouso, Desarme e Armazenamento dos Dados):} Encerrada a fase guiada por câmera, o controle passa para a rotina de finalização. O piloto automático muda para o modo de pouso (\texttt{LAND}, descendo na velocidade ajustada em \texttt{LAND\_SPD\_MS} $= 0{,}8\text{ m/s}$) até confirmar que os motores foram desligados (\texttt{vehicle.armed == False}). Depois do pouso, o gerenciador consulta as coordenadas exatas do simulador Gazebo Sim (\textit{ground truth}) para calcular o erro real de posicionamento após o toque no solo ($e_x, e_y$ e erro radial), além de salvar os registros de erro pré-descida obtidos durante a estabilização a $0{,}20\text{ m}$, imediatamente antes do \textit{blind drop}. Todos os dados de cada ensaio são gravados no arquivo \texttt{relatorio\_testes\_monte\_carlo.csv} e nas pastas de telemetria.
 \end{itemize}
 
-\begin{figure}[htpb!]
-	\centering
-	\captionsetup{justification=centering}
-	
-	\caption{Trajetória tridimensional de busca ativa}
-	\label{fig:varredura_busca_3d}
-	
-	\vspace{0.2cm}
-	
-	\begin{minipage}[c]{0.56\linewidth}
-		\centering
-		\includegraphics[width=\linewidth, trim=20 25 1010 72, clip]{figuras/varredura_busca_3d.png}\\[0.1cm]
-		{\footnotesize (a) Padrão espacial 3D}
-	\end{minipage}\hfill
-	\begin{minipage}[c]{0.42\linewidth}
-		\centering
-		\includegraphics[width=\linewidth, trim=1392 25 25 72, clip]{figuras/varredura_busca_3d.png}\\[0.1cm]
-		{\footnotesize (b) Perfis temporais por eixo}
-	\end{minipage}
-	
-	\vspace{0.2cm}
-	
-	\begin{flushleft}
-		\footnotesize Fonte: elaboração própria.
-	\end{flushleft}
-\end{figure}
-
 A evolução ao longo do tempo e as mudanças de altitude durante os oito estados de uma missão completa sem falhas são mostradas no gráfico de perfil de voo da Fig.~\ref{fig:perfil_voo_missao}. A curva destaca a descida contínua do drone e ilustra os patamares em voo estacionário para o alinhamento de giro a $1{,}50\text{ m}$ e para o ajuste fino a $0{,}20\text{ m}$, etapas que acontecem logo antes da descida vertical final e do pouso no solo.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
 	\centering
 	\captionsetup{justification=centering}
 	
@@ -835,7 +1026,7 @@ Para verificar o atendimento aos sete objetivos específicos apresentados no Cap
 	\item \textbf{Ensaio 2: Validação Estocástica e em Malha Fechada do Filtro EKF (Objetivo 3):} Realizado em duas etapas complementares, esse ensaio avalia a capacidade do filtro EKF de atenuar os ruídos das medições visuais e das estimativas angulares, bem como de manter a continuidade da trajetória estimada por até $4{,}0\text{ s}$ na ausência de detecção visual, conforme estabelecido no Objetivo Específico 3:
 	\begin{itemize}
 		\item \textit{Bateria de Monte Carlo offline} (\texttt{teste\_2\_\allowbreak validacao\_\allowbreak ekf.py}): executa $N = 50$ simulações independentes com duração de $17{,}5\text{ s}$ a $20\text{ Hz}$ ($350$ ciclos cada) diretamente sobre os módulos \texttt{FiltroAlvoEKF} e \texttt{FiltroAnguloEKF}, aplicando deriva horizontal aleatória, rotação contínua que cruza propositalmente a transição angular de $\pm 180^\circ$ ($S^1$), ruído gaussiano ($\sigma_{xy} = 35\text{ mm}$, $\sigma_\psi = 3{,}5^\circ$) e falhas pontuais abruptas (\textit{outliers} periódicos de $\pm 120\text{ mm}$ / $\pm 100\text{ mm}$ / $\pm 10^\circ$). O ensaio é dividido em quatro intervalos: visão ativa ($0{,}0$ a $5{,}0\text{ s}$), bloqueio total da câmera por $4{,}00\text{ s}$ ($5{,}0$ a $9{,}0\text{ s}$, $80$ ciclos), retomada da visão ($9{,}0$ a $11{,}5\text{ s}$) e bloqueio prolongado acima do limite de segurança ($11{,}5$ a $16{,}0\text{ s}$ com retorno visual em $16{,}0\text{ s}$). Estabelecem-se como critérios de aprovação para esta etapa: atenuação do \textit{jitter} em pelo menos $40\%$, operação preditiva contínua em $100\%$ dos $80$ ciclos sem câmera, desvio acumulado $\le 250\text{ mm}$, erro na retomada $\le 60\text{ mm}$, reinicialização automática (\textit{reset}) após $4{,}0\text{ s}$ e estabilização pós-\textit{reset} $\le 80\text{ mm}$;
-		\item \textit{Ensaio de oclusão em malha fechada}: consiste na realização de um voo completo no Gazebo Sim ($N = 1$ missão dedicada), executado por meio do arquivo \texttt{main.py}, com o argumento \texttt{-{}-teste-\allowbreak oclusao}, e do \textit{script} \texttt{teste\_2\_\allowbreak simulador\_\allowbreak analise.py}, em um cenário isolado do conjunto de simulações de Monte Carlo do Ensaio 5. Durante o ensaio, são registrados simultaneamente os dados brutos de detecção do modelo YOLO, sem filtragem, e as estimativas suavizadas pelo Filtro de Kalman Estendido (EKF), ambos processados a $20\text{ Hz}$. Esses registros permitem quantificar a atenuação das oscilações de alta frequência nas estimativas de posição horizontal ($XY$) e de orientação angular, por meio da análise das segundas diferenças das respectivas séries temporais. Adicionalmente, é provocada uma interrupção intencional da detecção visual durante a descida com compensação de deslocamento (\textit{offset}) da Fase 3, com duração aproximada de $3{,}8\text{ s}$ (inferior ao limite de segurança de $4{,}0\text{ s}$). Durante esse intervalo, são avaliadas a estabilidade do voo e a evolução das posições reais da aeronave no simulador Gazebo Sim antes do corte, imediatamente após a interrupção, durante o restabelecimento da detecção e ao término do pouso;
+		\item \textit{Ensaio de oclusão em malha fechada}: consiste na realização de um voo completo no Gazebo Sim ($N = 1$ missão dedicada), executado por meio do arquivo \texttt{main.py}, com o argumento \texttt{-{}-teste-\allowbreak oclusao}, e do \textit{script} \texttt{teste\_2\_\allowbreak simulador\_\allowbreak analise.py}, em um cenário isolado do conjunto de simulações de Monte Carlo do Ensaio 5. Durante o ensaio, são registrados simultaneamente os dados brutos de detecção do modelo YOLO, sem filtragem, e as estimativas suavizadas pelo Filtro de Kalman Estendido (EKF), ambos processados a $20\text{ Hz}$. Esses registros permitem quantificar a atenuação das oscilações de alta frequência nas estimativas de posição horizontal ($XY$) e de orientação angular, por meio da análise das segundas diferenças das respectivas séries temporais. Adicionalmente, é provocada uma interrupção intencional da detecção visual durante a descida com compensação de deslocamento (\textit{offset}) da Fase 2, com duração aproximada de $3{,}8\text{ s}$ (inferior ao limite de segurança de $4{,}0\text{ s}$). Durante esse intervalo, são avaliadas a estabilidade do voo e a evolução das posições reais da aeronave no simulador Gazebo Sim antes do corte, imediatamente após a interrupção, durante o restabelecimento da detecção e ao término do pouso;
 	\end{itemize}
 	
 	\item \textbf{Ensaio 3: Retenção no Campo de Visão e Histerese Visual (Objetivo 4):} Avaliado ao longo de todas as $N = 60$ missões autônomas completas de Monte Carlo executadas no Gazebo Sim/SITL durante a descida em funil da Fase 1. O sistema acompanha continuamente a posição do alvo convertida pelo modelo \textit{Pinhole} em relação às bordas da tela ($0\%$ no centro da câmera até $100\%$ nas extremidades da imagem), registrando a taxa de permanência completa do alvo no campo de visão (FOV, com meta de $100\%$ prevista no Objetivo Específico 4), a maior aproximação registrada em relação ao limite de fuga de $60\%$ e o número de pausas verticais acionadas pela regra de histerese visual;

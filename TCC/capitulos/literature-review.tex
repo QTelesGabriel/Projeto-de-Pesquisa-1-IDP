@@ -7,7 +7,7 @@ Os Veículos Aéreos Não Tripulados (VANTs), popularmente conhecidos como drone
 
 Em missões que envolvem manipulação aérea e captura de objetos não cooperativos, a capacidade de manter um voo estacionário estável e realizar movimentos precisos em baixas velocidades é fundamental. Essas características permitem alinhar os mecanismos de captura e aproximar a aeronave do objeto de maneira controlada e suave \cite{cocuzza2021, meng2020, bonyan2018}. Para descrever os movimentos e as forças que atuam nessas aeronaves, a literatura utiliza o formalismo de Newton--Euler, que representa o VANT como um corpo rígido em um espaço tridimensional. Essa modelagem considera dois referenciais cartesianos principais: um referencial inercial fixo à Terra ($F_0$) e outro associado ao centro de massa da aeronave ($F_b$) \cite{adriansyah2017}. O movimento da aeronave é descrito por seis Graus de Liberdade (6 DoF, do inglês \textit{Degrees of Freedom}), divididos em três movimentos de translação ($x, y, z$) e três movimentos de rotação, representados pelos ângulos de Euler: rolagem (\textit{roll}, $\phi$), arfagem (\textit{pitch}, $\theta$) e guinada (\textit{yaw}, $\psi$), conforme apresentado na Fig.~\ref{fig:uav_reference_frames} \cite{sciortino2018}.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
 	\centering
 	
 	\captionsetup{justification=centering}
@@ -31,7 +31,7 @@ A matriz de rotação direcional permite converter as coordenadas do referencial
 
 Nessa configuração, oito motores sem escovas (\textit{brushless}) são dispostos em pares coaxiais, distribuídos pelos quatro braços da estrutura em X. Em cada par, as hélices superior e inferior giram em sentidos opostos: horário (\textit{Clockwise} -- CW) e anti-horário (\textit{Counter-Clockwise} -- CCW). Esse arranjo contra-rotativo permite compensar os torques de reação decorrentes do arrasto aerodinâmico das hélices, reduzindo a tendência de rotação indesejada em torno do eixo vertical ($z$) durante o voo estacionário. A variação coordenada da velocidade de rotação dos motores permite controlar os torques de atitude da aeronave. O torque de guinada ($\tau_\psi$) é gerado pela diferença entre os torques de reação produzidos pelos conjuntos de hélices que giram em sentidos opostos, enquanto os torques de rolagem ($\tau_\phi$) e arfagem ($\tau_\theta$) são produzidos pela distribuição diferencial de empuxo entre os braços da estrutura \cite{sciortino2018}.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
 	\centering
 	
 	\captionsetup{justification=centering}
@@ -59,120 +59,122 @@ Ainda com o objetivo de lidar com essas não linearidades e distúrbios aerodin�
 
 O controle inercial de baixo nível é realizado por uma Unidade Controladora de Voo (FCU -- \textit{Flight Control Unit}), sendo o ecossistema Pixhawk uma das plataformas de hardware de código aberto mais utilizadas na robótica aérea \cite{shang2016}. Essa controladora executa \textit{firmwares} especializados no controle de voo, entre os quais se destaca o ArduPilot \cite{sciortino2018}. Conforme apresentado no diagrama em blocos da Fig.~\ref{fig:pixhawk_architecture}, essa arquitetura funciona em malha fechada. A Unidade de Medição Inercial (IMU -- \textit{Inertial Measurement Unit}) mede a aceleração e a velocidade angular do \textit{frame} em altas taxas de amostragem. Com base nessas informações e nas referências de navegação recebidas do nível superior, a FCU calcula as correções necessárias e envia sinais de modulação por largura de pulso (PWM) aos Controladores Eletrônicos de Velocidade (ESCs -- \textit{Electronic Speed Controllers}). Esses controladores regulam a potência elétrica fornecida aos motores sem escovas (\textit{brushless}), ajustando suas velocidades de rotação. As forças de empuxo geradas pelos motores atuam sobre a estrutura do VANT, permitindo corrigir sua atitude (orientação angular nos eixos de rolagem, arfagem e guinada) e compensar as perturbações que afetam o voo \cite{sciortino2018}.
 
-\begin{figure}[htpb!]
+% ======================================================================
+%  FIGURA 3 — substitui integralmente o bloco \begin{figure}...\end{figure}
+%  original. Não exige nenhuma alteração no preâmbulo: a classe idp-model
+%  já carrega tikz e xcolor, e as bibliotecas necessárias são carregadas
+%  logo abaixo (carregar de novo uma biblioteca já carregada é inofensivo).
+%  Compilação: XeLaTeX/LuaLaTeX (fontspec), como o restante do TCC.
+%  Fonte: herdada do documento (Arial, via \setmainfont da classe).
+%  Largura final: ~14,4 cm, igual em documentos de 10, 11 ou 12 pt (sem escala).
+% ======================================================================
+\usetikzlibrary{positioning,fit,backgrounds,arrows.meta}
+
+\begin{figure}[H]
 	\centering
-	
 	\captionsetup{justification=centering}
-	
 	\caption{Diagrama em blocos da arquitetura de hardware e malha inercial de baixo nível do VANT}
 	\label{fig:pixhawk_architecture}
 	
 	\vspace{0.3cm}
 	
-	\begin{tikzpicture}[scale=0.82, transform shape]
-		
-		\tikzset{
-			block/.style={
-				draw=black,
-				fill=white,
-				thick,
-				rounded corners,
-				minimum width=6.4cm,
-				minimum height=1.2cm,
-				align=center,
-				text=black
-			},
-			labelbox/.style={
-				fill=white,
-				draw=black!35,
-				rounded corners=2pt,
-				text=black,
-				inner sep=3pt,
-				font=\footnotesize
-			},
-			groupbox/.style={
-				draw=black!80,
-				dashed,
-				thick,
-				rounded corners=4pt,
-				fill=gray!6
+	% ======================================================================
+	%  Figura 3 — Arquitetura de hardware e malha inercial de baixo nível
+	%  Bibliotecas: carregadas no próprio arquivo (ver linha \usetikzlibrary
+	%  antes do ambiente figure); nenhuma configuração extra no preâmbulo.
+	%  Tipografia: nenhum comando de família de fonte é usado; a figura
+	%  herda automaticamente a fonte do corpo do texto do TCC.
+	% ======================================================================
+	\begin{tikzpicture}[
+		% ---------- Isola a figura de estilos globais do documento ---------
+		every node/.style = {}, every path/.style = {},
+		node distance = 9mm and 15mm,
+		% ---------- Paleta funcional (contorno; preenchimento = 7 %) --------
+		/utils/exec={%
+			\definecolor{f3ref}{RGB}{31,58,95}%    referência (malha externa)
+			\definecolor{f3fcu}{RGB}{44,111,172}%  controle / processamento
+			\definecolor{f3imu}{RGB}{23,128,126}%  sensoriamento
+			\definecolor{f3esc}{RGB}{192,101,31}%  eletrônica de potência
+			\definecolor{f3mot}{RGB}{46,125,79}%   atuação
+			\definecolor{f3din}{RGB}{106,76,147}%  planta física
+			\definecolor{f3ink}{RGB}{38,44,52}%    setas e rótulos
+		},
+		% ---------- Bloco com faixa lateral de categoria -------------------
+		blk/.style = {
+			draw = #1, fill = #1!7, line width = 0.8pt,
+			rounded corners = 2pt,
+			minimum width = 84mm, minimum height = 13mm,
+			align = center,
+			inner xsep = 2mm, inner ysep = 2mm,
+			font = \linespread{1}\fontsize{9}{11}\selectfont, text = black,
+			path picture = {
+				\fill[#1] (path picture bounding box.south west)
+				rectangle ([xshift=2.2pt]path picture bounding box.north west);
 			}
-		}
+		},
+		% ---------- Conectores ---------------------------------------------
+		flow/.style  = {-{Stealth[length=2.6mm, width=1.9mm]},
+			line width = 0.75pt, draw = f3ink},
+		fback/.style = {flow, dash pattern = on 3.2pt off 2.2pt},
+		lbl/.style   = {font = \linespread{1}\fontsize{8}{9.6}\selectfont, text = f3ink, inner sep = 1.5pt},
+		% ---------- Região da malha interna --------------------------------
+		group/.style = {draw = black!45, fill = black!2.5,
+			line width = 0.6pt, dash pattern = on 4pt off 2.5pt,
+			rounded corners = 4pt}
+		]
 		
-		\node[block] (ref)
-		{
-			Comandos de Navegação / Referência\\
-			(Atitude e empuxo desejados --- Malha Externa)
-		};
+		% ------------------------------ Blocos --------------------------------
+		\node[blk=f3ref] (ref) {%
+			\textbf{Comandos de Navegação / Referência}\\
+			(Atitude e empuxo desejados --- Malha Externa)};
 		
-		\node[labelbox, below=0.45cm of ref]
-		(cmd)
-		{\textit{Setpoints} de controle};
-		
-		\node[block, below=0.85cm of cmd]
-		(fcu)
-		{
-			Controlador de Voo (FCU) / Pixhawk\\
+		\node[blk=f3fcu, below=19mm of ref, minimum height=16mm] (fcu) {%
+			\textbf{Controlador de Voo (FCU) / Pixhawk}\\
 			(\textit{Firmware} ArduPilot)\\
-			Estimação de Estados + Malha Fechada de Atitude
-		};
+			Estimação de Estados + Malha Fechada de Atitude};
 		
-		\node[labelbox, below=0.45cm of fcu]
-		(pwm)
-		{Sinais PWM / Modulação};
+		\node[blk=f3esc, below=of fcu] (esc) {%
+			\textbf{ESCs (Controladores Eletrônicos de Velocidade)}\\
+			Chaveamento eletrônico de potência};
 		
-		\node[block, below=0.45cm of pwm]
-		(esc)
-		{
-			ESCs (Controladores Eletrônicos de Velocidade)\\
-			Chaveamento eletrônico de potência
-		};
+		\node[blk=f3mot, below=of esc] (motor) {%
+			\textbf{Motores \textit{Brushless} e Hélices}\\
+			Geração de empuxo e torques};
 		
-		\node[labelbox, below=0.45cm of esc]
-		(power)
-		{Potência elétrica trifásica};
+		\node[blk=f3din, below=of motor] (corpo) {%
+			\textbf{Dinâmica do VANT (Corpo Rígido)}\\
+			Movimentação e atitude angular no espaço};
 		
-		\node[block, below=0.45cm of power]
-		(motor)
-		{
-			Motores \textit{Brushless} e Hélices\\
-			Geração de empuxo e torques
-		};
+		\node[blk=f3imu, left=of fcu, minimum width=34mm,
+		minimum height=16mm] (imu) {%
+			\textbf{Sensores / IMU}\\
+			(Aceleração +\\ Velocidade Angular)};
 		
-		\node[block, below=0.8cm of motor]
-		(corpo)
-		{
-			Dinâmica do VANT (Corpo Rígido)\\
-			Movimentação e atitude angular no espaço
-		};
-		
-		\node[block, left=2.8cm of fcu, minimum width=3.8cm, minimum height=1.35cm]
-		(imu)
-		{
-			Sensores / IMU\\
-			(Aceleração +\\
-			Velocidade Angular)
-		};
-		
+		% --------------------- Região: malha inercial -------------------------
+		\coordinate (gtop) at ([yshift=8mm]fcu.north);
 		\begin{scope}[on background layer]
-			\node[groupbox, fit=(fcu)(pwm)(esc)(power)(motor)(corpo)(imu), inner xsep=0.55cm, inner ysep=0.7cm] (lowloop) {};
+			\node[group, fit=(gtop)(fcu)(esc)(motor)(corpo)(imu),
+			inner xsep=4mm, inner ysep=4mm] (lowloop) {};
 		\end{scope}
-		\node[anchor=north west, font=\footnotesize\bfseries, text=black] at ([xshift=6pt, yshift=-4pt]lowloop.north west)
+		\node[anchor=north west, font=\linespread{1}\fontsize{8}{9.6}\selectfont\bfseries, text=f3ink,
+		inner sep=0pt]
+		at ([xshift=4mm, yshift=-2.6mm]lowloop.north west)
 		{Malha Inercial de Baixo Nível (Hardware / FCU)};
 		
-		\draw[->, thick] (ref) -- (cmd);
-		\draw[->, thick] (cmd) -- (fcu);
+		% ---------------------------- Conectores ------------------------------
+		% Cadeia direta (de cima para baixo)
+		\draw[flow] (ref) -- node[lbl, right=1.5mm, pos=0.27]
+		{\textit{Setpoints} de controle} (fcu);
+		\draw[flow] (fcu)   -- node[lbl, right=1.5mm] {Sinais PWM / Modulação} (esc);
+		\draw[flow] (esc)   -- node[lbl, right=1.5mm] {Potência elétrica trifásica} (motor);
+		\draw[flow] (motor) -- (corpo);
 		
-		\draw[->, thick] (fcu) -- (pwm);
-		\draw[->, thick] (pwm) -- (esc);
+		% Sensoriamento -> controlador
+		\draw[flow] (imu.east) -- node[lbl, above=0.8mm, align=center] {Dados\\inerciais} (fcu.west);
 		
-		\draw[->, thick] (esc) -- (power);
-		\draw[->, thick] (power) -- (motor);
-		
-		\draw[->, thick] (motor) -- (corpo);
-		
-		\draw[->, thick, dashed] (corpo.west) -| node[pos=0.22, below=2pt, font=\footnotesize] {Movimento inercial} (imu.south);
-		\draw[->, thick] (imu.east) -- node[above=3pt, font=\footnotesize] {Dados inerciais} (fcu.west);
+		% Realimentação física (dinâmica -> sensores)
+		\draw[fback] (corpo.west) -| node[lbl, below=1mm, pos=0.25]
+		{Movimento inercial} (imu.south);
 		
 	\end{tikzpicture}
 	
@@ -199,7 +201,7 @@ Buscando maior velocidade, surgiram detectores de estágio único como o SSD (\t
 
 Diante dessas restrições de processamento e da necessidade de rastreamento contínuo, a família de detectores de estágio único YOLO (\textit{You Only Look Once}) consolidou-se como a principal escolha na robótica aérea. Diferente dos detectores de dois estágios, o YOLO formula a detecção como um único problema de regressão espacial. Ou seja, em uma única passagem direta (\textit{forward pass}) pela rede, o modelo extrai mapas de características e prevê conjuntamente as coordenadas das caixas delimitadoras (\textit{bounding boxes}) e as probabilidades de cada classe \cite{amjoud2023, afifah2025}. A Figura~\ref{fig:yolo_architecture} apresenta o princípio conceitual dessa arquitetura, ilustrando a divisão da imagem de entrada em uma grade espacial regular ($S \times S$) e a regressão direta das caixas delimitadoras e de suas confianças \cite{redmon2016}.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
     \centering
 
     \captionsetup{justification=centering}
@@ -279,7 +281,7 @@ Além da acurácia de detecção, a comparação prática de modelos para plataf
 
 Em testes comparativos recentes voltados à visão computacional embarcada em drones, pesquisas como a conduzida por Zhexebay \textit{et al.}~\cite{zhexebay2025} mostram que essas gerações compactas do YOLO mantêm desempenho consistente na detecção de alvos aéreos. Os modelos atingem patamares de $\text{mAP@0.5}$ superiores a 90\% operando sob taxas de quadros estáveis, demonstrando maturidade tecnológica para guiamento robótico autônomo. A aplicação desses detectores no isolamento e rastreamento de alvos a partir da perspectiva de uma câmera aérea é ilustrada na Fig.~\ref{fig:yolo_detection_example} \cite{zhexebay2025}.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
     \centering
 
     \captionsetup{justification=centering}
@@ -333,128 +335,135 @@ P_{k|k-1} = A_{k-1} \cdot P_{k-1|k-1} \cdot A_{k-1}^{T} + Q_{k-1}
 
 Em seguida, na etapa de correção, o filtro incorpora a medição sensorial gerada pela rede neural para refinar a predição e reduzir a incerteza do estado. A dinâmica em malha fechada desse processo cíclico está sintetizada no fluxograma da Fig.~\ref{fig:ekf_flowchart} \cite{kalman_beginners}.
 
-\begin{figure}[htpb!]
-\centering
+\usetikzlibrary{positioning,fit,backgrounds,arrows.meta}
 
-\captionsetup{justification=centering}
-
-\caption{Fluxograma do algoritmo do Filtro de Kalman Estendido (EKF)}
-\label{fig:ekf_flowchart}
-
-\vspace{0.3cm}
-
-\begin{tikzpicture}[scale=0.73, transform shape]
-
-\tikzset{
-    ekfbox/.style={
-        draw=black,
-        fill=white,
-        thick,
-        rounded corners=2pt,
-        minimum width=5.2cm,
-        minimum height=1.55cm,
-        align=center,
-        text=black,
-        font=\small
-    },
-    extbox/.style={
-        draw=black,
-        fill=white,
-        thick,
-        rounded corners=2pt,
-        align=center,
-        text=black,
-        font=\small,
-        inner sep=5pt
-    },
-    stagebox/.style={
-        draw=black!80,
-        dashed,
-        thick,
-        rounded corners=4pt,
-        fill=gray!6
-    }
-}
-
-% Bloco 0 (fora do ciclo recursivo)
-\node[ekfbox, minimum width=4.6cm, minimum height=1.15cm] (init) at (-5.4, 2.3)
-{
-    \textbf{0. Inicialização de valores:}\\[0.1cm]
-    $\hat{x}_{0|0},\;P_{0|0}$
-};
-
-% Bloco I - Predição
-\node[ekfbox, minimum height=2.0cm] (pred) at (-5.4, -1.2)
-{
-    \textbf{I. Predição do estado e covariância:}\\[0.15cm]
-    $\hat{x}_{k|k-1} = M(\hat{x}_{k-1|k-1})$\\[0.1cm]
-    $P_{k|k-1} = A_{k-1} \cdot P_{k-1|k-1} \cdot A_{k-1}^T + Q_{k-1}$
-};
-
-% Bloco II - Ganho
-\node[ekfbox, minimum width=5.4cm] (gain) at (5.4, -1.2)
-{
-    \textbf{II. Cálculo do ganho de Kalman:}\\[0.15cm]
-    $K_k = P_{k|k-1} H_k^T (H_k P_{k|k-1} H_k^T + R_k)^{-1}$
-};
-
-% Bloco III - Atualização
-\node[ekfbox, minimum width=5.4cm] (upd) at (5.4, -4.15)
-{
-    \textbf{III. Atualização da estimativa:}\\[0.15cm]
-    $\hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k \big(z_k - h(\hat{x}_{k|k-1})\big)$
-};
-
-% Bloco IV - Covariância
-\node[ekfbox, minimum width=5.4cm] (cov) at (5.4, -7.1)
-{
-    \textbf{IV. Atualização da covariância do erro:}\\[0.15cm]
-    $P_{k|k} = (I - K_k H_k) P_{k|k-1}$
-};
-
-% Espaçadores superiores para abrigar títulos das etapas sem encostar nos blocos
-\coordinate (pad_pred_top) at (-5.4, 0.45);
-\coordinate (pad_corr_top) at (5.4, 0.45);
-
-% Blocos externos de entrada/saída (totalmente fora dos grupos tracejados)
-\node[extbox] (meas) at (-0.25, -4.15)
-{
-    Medição\\
-    ($z_k$)
-};
-
-\node[extbox] (out) at (10.35, -4.15)
-{
-    Estimativa\\
-    ($\hat{x}_{k|k}$)
-};
-
-% Agrupamentos pontilhados (Etapa de Predição e Etapa de Correção)
-\begin{scope}[on background layer]
-    \node[stagebox, fit=(pad_pred_top)(pred), inner xsep=0.45cm, inner ysep=0.45cm] (grp_pred) {};
-    \node[stagebox, fit=(pad_corr_top)(gain)(upd)(cov), inner xsep=0.45cm, inner ysep=0.45cm] (grp_corr) {};
-\end{scope}
-
-\node[anchor=north west, font=\small\bfseries] at ([xshift=6pt, yshift=-4pt]grp_pred.north west) {Etapa de Predição};
-\node[anchor=north west, font=\small\bfseries] at ([xshift=6pt, yshift=-4pt]grp_corr.north west) {Etapa de Correção};
-
-% Setas de fluxo (corredor limpo entre os grupos e abaixo deles)
-\draw[->, thick] (init.south) -- (pred.north);
-\draw[->, thick] (pred.east) -- node[above=4pt, font=\footnotesize] {$\hat{x}_{k|k-1},\; P_{k|k-1}$} (gain.west);
-\draw[->, thick] (gain.south) -- (upd.north);
-\draw[->, thick] (upd.south) -- (cov.north);
-\draw[->, thick] (meas.east) -- (upd.west);
-\draw[->, thick] (upd.east) -- (out.west);
-\draw[->, thick, dashed] (cov.south) -- (5.4, -9.15) -- node[below=4pt, font=\footnotesize] {Realimentação ($\hat{x}_{k-1|k-1},\; P_{k-1|k-1}$)} (-5.4, -9.15) -- (pred.south);
-
-\end{tikzpicture}
-
-\vspace{0.2cm}
-
-\begin{flushleft}
-\footnotesize Fonte: adaptado de Kim~\cite{kalman_beginners}.
-\end{flushleft}
-
+\begin{figure}[H]
+	\centering
+	\captionsetup{justification=centering}
+	\caption{Fluxograma do algoritmo do Filtro de Kalman Estendido (EKF)}
+	\label{fig:ekf_flowchart}
+	
+	\vspace{0.3cm}
+	
+	\begin{tikzpicture}[
+		% ---------- Isola a figura de estilos globais do documento ---------
+		every node/.style = {}, every path/.style = {},
+		% ---------- Paleta funcional (contorno; preenchimento = 7 %) --------
+		/utils/exec={%
+			\definecolor{ekfref}{RGB}{31,58,95}%    inicialização
+			\definecolor{ekfpred}{RGB}{44,111,172}% predição
+			\definecolor{ekfcorr}{RGB}{23,128,126}% correção
+			\definecolor{ekfmeas}{RGB}{192,101,31}% medição externa
+			\definecolor{ekfout}{RGB}{46,125,79}%   estimativa de saída
+			\definecolor{ekfink}{RGB}{38,44,52}%    setas e rótulos
+		},
+		% ---------- Bloco principal com faixa lateral ----------------------
+		blk/.style = {
+			draw = #1, fill = #1!7, line width = 0.8pt,
+			rounded corners = 2pt,
+			minimum width = 53mm, minimum height = 14.5mm,
+			align = center,
+			inner xsep = 2mm, inner ysep = 1.8mm,
+			font = \linespread{1}\fontsize{7.5}{9.3}\selectfont, text = black,
+			path picture = {
+				\fill[solid, #1] (path picture bounding box.south west)
+				rectangle ([xshift=2.2pt]path picture bounding box.north west);
+			}
+		},
+		% ---------- Bloco externo (entrada/saída) --------------------------
+		ext/.style = {
+			blk = #1,
+			minimum width = 15.5mm, minimum height = 10mm,
+			inner xsep = 1.5mm, inner ysep = 1.4mm
+		},
+		% ---------- Conectores ---------------------------------------------
+		flow/.style  = {-{Stealth[length=2.5mm, width=1.8mm]},
+			line width = 0.75pt, draw = ekfink},
+		fback/.style = {flow, dash pattern = on 3.2pt off 2.2pt},
+		lbl/.style   = {font = \linespread{1}\fontsize{7.2}{8.6}\selectfont,
+			text = ekfink, inner sep = 1.4pt},
+		% ---------- Agrupamentos tracejados --------------------------------
+		group/.style = {draw = black!45, fill = black!2.5,
+			line width = 0.6pt, dash pattern = on 4pt off 2.5pt,
+			rounded corners = 4pt}
+		]
+		
+		% Bloco I - Predição (referência central)
+		\node[blk=ekfpred, minimum height=16.5mm] (pred) {%
+			\textbf{I. Predição do estado e covariância:}\\[1.1mm]
+			$\hat{x}_{k|k-1} = M(\hat{x}_{k-1|k-1})$\\[0.8mm]
+			$P_{k|k-1} = A_{k-1} \cdot P_{k-1|k-1} \cdot A_{k-1}^T + Q_{k-1}$};
+		
+		% Bloco 0 (fora do ciclo recursivo)
+		\node[blk=ekfref, minimum width=44mm, minimum height=11.5mm,
+		above=15mm of pred] (init) {%
+			\textbf{0. Inicialização de valores:}\\[1.1mm]
+			$\hat{x}_{0|0},\;P_{0|0}$};
+		
+		% Blocos II, III e IV - Etapa de Correção (mesma largura e alinhados)
+		\node[blk=ekfcorr, right=20mm of pred] (gain) {%
+			\textbf{II. Cálculo do ganho de Kalman:}\\[1.1mm]
+			$K_k = P_{k|k-1} H_k^T (H_k P_{k|k-1} H_k^T + R_k)^{-1}$};
+		
+		\node[blk=ekfcorr, below=8.5mm of gain] (upd) {%
+			\textbf{III. Atualização da estimativa:}\\[1.1mm]
+			$\hat{x}_{k|k} = \hat{x}_{k|k-1} + K_k \big(z_k - h(\hat{x}_{k|k-1})\big)$};
+		
+		\node[blk=ekfcorr, below=8.5mm of upd] (cov) {%
+			\textbf{IV. Atualização da covariância do erro:}\\[1.1mm]
+			$P_{k|k} = (I - K_k H_k) P_{k|k-1}$};
+		
+		% Espaçadores superiores nivelados para abrigar títulos das etapas
+		\coordinate (pad_pred_top) at ([yshift=6mm]pred.north);
+		\coordinate (pad_corr_top) at ([yshift=6mm]gain.north |- pred.north);
+		
+		% Agrupamentos tracejados (Etapa de Predição e Etapa de Correção)
+		\begin{scope}[on background layer]
+			\node[group, fit=(pad_pred_top)(pred), inner xsep=3mm, inner ysep=3mm] (grp_pred) {};
+			\node[group, fit=(pad_corr_top)(gain)(upd)(cov), inner xsep=3mm, inner ysep=3mm] (grp_corr) {};
+		\end{scope}
+		
+		\node[anchor=north west, font=\linespread{1}\fontsize{7.8}{9.4}\selectfont\bfseries,
+		text=ekfink, inner sep=0pt]
+		at ([xshift=3.2mm, yshift=-2.3mm]grp_pred.north west)
+		{Etapa de Predição};
+		
+		\node[anchor=north west, font=\linespread{1}\fontsize{7.8}{9.4}\selectfont\bfseries,
+		text=ekfink, inner sep=0pt]
+		at ([xshift=3.2mm, yshift=-2.3mm]grp_corr.north west)
+		{Etapa de Correção};
+		
+		% Blocos externos ancorados às bordas do grupo tracejado (folga fixa de 5 mm)
+		\coordinate (corr_l) at (grp_corr.west |- upd);
+		\coordinate (corr_r) at (grp_corr.east |- upd);
+		
+		\node[ext=ekfmeas, left=5mm of corr_l] (meas) {%
+			Medição\\($z_k$)};
+		
+		\node[ext=ekfout, right=5mm of corr_r] (out) {%
+			Estimativa\\($\hat{x}_{k|k}$)};
+		
+		% Setas de fluxo
+		\draw[flow] (init.south) -- (pred.north);
+		\draw[flow] (pred.east) -- node[lbl, above=1.2mm, align=center] {$\hat{x}_{k|k-1},$\\$P_{k|k-1}$} (gain.west);
+		\draw[flow] (gain.south) -- (upd.north);
+		\draw[flow] (upd.south) -- (cov.north);
+		\draw[flow] (meas.east) -- (upd.west);
+		\draw[flow] (upd.east) -- (out.west);
+		
+		% Realimentação
+		\coordinate (fb_y) at ([yshift=-9mm]cov.south);
+		\draw[fback] (cov.south) -- (fb_y)
+		-- node[lbl, below=1.2mm] {Realimentação ($\hat{x}_{k-1|k-1},\; P_{k-1|k-1}$)}
+		(pred.south |- fb_y) -- (pred.south);
+		
+	\end{tikzpicture}
+	
+	\vspace{0.2cm}
+	
+	\begin{flushleft}
+		\footnotesize Fonte: adaptado de Kim~\cite{kalman_beginners}.
+	\end{flushleft}
 \end{figure}
 
 Na Figura~\ref{fig:ekf_flowchart}, o cálculo do Ganho de Kalman ($K_k$), a correção da estimativa \textit{a posteriori} ($\hat{x}_{k|k}$) e a atualização da covariância do erro ($P_{k|k}$) são definidos, respectivamente, pelas Eqs.~\ref{eq:kalman_gain}, \ref{eq:state_update} e~\ref{eq:covariance_update}:
@@ -495,7 +504,7 @@ P_{k|k-1}
 
 \noindent em que $K_k$ representa o Ganho de Kalman, responsável por balancear a contribuição entre o modelo predito e a nova medição; $R_k$ expressa a matriz de covariância do ruído de medição $v_k$, calibrada para refletir a dispersão associada à detecção visual; $H_k$ simboliza a matriz Jacobiana da função não linear de observação $h(\cdot)$, calculada a partir de suas derivadas parciais avaliadas em $\hat{x}_{k|k-1}$; $\hat{x}_{k|k}$ é a estimativa corrigida do estado; e $P_{k|k}$ corresponde à matriz de covariância do erro atualizada \cite{kalman_beginners}.
 
-Ao atuar como um estimador recursivo no plano da imagem, o EKF atenua oscilações ruidosas causadas por vibrações e suaviza o sinal fornecido ao controlador cinemático. Além disso, nos instantes em que a rede neural falha transitoriamente em detectar o alvo, seja por oclusões breves ou variações bruscas de iluminação, o filtro mantém a estimativa futura com base no histórico de movimento, garantindo a continuidade do guiamento do VANT sem descontinuidades abruptas na malha de servovisão \cite{barisic2019, vidal2007}.
+Ao atuar como um estimador recursivo sobre as observações visuais --- operando diretamente no plano da imagem ou após a projeção métrica ---, o EKF atenua oscilações ruidosas causadas por vibrações e suaviza o sinal fornecido ao controlador cinemático. Além disso, nos instantes em que a rede neural falha transitoriamente em detectar o alvo, seja por oclusões breves ou variações bruscas de iluminação, o filtro mantém a estimativa futura com base no histórico de movimento, garantindo a continuidade do guiamento do VANT sem descontinuidades abruptas na malha de servovisão \cite{barisic2019, vidal2007}.
 
 \subsubsecao{Servovisão (\textit{Visual Servoing})}
 
@@ -507,7 +516,7 @@ A literatura consolida os esquemas de servovisão em duas arquiteturas principai
 
 Na abordagem IBVS (modelo bidimensional), a malha de controle atua diretamente no plano da imagem utilizando coordenadas em pixels \cite{pramono2025}. Embora o IBVS dispense um modelo tridimensional prévio do alvo e apresente boa robustez a incertezas de calibração intrínseca, ele introduz desvantagens importantes na robótica aérea. Devido ao subatuamento típico dos multirrotores, o VANT precisa variar sua inclinação em rolagem ou arfagem para realizar qualquer deslocamento horizontal \cite{thuilot2002}. Em uma câmera fixada rigidamente ao corpo do drone, essas inclinações geram um efeito de pêndulo óptico que desloca bruscamente a imagem e faz com que o alvo escape com facilidade do campo de visão (\textit{Field of View}, ou FoV) \cite{hafez2013}. Para mitigar essa oscilação, a literatura comumente adota suportes mecânicos estabilizados com atuadores independentes (\textit{gimbals}), conforme exemplificado na Fig.~\ref{fig:gimbal_camera}, frequentemente orientados em visada nadir (apontados verticalmente para baixo) \cite{keipour2022}. Contudo, a estabilização mecânica por si só não resolve as limitações de trajetória do IBVS, já que, por operar a malha de controle puramente em pixels, o caminho percorrido pelo robô no espaço tridimensional permanece imprevisível, gerando ultrapassagens (\textit{overshoots}) na fase de alinhamento final \cite{hafez2013, pramono2025}.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
     \centering
 
     \captionsetup{justification=centering}
@@ -529,12 +538,12 @@ Na abordagem IBVS (modelo bidimensional), a malha de controle atua diretamente n
 
 Diante disso, a Servovisão Baseada em Posição (PBVS, com reconstrução tridimensional) surge como uma abordagem mais consistente para aproximações que demandam precisão geométrica. No PBVS, o objetivo de controle não consiste apenas em analisar variações em pixels, mas em estimar a pose métrica (distância e orientação) do alvo em relação à câmera antes de gerar o esforço de controle \cite{thuilot2002, hafez2013}. A Figura~\ref{fig:ibvs_pbvs_comparison} ilustra o contraste qualitativo entre os dois métodos: os painéis (a) e (b) evidenciam que o IBVS mantém trajetórias diretas e simétricas dos recursos visuais no plano da imagem à custa de movimentos espaciais indiretos em 3D, ao passo que os painéis (c) e (d) demonstram que o PBVS executa uma trajetória cartesiana 3D retilínea e previsível, embora as projeções no plano focal possam aproximar-se da borda esquerda do campo de visão durante manobras horizontais \cite{pramono2025, fagundes2025, chaumette2016, hafez2013}.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
 	\centering
 	
 	\captionsetup{justification=centering}
 	
-	\caption{Comparação qualitativa entre os esquemas IBVS e PBVS}
+	\caption{Comparação qualitativa entre os esquemas IBVS e PBVS: (a) trajetória das características no plano da imagem no IBVS; (b) trajetória da câmera no espaço cartesiano 3D no IBVS; (c) trajetória das características no plano da imagem no PBVS; e (d) trajetória da câmera no espaço cartesiano 3D no PBVS}
 	\label{fig:ibvs_pbvs_comparison}
 	
 	\vspace{0.2cm}
@@ -542,12 +551,12 @@ Diante disso, a Servovisão Baseada em Posição (PBVS, com reconstrução tridi
 	\begin{minipage}[t]{0.47\linewidth}
 		\centering
 		\includegraphics[width=0.8\linewidth, trim=20 470 325 62, clip]{figuras/ibvs_pbvs_comparison.png}\\[0.15cm]
-		{\footnotesize (a) Plano da imagem -- IBVS}
+		{\footnotesize (a)}
 	\end{minipage}\hfill
 	\begin{minipage}[t]{0.47\linewidth}
 		\centering
 		\includegraphics[width=0.8\linewidth, trim=375 470 15 62, clip]{figuras/ibvs_pbvs_comparison.png}\\[0.15cm]
-		{\footnotesize (b) Espaço cartesiano 3D -- IBVS}
+		{\footnotesize (b)}
 	\end{minipage}
 	
 	\vspace{0.35cm}
@@ -555,12 +564,12 @@ Diante disso, a Servovisão Baseada em Posição (PBVS, com reconstrução tridi
 	\begin{minipage}[t]{0.47\linewidth}
 		\centering
 		\includegraphics[width=0.8\linewidth, trim=20 60 325 470, clip]{figuras/ibvs_pbvs_comparison.png}\\[0.15cm]
-		{\footnotesize (c) Plano da imagem -- PBVS}
+		{\footnotesize (c)}
 	\end{minipage}\hfill
 	\begin{minipage}[t]{0.47\linewidth}
 		\centering
 		\includegraphics[width=0.8\linewidth, trim=375 60 15 470, clip]{figuras/ibvs_pbvs_comparison.png}\\[0.15cm]
-		{\footnotesize (d) Espaço cartesiano 3D -- PBVS}
+		{\footnotesize (d)}
 	\end{minipage}
 	
 	\vspace{0.2cm}
@@ -573,67 +582,127 @@ Diante disso, a Servovisão Baseada em Posição (PBVS, com reconstrução tridi
 
 A reconstrução tridimensional no PBVS fundamenta-se inicialmente no modelo analítico de projeção perspectiva da câmera \textit{Pinhole}, ilustrado na Fig.~\ref{fig:pinhole_camera_model}. Esse modelo correlaciona as coordenadas da imagem a um vetor métrico no referencial óptico da câmera a partir da matriz de calibração intrínseca, que reúne a distância focal e o centro óptico \cite{lopezfranco2017, fagundes2025, pramono2025}. Conhecendo-se a altitude ou a profundidade relativa em relação ao plano do solo, a projeção inversa do modelo \textit{Pinhole} permite determinar diretamente a posição métrica lateral e longitudinal do alvo no espaço cartesiano \cite{fagundes2025}.
 
-\begin{figure}[htpb!]
-    \centering
+% ======================================================================
+%  FIGURA 9 — substitui integralmente o bloco \begin{figure}...\end{figure}
+%  original. Não exige nenhuma alteração no preâmbulo: a classe idp-model
+%  já carrega tikz e xcolor, e as bibliotecas necessárias são carregadas
+%  logo abaixo (carregar de novo uma biblioteca já carregada é inofensivo).
+%  Compilação: XeLaTeX/LuaLaTeX (fontspec), como o restante do TCC.
+%  Fonte: herdada do documento (Arial, via \setmainfont da classe).
+%  Sem escala (scale/transform shape): tamanhos de texto fixos e locais.
+% ======================================================================
+\usetikzlibrary{fit,backgrounds,arrows.meta,positioning}
 
-    \captionsetup{justification=centering}
-
-    \caption{Representação geométrica da projeção em perspectiva baseada no modelo de câmera \textit{Pinhole}}
-    \label{fig:pinhole_camera_model}
-
-    \vspace{0.2cm}
-
-    \begin{tikzpicture}[scale=0.92, transform shape]
-        % Eixo óptico Zc e eixos da câmera Oc(Xc, Yc, Zc)
-        \draw[->, thick] (0,0) -- (9.6,0) node[right, font=\small] {$Z_c$ (eixo óptico)};
-        \draw[->, thick] (0,0) -- (0,2.9) node[above, font=\small] {$Y_c$};
-        \draw[->, thick] (0,0) -- (-1.6,-1.25) node[below left, font=\small] {$X_c$};
-        \fill (0,0) circle (2.2pt) node[above left, font=\small] {$O_c$};
-
-        % Plano da imagem em z = f
-        \fill[gray!10, opacity=0.85] (2.4,-1.45) -- (4.2,-0.55) -- (4.2,2.15) -- (2.4,1.25) -- cycle;
-        \draw[thick] (2.4,-1.45) -- (4.2,-0.55) -- (4.2,2.15) -- (2.4,1.25) -- cycle;
-        \node[above, font=\footnotesize\bfseries] at (3.3,1.85) {Plano da imagem};
-
-        % Eixos (u, v) no plano da imagem
-        \draw[->, thin, black!75] (3.3,-0.8) -- (3.3,1.4) node[left=2pt, font=\scriptsize] {$v$};
-        \draw[->, thin, black!75] (2.6,-0.35) -- (4.0,0.35) node[right=1pt, font=\scriptsize] {$u$};
-
-        % Ponto principal (cx, cy) no plano da imagem (em z=f)
-        \fill (3.3,0) circle (2pt);
-        \node[below right, font=\scriptsize] at (3.44,-0.16) {$(c_x, c_y)$};
-
-        % Marcação da distância focal f
-        \draw[<->, dashed, black!70] (0,-1.85) -- (3.3,-1.85) node[midway, fill=white, font=\footnotesize] {$f$};
-        \draw[dotted, black!60] (0,0) -- (0,-2.0);
-        \draw[dotted, black!60] (3.3,0) -- (3.3,-2.0);
-
-        % Ponto 3D Pc e ponto projetado p(u, v)
-        \coordinate (Oc) at (0,0);
-        \coordinate (Pc) at (8.2,2.45);
-        \coordinate (proj) at (3.3,0.986);
-
-        % Projeção no plano do solo/profundidade Zc
-        \draw[dashed, black!65] (Pc) -- (8.2,0) node[below, font=\scriptsize] {$Z_c$};
-        \draw[dashed, black!65] (Pc) -- (8.2,0.55);
-        \fill (Pc) circle (2.5pt) node[above right, font=\small] {$P_c = (X_c, Y_c, Z_c)$};
-
-        % Raio luminoso Oc -> Pc passando pelo plano da imagem
-        \draw[thick] (Oc) -- (Pc);
-        \fill (proj) circle (2.2pt);
-        \draw[->, thin] (proj) -- (1.75,1.8) node[left, font=\footnotesize, align=right] {$p = (u, v)$};
-
-        % Distância Zc geral
-        \draw[<->, dashed, black!70] (0,-2.55) -- (8.2,-2.55) node[midway, fill=white, font=\footnotesize] {Profundidade $Z_c$};
-        \draw[dotted, black!60] (8.2,0) -- (8.2,-2.7);
-    \end{tikzpicture}
-
-    \vspace{0.2cm}
-
-    \begin{flushleft}
-        \footnotesize Fonte: elaboração própria.
-    \end{flushleft}
-
+\begin{figure}[H]
+	\centering
+	\captionsetup{justification=centering}
+	\caption{Representação geométrica da projeção em perspectiva baseada no modelo de câmera \textit{Pinhole}}
+	\label{fig:pinhole_camera_model}
+	
+	\vspace{0.2cm}
+	
+	% ======================================================================
+	%  Figura 9 — Projeção em perspectiva (modelo de câmera Pinhole)
+	%  Tipografia: nenhuma família de fonte é definida; a figura herda a
+	%  fonte do documento (Arial). Tamanhos locais: 9 pt / 8 pt.
+	% ======================================================================
+	\begin{tikzpicture}[
+		% ---------- Isola a figura de estilos globais do documento ---------
+		every node/.style = {}, every path/.style = {},
+		/utils/exec={%
+			\definecolor{f9cam}{RGB}{31,58,95}%    referencial da câmera
+			\definecolor{f9pln}{RGB}{44,111,172}%  plano da imagem
+			\definecolor{f9ray}{RGB}{192,101,31}%  raio luminoso / projeção
+			\definecolor{f9obj}{RGB}{106,76,147}%  ponto 3D do objeto
+			\definecolor{f9ink}{RGB}{38,44,52}%    texto e cotas
+		},
+		font = \linespread{1}\fontsize{9}{11}\selectfont,
+		% ---------- Estilos ------------------------------------------------
+		axis/.style = {-{Stealth[length=2.4mm, width=1.8mm]},
+			line width=0.8pt, draw=f9cam},
+		uv/.style   = {-{Stealth[length=1.8mm, width=1.4mm]},
+			line width=0.5pt, draw=f9pln},
+		dim/.style  = {{Stealth[length=2mm, width=1.5mm]}-{Stealth[length=2mm, width=1.5mm]},
+			line width=0.5pt, draw=black!60},
+		ext/.style  = {line width=0.4pt, draw=black!45, dash pattern=on 1pt off 1.6pt},
+		aux/.style  = {line width=0.6pt, draw=f9obj!85, dash pattern=on 3pt off 2pt},
+		lead/.style = {line width=0.4pt, draw=f9ink!80},
+		lbl/.style  = {font=\linespread{1}\fontsize{8}{9.6}\selectfont,
+			text=f9ink, inner sep=1.5pt},
+		dimlbl/.style = {lbl, fill=white, inner sep=2pt},
+		pt/.style   = {circle, fill=#1, draw=white, line width=0.5pt,
+			inner sep=0pt, minimum size=5pt}
+		]
+		
+		% ------------------- Parâmetros geométricos (cm) ---------------------
+		\pgfmathsetmacro{\PinF}{3.3}    % distância focal f
+		\pgfmathsetmacro{\PinZ}{8.2}    % profundidade Z_c do ponto P_c
+		\pgfmathsetmacro{\PinY}{2.45}   % altura do ponto P_c
+		\pgfmathsetmacro{\PinYp}{\PinY*\PinF/\PinZ}  % ponto projetado p
+		
+		\coordinate (Oc) at (0,0);
+		\coordinate (C)  at (\PinF,0);        % ponto principal (c_x, c_y)
+		\coordinate (Pc) at (\PinZ,\PinY);    % ponto 3D
+		\coordinate (Pz) at (\PinZ,0);        % pé de P_c no eixo óptico
+		\coordinate (p)  at (\PinF,\PinYp);   % projeção no plano da imagem
+		
+		% ------------------------ Plano da imagem ----------------------------
+		\path[fill=f9pln!9]
+		([shift={(-0.9,-1.45)}]C) -- ([shift={(0.9,-0.55)}]C) --
+		([shift={(0.9,2.15)}]C)   -- ([shift={(-0.9,1.25)}]C) -- cycle;
+		
+		% ------------------- Referencial da câmera O_c -----------------------
+		\draw[axis] (Oc) -- (9.6,0) node[right, lbl, font=\linespread{1}\fontsize{9}{11}\selectfont]
+		{$Z_c$ (eixo óptico)};
+		\draw[axis] (Oc) -- (0,2.9)  node[above] {$Y_c$};
+		\draw[axis] (Oc) -- (-1.6,-1.25) node[below left, inner sep=1pt] {$X_c$};
+		
+		\draw[line width=0.8pt, draw=f9pln]
+		([shift={(-0.9,-1.45)}]C) -- ([shift={(0.9,-0.55)}]C) --
+		([shift={(0.9,2.15)}]C)   -- ([shift={(-0.9,1.25)}]C) -- cycle;
+		\node[lbl, anchor=south west, font=\linespread{1}\fontsize{8}{9.6}\selectfont\bfseries,
+		text=f9pln!80!black]
+		at ([shift={(0.3,2.2)}]C) {Plano da imagem};
+		
+		% Eixos (u, v) no plano da imagem
+		\draw[uv] ([yshift=-0.8cm]C) -- ([yshift=1.4cm]C) node[right=1pt, lbl] {$v$};
+		\draw[uv] ([shift={(-0.7,-0.35)}]C) -- ([shift={(0.7,0.35)}]C)
+		node[right=1pt, lbl] {$u$};
+		
+		% ---------------- Profundidade do ponto e raio luminoso --------------
+		\draw[aux] (Pc) -- (Pz);
+		\node[lbl, below=1pt] at (Pz) {$Z_c$};
+		\draw[line width=1.1pt, draw=f9ray] (Oc) -- (Pc);
+		
+		% ------------------------------ Pontos -------------------------------
+		\node[pt=f9cam] at (Oc) {};
+		\node[above left=1pt and 0pt, inner sep=1pt] at (Oc) {$O_c$};
+		
+		\node[pt=f9pln] at (C) {};
+		\draw[lead] (C) -- (5.0,-0.85) node[right, lbl] {$(c_x, c_y)$};
+		
+		\node[pt=f9ray] at (p) {};
+		\draw[lead] (p) -- (2.1,2.25) node[anchor=south east, inner sep=1pt] {$p = (u, v)$};
+		
+		\node[pt=f9obj, minimum size=6pt] at (Pc) {};
+		\node[anchor=south west, inner sep=2pt] at (Pc) {$P_c = (X_c, Y_c, Z_c)$};
+		
+		% ------------------------------- Cotas -------------------------------
+		\draw[ext] (Oc) -- (0,-2.75);
+		\draw[ext] (C)  -- ([yshift=-2.05cm]C);
+		\draw[ext] ([yshift=-0.45cm]Pz) -- ([yshift=-2.75cm]Pz);
+		
+		\draw[dim] (0,-1.85) -- node[dimlbl] {$f$} (\PinF,-1.85);
+		\draw[dim] (0,-2.55) -- node[dimlbl] {Profundidade $Z_c$} (\PinZ,-2.55);
+		
+	\end{tikzpicture}
+	
+	\vspace{0.2cm}
+	
+	\begin{flushleft}
+		\footnotesize Fonte: elaboração própria.
+	\end{flushleft}
+	
 \end{figure}
 
 Na geometria representada na Fig.~\ref{fig:pinhole_camera_model}, $O_c$ denota o centro óptico da câmera (origem do sistema tridimensional $(X_c, Y_c, Z_c)$, com eixo óptico alinhado a $Z_c$), $f$ é a distância focal até o plano da imagem e $(c_x, c_y)$ corresponde às coordenadas do ponto principal onde o eixo óptico intercepta o sensor. Assim, um ponto tridimensional do objeto $P_c = (X_c, Y_c, Z_c)$, situado à profundidade $Z_c$, projeta-se em perspectiva ao longo do raio luminoso no plano digital nas coordenadas em \textit{pixels} $p = (u, v)$.
@@ -662,7 +731,7 @@ Diante dessas limitações, a literatura classifica o espaço de trabalho da man
     \item \textbf{Captura Lateral (\textit{Lateral-side}):} Projetada para atuar em superfícies verticais, como fachadas de edifícios, exigindo hastes extensoras que mantenham os rotores afastados da parede para prevenir colisões \cite{ladig2021}.
 \end{enumerate}
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
     \centering
     \captionsetup{justification=centering}
 
@@ -671,7 +740,7 @@ Diante dessas limitações, a literatura classifica o espaço de trabalho da man
 
     \vspace{0.2cm}
 
-    \includegraphics[width=0.42\linewidth]{figuras/interaction_zones.png}
+    \includegraphics[width=0.3\linewidth]{figuras/interaction_zones.png}
 
     \vspace{0.2cm}
 
@@ -682,7 +751,7 @@ Diante dessas limitações, a literatura classifica o espaço de trabalho da man
 
 Como o objetivo deste trabalho concentra-se no resgate de armadilhas pousadas no solo, a abordagem mais eficiente consiste na adoção da zona ventral (\textit{underside}), empregando garras mecânicas ou interfaces de engate posicionadas diretamente sob o \textit{frame} da aeronave \cite{ladig2021, meng2020}. A Figura~\ref{fig:attached_grippers} ilustra um sistema representativo dessa classe de manipulação acoplada diretamente à base do VANT. Posicionar o mecanismo de contato próximo ao Centro de Massa (CoM) e acomodar a carga simetricamente entre os trens de pouso minimiza as variações nos momentos de inércia durante o voo \cite{meng2020, ubellacker2024}. Enquanto garras ativas dependem de servomotores elétricos ou atuadores pneumáticos para fechar mandíbulas sobre o objeto \cite{bauer2023, ubellacker2024}, interfaces mecânicas de engate passivo ou guiado (\textit{latches} e guias cônicas) dispensam atuadores dedicados, aproveitando a própria descida controlada da aeronave para travar o acoplamento \cite{thomas2014, meng2020}. Essa abordagem elimina peso morto na aeronave e transfere a responsabilidade do sucesso da captura para a precisão milimétrica da malha de servovisão.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
     \centering
     \captionsetup{justification=centering}
 
@@ -710,7 +779,7 @@ Por fim, a aproximação milimétrica introduz desafios práticos para o sistema
 
 Thomas \textit{et al.}~\cite{thomas2014} investigaram manobras dinâmicas de aproximação e empoleiramento (\textit{perching}) de microveículos aéreos sobre estruturas cilíndricas elevadas. Em vez de utilizar braços robóticos articulados (que costumam ser pesados e consomem muita energia da bateria), os autores projetaram um mecanismo passivo inspirado na forma como aves de rapina capturam presas, aproveitando o próprio impacto e a aceleração da descida para travar a garra no objeto. A plataforma de teste utilizou um quadrirrotor leve de 866~g com carga útil, equipado com mandíbulas flexíveis na base que disparam o travamento mecânico instantâneo sem precisar de atuadores elétricos dedicados. Para o guiamento terminal, o sistema empregou servovisão baseada em imagem (IBVS) sobre a silhueta do cilindro vista pela câmera frontal, auxiliada por câmeras externas de laboratório (MOCAP) para a estabilização inercial de atitude. A Figura~\ref{fig:thomas_swooping_grasp} ilustra a sequência dessa manobra descendente e rápida (\textit{swooping}) realizada pelo drone \cite{thomas2014}.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
     \centering
     \captionsetup{justification=centering}
 
@@ -734,7 +803,7 @@ Bauer \textit{et al.}~\cite{bauer2023} abordaram a captura dinâmica de objetos 
 
 Como alternativa, os autores equiparam um quadrirrotor com uma garra macia e flexível (\textit{soft gripper}) feita de polímero sob o chassi. A percepção visual utilizou uma câmera Intel RealSense embarcada para transmitir imagens coloridas e de profundidade a um computador de solo equipado com GPU NVIDIA GeForce RTX 3070. Nessa estação, uma rede neural Mask R-CNN segmentava o objeto em tempo real, gerando nuvens de pontos para estimar a geometria 3D e guiar o drone \cite{bauer2023}. A Figura~\ref{fig:bauer_aerial_grasping} apresenta a sequência dessa aproximação e o fechamento passivo da garra durante o voo.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
     \centering
     \captionsetup{justification=centering}
 
@@ -766,9 +835,9 @@ Nos ensaios com caixas dispostas no chão, o braço robótico completou a aproxi
 
 Barisic \textit{et al.}~\cite{barisic2019} investigaram um problema muito comum ao usar redes neurais em drones: as vibrações mecânicas dos motores e a passagem das hélices no campo visual fazem a caixa delimitadora oscilar e variar de tamanho de um quadro para o outro. Se esses dados ruidosos forem enviados diretamente para a malha de controle, a aeronave responde com comandos bruscos e instabilidade de voo \cite{barisic2019}.
 
-Para reduzir essa oscilação, os autores associaram uma rede neural leve (YOLOv3-Tiny, treinada com 10.000 imagens aéreas) a um Filtro de Kalman Discreto linear. Enquanto a rede detectava o alvo a 20~FPS a bordo do computador do drone, o filtro estimava conjuntamente o centro ($x_c, y_c$), largura, altura e suas velocidades no plano da imagem, amortecendo os saltos de detecção \cite{barisic2019}. A Figura~\ref{fig:kalman_barisic_results} entre a saída direta da rede e a curva suavizada pelo filtro.
+Para reduzir essa oscilação, os autores associaram uma rede neural leve (YOLOv3-Tiny, treinada com 10.000 imagens aéreas) a um Filtro de Kalman Discreto linear. Enquanto a rede detectava o alvo a 20~FPS a bordo do computador do drone, o filtro estimava conjuntamente o centro ($x_c, y_c$), largura, altura e suas velocidades no plano da imagem, amortecendo os saltos de detecção \cite{barisic2019}. A Figura~\ref{fig:kalman_barisic_results} mostra a comparação entre a saída direta da rede e a curva suavizada pelo filtro.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
     \centering
     \captionsetup{justification=centering}
 
@@ -810,11 +879,11 @@ No momento exato em que um drone agarra ou solta um objeto, seu peso total e cen
 
 Para contornar esse problema em um hexarrotor com câmera apontada para baixo, os autores acoplaram uma rede neural leve a cada eixo do controlador PID (PID-ANN). A rede ajustava os ganhos de controle em tempo real sempre que percebia uma reação anormal no movimento \cite{lopezfranco2017}. A Figura~\ref{fig:lopezfranco_pid_comparison} mostra a comparação entre o PID convencional e o PID adaptativo quando uma carga repentina foi adicionada ao robô.
 
-\begin{figure}[htpb!]
+\begin{figure}[H]
     \centering
     \captionsetup{justification=centering}
 
-    \caption{Comparação do erro de rastreamento entre controlador PID convencional e PID Neural sob perturbação}
+    \caption{Comparação do erro de rastreamento entre controlador PID convencional e PID Neural sob perturbação: (a) sinal de controle do PID convencional; (b) erro de rastreamento do PID convencional; (c) sinal de controle do PID Neural; e (d) erro de rastreamento do PID Neural}
     \label{fig:lopezfranco_pid_comparison}
 
     \vspace{0.2cm}
